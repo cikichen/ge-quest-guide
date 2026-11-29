@@ -468,6 +468,9 @@ details.client-record[open] > summary h2::after { transform: rotate(45deg); }
 .route-directory-list a { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; min-height: 44px; padding-block: 8px; }
 .route-directory-list a > span:last-child { font-size: 14px; color: var(--site-muted); }
 .route-directory-list p { margin: 0; overflow-wrap: anywhere; }
+.recruit-roster div.route-region > .route-directory-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); column-gap: 24px; padding-block: 12px; }
+.recruit-roster div.route-region > .route-directory-list > li { padding: 0; }
+.recruit-roster .route-directory-list a { align-items: center; flex-direction: row; }
 .route-system-list { padding: 0 24px 16px 40px; }
 .route-region > .source-note { padding: 0 16px 16px; }
 .route-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 16px; margin-block: 24px; border: 1px solid var(--site-border); border-radius: 6px; background: var(--site-surface); }
@@ -477,6 +480,9 @@ details.client-record[open] > summary h2::after { transform: rotate(45deg); }
 .route-task-toc { margin-block: 24px; border: 1px solid var(--site-border); border-radius: 6px; }
 .route-task-toc ol { margin: 0; padding: 0 24px 16px 48px; }
 .route-task-toc a { display: inline-flex; align-items: center; min-height: 44px; }
+.character-route-page details.task-flow { margin: 0; background: transparent; border: 0; border-bottom: 1px solid var(--site-border); border-radius: 0; }
+.character-route-page details.task-flow > summary { min-height: 48px; padding: 12px 0; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.character-route-page details.task-flow > summary h3 { font-family: var(--site-body-font); font-size: inherit; }
 .task-completion { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 0; margin-bottom: 16px; cursor: pointer; }
 .task-completion input { width: 20px; height: 20px; accent-color: var(--site-accent); flex-shrink: 0; }
 .task-flow.is-complete > summary > span::after { content: " · 已标记完成"; }

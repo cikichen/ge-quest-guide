@@ -5,7 +5,8 @@
     const query = filter.elements.namedItem('q');
     const server = filter.elements.namedItem('server');
     const normalize = text => text.toLocaleLowerCase().replace(/\s+/g, '');
-    const regions = [...directory.querySelectorAll('.route-region')];
+    const regions = [...directory.querySelectorAll('details.route-region')];
+    const resultType = directory.classList.contains('recruit-roster') ? '个编入路线入口' : '个章节／分组';
     const groups = [...directory.querySelectorAll('.route-server-group')];
     const rows = [...directory.querySelectorAll('[data-route-search]')];
     const taskTargets = new Map(rows.map(row => [row, JSON.parse(row.dataset.routeTasks).map(([id, title, questId, className]) => ({ id, title, questId, search: normalize(title + ' ' + className) }))]));
@@ -22,17 +23,18 @@
           region.querySelectorAll('[data-route-search]').forEach(row => {
             const matches = search ? taskTargets.get(row).filter(task => exactId ? task.questId === exactId : task.search.includes(search)) : [];
             row.hidden = !serverMatches || (search && (exactId ? !matches.length : !row.dataset.routeSearch.includes(search)));
-            row.querySelector('a').href = row.dataset.routeUrl + (matches.length ? '#' + matches[0].id : '');
+            const routeMatch = normalize(row.dataset.routeTitle) === search;
+            row.querySelector('a').href = row.dataset.routeUrl + (matches.length && !routeMatch ? '#' + matches[0].id : '');
             if (!row.hidden) count++;
           });
           region.hidden = count === 0;
-          if (search && count) region.open = true;
+          if (search && count && region.tagName === 'DETAILS') region.open = true;
           groupCount += count;
         });
         group.hidden = !groupCount;
         visible += groupCount;
       });
-      directory.querySelector('.route-directory-count').textContent = `显示 ${visible} / ${rows.length} 个章节／分组。`;
+      directory.querySelector('.route-directory-count').textContent = `显示 ${visible} / ${rows.length} ${resultType}。`;
       directory.querySelector('.route-directory-empty').hidden = visible !== 0;
       const params = new URLSearchParams(location.search);
       for (const [key, value] of [['server', server.value], ['q', query.value.trim()]]) {

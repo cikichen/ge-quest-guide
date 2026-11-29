@@ -105,7 +105,7 @@
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
   footer.innerHTML = `<div class="inner">
-    <div>卓越之剑（Granado Espada）玩家资料整理。任务补充逐条标注来源与适用服务器；历史原稿、官方公告与游戏内实际条件请对照查阅。</div>
+    <div>卓越之剑（Granado Espada）玩家攻略。任务条件和奖励以游戏内显示为准。</div>
     <div>交流群：161730210</div>
   </div>`;
   document.body.append(footer);
@@ -243,7 +243,7 @@
   let index = null;
   const load = () => {
     if (index) return Promise.resolve(index);
-    return fetch('/assets/search-index.json?v=20261129j').then(r => {
+    return fetch('/assets/search-index.json?v=20261129k').then(r => {
       if (!r.ok) throw new Error('搜索索引加载失败');
       return r.json();
     }).then(d => (index = d));

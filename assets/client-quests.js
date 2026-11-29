@@ -62,7 +62,7 @@
     error.hidden = true;
     count.textContent = '正在加载客户端任务筛选索引…';
     form.setAttribute('aria-busy', 'true');
-    return fetch('/ge-quest-guide/assets/client-quests/index.json?v=20261129j').then(response => {
+    return fetch('/assets/client-quests/index.json?v=20261129j').then(response => {
       if (!response.ok) throw new Error('任务索引请求失败');
       return response.json();
     }).then(data => {

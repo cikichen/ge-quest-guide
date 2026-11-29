@@ -508,6 +508,14 @@ details.client-record[open] > summary h2::after { transform: rotate(45deg); }
 .route-extra { margin-block: 8px; }
 .route-extra > summary { display: list-item; min-height: 44px; padding-block: 8px; cursor: pointer; color: var(--site-muted); }
 .route-extra :is(p, dl) { margin-inline-start: 16px; white-space: pre-line; }
+.route-preparation { margin-block: 12px 20px; border: 1px solid var(--site-border); border-radius: 6px; }
+.route-preparation > summary { min-height: 44px; padding: 10px 14px; color: var(--quest-material-fg); cursor: pointer; font-weight: 650; }
+.route-preparation-body { padding: 0 14px 12px; }
+.route-preparation-body .route-note { margin: 0 0 8px; }
+.route-preparation-body .route-targets { padding: 0; margin: 0; }
+.route-preparation-task { margin: 12px 0 0; font-weight: 650; }
+.route-preparation .route-entry { align-items: center; justify-content: space-between; margin: 0; gap: 6px 12px; }
+.route-preparation .route-entry a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; }
 .route-targets { list-style: none; padding-inline-start: 0; margin-block: 8px 12px; }
 .route-entry {
   display: flex;

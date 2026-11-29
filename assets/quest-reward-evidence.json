@@ -1,0 +1,126 @@
+{
+  "checked_at": "2026-11-29T09:03:14.412397+00:00",
+  "verification": "client-description",
+  "records": [
+    {
+      "id": "reward-chuangtian-12614-1",
+      "server": "chuangtian",
+      "quest_id": "12614",
+      "class_name": "Quest_12614",
+      "title": "[魔兽尤根] 巴兰榭博士的情报",
+      "stage": 1,
+      "reward_type": "mcc-exp",
+      "reward_text": "3MCC 经验",
+      "amount": null,
+      "source": {
+        "archive": "ge/xml.ipf",
+        "archive_sha256": "af0e7386412d65653dac2c14cb42d9e2c09238bf1bfb7d32fd628681252aba85",
+        "entry": "datatable_questinfo.xml",
+        "entry_sha256": "b45f09f94ee1202f2af9f74862bb6a210192bc306becd968385c5375d5573a8e",
+        "field": "Reward1",
+        "dictionary_reference": "<$>113929</>",
+        "dictionary_sources": [
+          {
+            "archive": "dictionary.ipf",
+            "entry": "dictionary_local.xml",
+            "entry_sha256": "18a2979d11a594d59474a5b26acebea803ccb2cda2708d4c58c7f626ffde8592",
+            "source_kind": "installed dictionary, may include localization"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reward-chuangtian-136015-1",
+      "server": "chuangtian",
+      "quest_id": "136015",
+      "class_name": "Quest_86015",
+      "title": "[厄运的科戴斯] 厄运的科戴斯伯爵",
+      "stage": 1,
+      "reward_type": "mcc-exp",
+      "reward_text": "3MCC 经验",
+      "amount": null,
+      "source": {
+        "archive": "ge/xml.ipf",
+        "archive_sha256": "af0e7386412d65653dac2c14cb42d9e2c09238bf1bfb7d32fd628681252aba85",
+        "entry": "datatable_questinfo.xml",
+        "entry_sha256": "b45f09f94ee1202f2af9f74862bb6a210192bc306becd968385c5375d5573a8e",
+        "field": "Reward1",
+        "dictionary_reference": "<$>113929</>",
+        "dictionary_sources": [
+          {
+            "archive": "dictionary.ipf",
+            "entry": "dictionary_local.xml",
+            "entry_sha256": "18a2979d11a594d59474a5b26acebea803ccb2cda2708d4c58c7f626ffde8592",
+            "source_kind": "installed dictionary, may include localization"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reward-steam-12614-1",
+      "server": "steam",
+      "quest_id": "12614",
+      "class_name": "Quest_12614",
+      "title": "[魔兽尤根] 巴兰榭博士的情报",
+      "stage": 1,
+      "reward_type": "mcc-exp",
+      "reward_text": "3MCC 经验",
+      "amount": null,
+      "source": {
+        "archive": "ge/ies00000.ipf",
+        "archive_sha256": "0f08b3ce4cd7c12012150d2caca486b365fdae3604468503fa176257a08894f7",
+        "entry": "datatable_questinfo.ies",
+        "entry_sha256": "768704ada4520b02223eef83f9fee0230934a5d147d453fd7589fd246ddcf50b",
+        "field": "Reward1",
+        "dictionary_reference": "<$>113929</>",
+        "dictionary_sources": [
+          {
+            "archive": "dictionary.ipf",
+            "entry": "dictionary_local.xml",
+            "entry_sha256": "d8d2a291875eb5e013ebff1ab8ff7aa3abe383dde2a3d3bfb0101398e7c7bec3",
+            "source_kind": "installed dictionary, may include localization"
+          },
+          {
+            "archive": "dictionary00000.ipf",
+            "entry": "dictionary_local.xml",
+            "entry_sha256": "0bad58f95b535daae58e6a7a2c613a7bf0917398a6797c012c03c95dcd4909cb",
+            "source_kind": "installed dictionary, may include localization"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reward-steam-136015-1",
+      "server": "steam",
+      "quest_id": "136015",
+      "class_name": "Quest_86015",
+      "title": "[厄运的科戴斯] 厄运的科戴斯伯爵",
+      "stage": 1,
+      "reward_type": "mcc-exp",
+      "reward_text": "3MCC 经验",
+      "amount": null,
+      "source": {
+        "archive": "ge/ies00000.ipf",
+        "archive_sha256": "0f08b3ce4cd7c12012150d2caca486b365fdae3604468503fa176257a08894f7",
+        "entry": "datatable_questinfo.ies",
+        "entry_sha256": "768704ada4520b02223eef83f9fee0230934a5d147d453fd7589fd246ddcf50b",
+        "field": "Reward1",
+        "dictionary_reference": "<$>113929</>",
+        "dictionary_sources": [
+          {
+            "archive": "dictionary.ipf",
+            "entry": "dictionary_local.xml",
+            "entry_sha256": "d8d2a291875eb5e013ebff1ab8ff7aa3abe383dde2a3d3bfb0101398e7c7bec3",
+            "source_kind": "installed dictionary, may include localization"
+          },
+          {
+            "archive": "dictionary00000.ipf",
+            "entry": "dictionary_local.xml",
+            "entry_sha256": "0bad58f95b535daae58e6a7a2c613a7bf0917398a6797c012c03c95dcd4909cb",
+            "source_kind": "installed dictionary, may include localization"
+          }
+        ]
+      }
+    }
+  ]
+}

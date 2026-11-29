@@ -18,6 +18,12 @@
   --danger: #d86c6c;
   --ok: #7fc48a;
   --info: #7aa7d8;
+  --quest-item-fg: #a7d3ff;
+  --quest-item-bg: #223144;
+  --quest-material-fg: #a9dfb7;
+  --quest-material-bg: #20352c;
+  --quest-reward-fg: #ffda8e;
+  --quest-reward-bg: #392e1e;
   --content-width: 1180px;
   --header-height: 60px;
 }
@@ -502,7 +508,36 @@ details.client-record[open] > summary h2::after { transform: rotate(45deg); }
 .route-extra { margin-block: 8px; }
 .route-extra > summary { display: list-item; min-height: 44px; padding-block: 8px; cursor: pointer; color: var(--site-muted); }
 .route-extra :is(p, dl) { margin-inline-start: 16px; white-space: pre-line; }
-.route-targets { padding-inline-start: 24px; margin-block: 8px; }
+.route-targets { list-style: none; padding-inline-start: 0; margin-block: 8px 12px; }
+.route-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin-block: 6px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.route-entry > .route-entry-label {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--entry-bg, var(--site-surface));
+  color: var(--entry-fg, var(--site-muted));
+  font: 650 0.875rem/1.45 var(--site-body-font);
+}
+.route-entry--item { --entry-fg: var(--quest-item-fg); --entry-bg: var(--quest-item-bg); }
+.route-entry--material { --entry-fg: var(--quest-material-fg); --entry-bg: var(--quest-material-bg); }
+.route-entry--reward { --entry-fg: var(--quest-reward-fg); --entry-bg: var(--quest-reward-bg); }
+.route-entry > :last-child { min-width: 0; }
+.route-entry:is(.route-entry--item, .route-entry--material) > span:last-child { font-weight: 600; }
+.route-entry > ul { flex: 1 0 min(100%, 220px); margin-block: 0; padding-inline-start: 22px; }
+.route-value { font-weight: 750; font-variant-numeric: tabular-nums; }
+.route-entry .route-value { color: var(--entry-fg, var(--site-fg)); }
+.route-mcc { color: var(--quest-reward-fg); font-weight: 750; }
+.quest-stage-list > li > h4 .route-value { text-decoration: underline; text-decoration-color: var(--site-muted); text-underline-offset: 0.2em; }
 .route-task-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-top: 16px; }
 .route-task-actions .task-completion { margin: 0; }
 .route-task-actions nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }

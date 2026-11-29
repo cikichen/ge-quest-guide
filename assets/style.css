@@ -468,8 +468,9 @@ details.client-record[open] > summary h2::after { transform: rotate(45deg); }
 .route-directory-list a { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; min-height: 44px; padding-block: 8px; }
 .route-directory-list a > span:last-child { font-size: 14px; color: var(--site-muted); }
 .route-directory-list p { margin: 0; overflow-wrap: anywhere; }
-.recruit-roster div.route-region > .route-directory-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); column-gap: 24px; padding-block: 12px; }
-.recruit-roster div.route-region > .route-directory-list > li { padding: 0; }
+.recruit-roster .roster-region-title { margin: 0; padding: 12px 16px; color: var(--site-fg); font-size: 1rem; }
+.recruit-roster section.route-region > .route-directory-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); column-gap: 24px; }
+.recruit-roster section.route-region > .route-directory-list > li { padding-block: 8px; }
 .recruit-roster .route-directory-list a { align-items: center; flex-direction: row; }
 .route-system-list { padding: 0 24px 16px 40px; }
 .route-region > .source-note { padding: 0 16px 16px; }
@@ -480,24 +481,46 @@ details.client-record[open] > summary h2::after { transform: rotate(45deg); }
 .route-task-toc { margin-block: 24px; border: 1px solid var(--site-border); border-radius: 6px; }
 .route-task-toc ol { margin: 0; padding: 0 24px 16px 48px; }
 .route-task-toc a { display: inline-flex; align-items: center; min-height: 44px; }
-.character-route-page details.task-flow { margin: 0; background: transparent; border: 0; border-bottom: 1px solid var(--site-border); border-radius: 0; }
-.character-route-page details.task-flow > summary { min-height: 48px; padding: 12px 0; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
-.character-route-page details.task-flow > summary h3 { font-family: var(--site-body-font); font-size: inherit; }
+.route-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--site-muted); }
+.route-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+.route-meta, .route-note { color: var(--site-muted); }
+.route-note { font-size: 0.9375rem; }
+.route-layout { display: grid; gap: 16px; align-items: start; }
+.route-steps { min-width: 0; }
+.route-sidebar > .route-task-toc { margin: 0; }
+.route-task-toc li > a { padding-inline: 4px; overflow-wrap: anywhere; }
+.route-task-toc a[aria-current="location"] { font-weight: 650; text-decoration: underline; text-underline-offset: 0.22em; }
+.route-task-toc a[data-complete]::after { content: "（已完成）"; color: var(--site-muted); font-size: 0.875rem; }
+.task-route-page details.task-flow { margin: 0; background: transparent; border: 0; border-bottom: 1px solid var(--site-border); border-radius: 0; }
+.task-route-page details.task-flow > summary { min-height: 52px; padding: 12px 4px; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 18px; }
+.task-route-page .task-flow > summary h3 { font-family: var(--site-body-font); font-size: 1.0625rem; overflow-wrap: anywhere; }
+.task-route-page .task-flow > .chapter-body { border: 0; padding: 12px 4px 24px; }
+.route-facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 8px 0 12px; font-size: 0.9375rem; }
+.route-facts > div { display: flex; min-width: 0; gap: 6px; }
+.route-facts dt { color: var(--site-muted); white-space: nowrap; }
+.route-facts dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.route-extra { margin-block: 8px; }
+.route-extra > summary { display: list-item; min-height: 44px; padding-block: 8px; cursor: pointer; color: var(--site-muted); }
+.route-extra :is(p, dl) { margin-inline-start: 16px; white-space: pre-line; }
+.route-targets { padding-inline-start: 24px; margin-block: 8px; }
+.route-task-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-top: 16px; }
+.route-task-actions .task-completion { margin: 0; }
+.route-task-actions nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.route-task-actions nav a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 .task-completion { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 0; margin-bottom: 16px; cursor: pointer; }
 .task-completion input { width: 20px; height: 20px; accent-color: var(--site-accent); flex-shrink: 0; }
 .task-flow.is-complete > summary > span::after { content: " · 已标记完成"; }
-.quest-stage-list { list-style: none; padding-left: 0; }
-.quest-stage-list > li { padding: 0 0 24px; margin-bottom: 24px; border-bottom: 1px solid var(--site-border); }
-.quest-stage-list > li:last-child { border-bottom: 0; margin-bottom: 0; }
-.quest-stage-list > li > h4 { border: 0; padding: 0; margin: 0 0 12px; font: 600 18px/1.65 var(--site-body-font); color: var(--site-fg); }
-.quest-stage-list .quest-facts { margin-block: 12px; }
+.quest-stage-list { list-style: none; padding-inline-start: 0; margin-block: 12px 20px; }
+.quest-stage-list > li { padding: 12px 0 16px; border-top: 1px solid var(--site-border); }
+.quest-stage-list > li > h4 { border: 0; padding: 0; margin: 0; font: 600 var(--reading-size, 1rem)/1.7 var(--site-body-font); color: var(--site-fg); white-space: pre-line; overflow-wrap: anywhere; }
+.quest-stage-list > li > h4 span { display: block; font-size: 0.875rem; color: var(--site-muted); }
 .quest-stage-list .quest-stage-reward { margin-bottom: 0; }
-.task-route-page .content { max-width: 860px; margin-inline: auto; width: 100%; }
+.task-route-page .content { max-width: 1040px; margin-inline: auto; width: 100%; }
 .task-route-page .chapter-pager { margin-bottom: 24px; }
-.task-route-page .route-top-pager { margin: 8px 0 16px; padding: 0; border: 0; }
-.route-reading-note { margin-block: 8px; }
-.route-reading-note > summary { min-height: 44px; padding-block: 8px; cursor: pointer; }
-.route-reading-note > p { max-width: 76ch; }
+@media (min-width: 900px) {
+  .route-layout { grid-template-columns: minmax(180px, 230px) minmax(0, 1fr); gap: 32px; }
+  .route-sidebar { position: sticky; top: calc(var(--header-height) + 20px); max-height: calc(100dvh - var(--header-height) - 40px); overflow-y: auto; }
+}
 @media (max-width: 640px) {
   .route-directory-filters.library-filters { grid-template-columns: minmax(0, 1fr); }
   .route-overview li { flex-direction: column; }

@@ -243,7 +243,7 @@
   let index = null;
   const load = () => {
     if (index) return Promise.resolve(index);
-    return fetch('/assets/search-index.json?v=20261129k').then(r => {
+    return fetch('/assets/search-index.json?v=20261129l').then(r => {
       if (!r.ok) throw new Error('搜索索引加载失败');
       return r.json();
     }).then(d => (index = d));

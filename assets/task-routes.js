@@ -8,12 +8,15 @@
     const regions = [...directory.querySelectorAll('details.route-region')];
     const resultType = directory.classList.contains('recruit-roster') ? '个编入路线入口' : '个章节／分组';
     const groups = [...directory.querySelectorAll('.route-server-group')];
+    const maps = [...directory.querySelectorAll('[data-route-map]')];
     const rows = [...directory.querySelectorAll('[data-route-search]')];
+    const guides = [...document.querySelectorAll('[data-guide-search]')];
     const taskTargets = new Map(rows.map(row => [row, JSON.parse(row.dataset.routeTasks).map(([id, title, questId, className]) => ({ id, title, questId, search: normalize(title + ' ' + className) }))]));
     rows.forEach(row => { row.dataset.routeSearch = normalize(row.dataset.routeSearch); });
     const render = () => {
       const search = normalize(query.value.trim());
       const exactId = /^\d+$/.test(search) ? search.replace(/^0+(?=\d)/, '') : '';
+      const exactMap = maps.some(region => normalize(region.dataset.routeMap) === search && (!server.value || region.closest('.route-server-group').dataset.server === server.value));
       let visible = 0;
       groups.forEach(group => {
         const serverMatches = !server.value || server.value === group.dataset.server;
@@ -22,9 +25,10 @@
           let count = 0;
           region.querySelectorAll('[data-route-search]').forEach(row => {
             const matches = search ? taskTargets.get(row).filter(task => exactId ? task.questId === exactId : task.search.includes(search)) : [];
-            row.hidden = !serverMatches || (search && (exactId ? !matches.length : !row.dataset.routeSearch.includes(search)));
+            const matchesQuery = exactMap ? normalize(region.dataset.routeMap) === search : exactId ? matches.length > 0 : row.dataset.routeSearch.includes(search);
+            row.hidden = !serverMatches || !matchesQuery;
             const routeMatch = normalize(row.dataset.routeTitle) === search;
-            row.querySelector('a').href = row.dataset.routeUrl + (matches.length && !routeMatch ? '#' + matches[0].id : '');
+            row.querySelector('a').href = row.dataset.routeUrl + (matches.length && !routeMatch && !exactMap ? '#' + matches[0].id : '');
             if (!row.hidden) count++;
           });
           region.hidden = count === 0;
@@ -35,7 +39,20 @@
         visible += groupCount;
       });
       directory.querySelector('.route-directory-count').textContent = `显示 ${visible} / ${rows.length} ${resultType}。`;
-      directory.querySelector('.route-directory-empty').hidden = visible !== 0;
+      let guideMatches = 0;
+      guides.forEach(guide => {
+        const inServer = !server.value || guide.dataset.guideServer === server.value || guide.dataset.guideServer === 'unknown';
+        guide.hidden = !(inServer && (!search || normalize(guide.dataset.guideSearch).includes(search)));
+        if (!guide.hidden) guideMatches++;
+      });
+      if (guides.length) {
+        document.getElementById('existing-guides').hidden = guideMatches === 0;
+        document.getElementById('guide-version-note').hidden = guideMatches === 0;
+      }
+      directory.querySelector('.route-directory-empty').hidden = visible !== 0 || guideMatches !== 0;
+      if (search && visible === 0 && guideMatches) {
+        directory.querySelector('.route-directory-count').textContent = `在下方「更多攻略」找到 ${guideMatches} 项。`;
+      }
       const params = new URLSearchParams(location.search);
       for (const [key, value] of [['server', server.value], ['q', query.value.trim()]]) {
         if (value) params.set(key, value); else params.delete(key);
@@ -58,12 +75,22 @@
 
   const tasks = [...document.querySelectorAll('details.task-flow')];
   if (!tasks.length) return;
+  const toc = document.getElementById('route-tasks');
+  const tocLinks = new Map([...toc.querySelectorAll('a')].map(link => [link.hash.slice(1), link]));
+  const wide = window.matchMedia('(min-width: 900px)');
+  if (wide.matches) toc.open = true;
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
     const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
     const task = target?.closest('details.task-flow');
-    if (task) task.open = true;
+    if (task) {
+      task.open = true;
+      if (toc.contains(link) && !wide.matches) {
+        toc.open = false;
+        task.querySelector('summary').focus({ preventScroll: true });
+      }
+    }
   });
   const storageKey = 'ge-task-completion-v1';
   let completed = new Set();
@@ -85,14 +112,23 @@
       const done = completed.has(task.dataset.taskKey);
       task.querySelector('input[data-task-key]').checked = done;
       task.classList.toggle('is-complete', done);
+      const tocLink = tocLinks.get(task.id);
+      tocLink.toggleAttribute('data-complete', done);
+      if (task.open) tocLink.setAttribute('aria-current', 'location');
+      else tocLink.removeAttribute('aria-current');
       if (done) count++; else if (!firstIncomplete) firstIncomplete = task;
     });
-    document.getElementById('route-progress-text').textContent = `本页手动完成 ${count} / ${tasks.length} 项`;
+    document.getElementById('route-progress-text').textContent = `本页已标记完成 ${count} / ${tasks.length} 项`;
     const resume = document.getElementById('route-resume');
     resume.href = firstIncomplete ? '#' + firstIncomplete.id : '#route-tasks';
-    resume.textContent = firstIncomplete ? '前往首个未完成任务' : '已全部标记完成，查看目录';
+    resume.textContent = firstIncomplete ? '查看未完成任务' : '查看任务目录';
   };
   tasks.forEach(task => {
+    task.addEventListener('toggle', () => {
+      const tocLink = tocLinks.get(task.id);
+      if (task.open) tocLink.setAttribute('aria-current', 'location');
+      else tocLink.removeAttribute('aria-current');
+    });
     task.querySelector('input[data-task-key]').addEventListener('change', event => {
       if (event.target.checked) completed.add(task.dataset.taskKey); else completed.delete(task.dataset.taskKey);
       if (storage) {

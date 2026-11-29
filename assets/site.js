@@ -66,8 +66,6 @@
   // A collapsed, native TOC keeps long lists from displacing the article on phones.
   const sidebar = document.querySelector('.sidebar.toc');
   if (sidebar) {
-    const taskNav = sidebar.querySelector('#task-nav');
-    if (taskNav) sidebar.append(taskNav);
     sidebar.querySelectorAll('h5').forEach(h => {
       const label = document.createElement('p');
       label.className = 'nav-heading';
@@ -116,15 +114,65 @@
     if (href === path) a.classList.add('active');
   });
 
+  // Build each chapter's disclosure from its existing task headings and anchors.
+  const chapterToc = new Map();
+  const tocEntries = [];
+  sidebar?.querySelectorAll('a[href^="#"]').forEach(link => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    const entry = { target, label: link };
+    tocEntries.push(entry);
+    if (!sidebar.hasAttribute('data-chapter-toc') || !target.matches('details.chapter')) return;
+
+    const branch = document.createElement('details');
+    branch.className = 'toc-chapter';
+    const title = document.createElement('summary');
+    title.textContent = link.textContent;
+    const list = document.createElement('ul');
+    link.replaceWith(branch);
+    branch.append(title, list);
+    link.textContent = '查看本章正文';
+    list.appendChild(document.createElement('li')).append(link);
+    const tasks = Array.from(target.querySelectorAll('.task[id] .task-head h4'), head => {
+      const task = head.closest('.task');
+      const taskLink = document.createElement('a');
+      taskLink.href = '#' + task.id;
+      taskLink.textContent = head.firstChild.textContent.trim();
+      list.appendChild(document.createElement('li')).append(taskLink);
+      return { target: task, link: taskLink };
+    });
+    const desc = target.querySelector(':scope > summary span');
+    if (tasks.length && desc) desc.textContent = `${desc.textContent.replace(/[。.]?$/, '')} · ${tasks.length} 个任务`;
+    entry.label = title;
+    chapterToc.set(target, { branch, tasks });
+  });
+
   // TOC scroll spy + progress
-  const tocLinks = Array.from(document.querySelectorAll('.sidebar.toc a[href^="#"]'));
-  const targets = tocLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
-  if (targets.length) {
+  if (tocEntries.length) {
+    let activeTask;
     const spy = () => {
-      let current = targets[0];
+      let current = tocEntries[0];
       const line = header.getBoundingClientRect().bottom + 24;
-      for (const el of targets) { if (el.getBoundingClientRect().top <= line) current = el; else break; }
-      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+      for (const entry of tocEntries) {
+        if (entry.target.getBoundingClientRect().top > line) break;
+        current = entry;
+      }
+      tocEntries.forEach(entry => entry.label.classList.toggle('active', entry === current));
+      let taskLink;
+      const chapter = chapterToc.get(current.target);
+      if (chapter && current.target.open) {
+        for (const task of chapter.tasks) {
+          if (task.target.getBoundingClientRect().top > line) break;
+          taskLink = task.link;
+        }
+      }
+      if (activeTask !== taskLink) {
+        activeTask?.classList.remove('active');
+        activeTask?.removeAttribute('aria-current');
+        taskLink?.classList.add('active');
+        taskLink?.setAttribute('aria-current', 'location');
+        activeTask = taskLink;
+      }
     };
     let ticking = false;
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { spy(); progress(); ticking = false; }); } };
@@ -137,56 +185,8 @@
       bar.style.width = (p * 100) + '%';
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    chapterToc.forEach((_entry, chapter) => chapter.addEventListener('toggle', onScroll));
     onScroll();
-  }
-
-  // 主线页：侧栏显示当前章节的任务列表
-  const chapters = Array.from(document.querySelectorAll('details.chapter'));
-  const taskNav = document.getElementById('task-nav');
-  if (chapters.length && taskNav) {
-    const taskList = taskNav.querySelector('ol');
-    let currentChapter = null;
-    chapters.forEach(d => {
-      const n = d.querySelectorAll('.task').length;
-      const desc = d.querySelector(':scope > summary span');
-      if (n && desc) desc.textContent = `${desc.textContent.replace(/[。.]?$/, '')} · ${n} 个任务`;
-    });
-    taskNav.addEventListener('click', e => {
-      const a = e.target.closest('a');
-      const el = a && document.getElementById(a.getAttribute('href').slice(1));
-      const d = el && el.closest('details');
-      if (d) d.open = true;
-    });
-    const syncTasks = () => {
-      const line = header.getBoundingClientRect().bottom + 24;
-      let cur = null;
-      for (const d of chapters) {
-        const r = d.getBoundingClientRect();
-        if (r.top <= line && r.bottom > line) cur = d;
-      }
-      cur = cur || chapters.find(d => d.open) || chapters[0];
-      if (cur !== currentChapter) {
-        currentChapter = cur;
-        const heads = Array.from(cur.querySelectorAll('.task-head h4'));
-        taskNav.hidden = !heads.length;
-        taskList.innerHTML = heads.map(h => `<li><a href="#${h.closest('.task').id}">${esc(h.firstChild.textContent.trim())}</a></li>`).join('');
-      }
-      const links = Array.from(taskList.querySelectorAll('a'));
-      let act = null;
-      for (const a of links) {
-        const el = document.getElementById(a.getAttribute('href').slice(1));
-        if (el && el.getBoundingClientRect().top <= line) act = a; else break;
-      }
-      links.forEach(a => a.classList.toggle('active', a === act));
-    };
-    let taskTick = false;
-    window.addEventListener('scroll', () => {
-      if (taskTick) return;
-      taskTick = true;
-      requestAnimationFrame(() => { syncTasks(); taskTick = false; });
-    }, { passive: true });
-    chapters.forEach(d => d.addEventListener('toggle', syncTasks));
-    syncTasks();
   }
 
   // Open the containing chapter for both old task links and the revised TOC.
@@ -195,7 +195,11 @@
     if (target?.classList.contains('legacy-anchor')) { location.replace(target.href); return; }
     const anchor = target;
     while (target) {
-      if (target.tagName === 'DETAILS') target.open = true;
+      if (target.tagName === 'DETAILS') {
+        target.open = true;
+        const chapter = chapterToc.get(target);
+        if (chapter) chapter.branch.open = true;
+      }
       target = target.parentElement;
     }
     if (anchor) requestAnimationFrame(() => anchor.scrollIntoView({ block: 'start' }));

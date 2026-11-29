@@ -1,4 +1,5 @@
 (function () {
+  const basePath = '';
   const NAV = [
     { href: '/', text: '首页' },
     { href: '/newbie.html', text: '新手入门' },
@@ -22,10 +23,10 @@
   // header
   const header = document.createElement('header');
   header.className = 'site-header';
-  const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '/') || '/';
+  const path = location.pathname.slice(basePath.length).replace(/\/index\.html$/, '/').replace(/\/+$/, '/') || '/';
   header.innerHTML = `
     <div class="inner">
-      <a class="brand" href="/"><svg viewBox="0 0 32 32" fill="none" stroke="#d9a441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 3-3 6-8-1z"/><path d="M17 13l7 7-4 4-7-7"/><path d="M24 20l3 3-4 4-3-3"/><path d="M6 4l-2 2 2 9 4-3"/></svg>卓越之剑攻略站</a>
+      <a class="brand" href="${basePath}/"><svg viewBox="0 0 32 32" fill="none" stroke="#d9a441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 3-3 6-8-1z"/><path d="M17 13l7 7-4 4-7-7"/><path d="M24 20l3 3-4 4-3-3"/><path d="M6 4l-2 2 2 9 4-3"/></svg>卓越之剑攻略站</a>
       <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">菜单</button>
       <nav id="main-nav" class="main-nav" aria-label="主导航"></nav>
       <div class="search-wrap">
@@ -36,7 +37,7 @@
     </div>`;
   const nav = header.querySelector('.main-nav');
   const taskPages = ['/quests.html', '/main-quest.html', '/side-quests.html', '/recruitment.html', '/repeatable.html', '/events.html', '/episodes.html', '/other-quests.html'];
-  nav.innerHTML = NAV.map(n => `<a href="${n.href}" ${n.href === path || (n.href === '/quests.html' && (taskPages.includes(path) || path.startsWith('/client-quests/') || path.startsWith('/task-routes/') || ['/client-quests.html', '/client-systems.html'].includes(path))) ? 'aria-current="page"' : ''}>${n.text}</a>`).join('');
+  nav.innerHTML = NAV.map(n => `<a href="${basePath}${n.href}" ${n.href === path || (n.href === '/quests.html' && (taskPages.includes(path) || path.startsWith('/client-quests/') || path.startsWith('/task-routes/') || ['/client-quests.html', '/client-systems.html'].includes(path))) ? 'aria-current="page"' : ''}>${n.text}</a>`).join('');
   document.body.prepend(header);
   const content = document.querySelector('.content');
   if (content) {
@@ -133,11 +134,11 @@
     branch.append(title, list);
     link.textContent = '查看本章正文';
     list.appendChild(document.createElement('li')).append(link);
-    const tasks = Array.from(target.querySelectorAll('.task[id] .task-head h4'), head => {
+    const tasks = Array.from(target.querySelectorAll('.task[id] .task-head h4')).filter(head => !head.closest('[data-continued-in]')).map(head => {
       const task = head.closest('.task');
       const taskLink = document.createElement('a');
       taskLink.href = '#' + task.id;
-      taskLink.textContent = head.firstChild.textContent.trim();
+      taskLink.textContent = Array.from(head.childNodes).filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join('').trim();
       list.appendChild(document.createElement('li')).append(taskLink);
       return { target: task, link: taskLink };
     });
@@ -192,6 +193,8 @@
   // Open the containing chapter for both old task links and the revised TOC.
   const revealHash = () => {
     let target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const continuation = target?.querySelector(':scope > [data-continued-in]');
+    if (continuation) target = document.getElementById(continuation.dataset.continuedIn);
     if (target?.classList.contains('legacy-anchor')) { location.replace(target.href); return; }
     const anchor = target;
     while (target) {
@@ -247,7 +250,7 @@
   let index = null;
   const load = () => {
     if (index) return Promise.resolve(index);
-    return fetch('/assets/search-index.json?v=20261129l').then(r => {
+    return fetch(basePath + '/assets/search-index.json?v=20261129l').then(r => {
       if (!r.ok) throw new Error('搜索索引加载失败');
       return r.json();
     }).then(d => (index = d));

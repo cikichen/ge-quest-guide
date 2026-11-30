@@ -4,14 +4,14 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 import hashlib
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 import time
 from urllib.error import URLError
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -19,6 +19,19 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets/official-events.json"
 TRANSLATIONS = ROOT / "assets/official-events.zh-CN.json"
+TRANSLATION_CACHE = ROOT / "data/official-events.translation-cache.json"
+TRANSLATION_TERMS = {
+    "Event Period": "活动时间", "Who Can Participate": "参与条件",
+    "How to Participate": "参与方式", "Stage Clear Rewards": "关卡通关奖励",
+    "This Season's Hidden Reward": "本期隐藏奖励",
+    "Daily Event Quest Completion Rewards": "每日活动任务完成奖励",
+    "Additional Rewards by Quest Completion Count": "按任务完成次数发放的额外奖励",
+    "Additional Rewards by Event Completion Count": "按活动完成次数发放的额外奖励",
+    "Item": "道具", "Quantity": "数量", "Stage": "关卡",
+    "Number of times completed": "完成次数", "NPC": "NPC",
+    "Thank you.": "谢谢大家。", "Greetings, Pioneers.": "各位开拓者，大家好。",
+    "imcGAMES": "imcGAMES",
+}
 START = "<!-- official-events:start -->"
 END = "<!-- official-events:end -->"
 MONTHS = {name.lower(): i for i, name in enumerate(
@@ -259,6 +272,104 @@ def with_translations(data, translations):
     return {**data, "notices": notices}
 
 
+def auto_translate(data, translations, cache, *, get=fetch, limit=5000):
+    """免费翻译新增及修订活动；缓存分段结果，失败时仍可发布最新官方原文。"""
+    translations = dict(translations)
+    used = 0
+
+    def translate(text):
+        nonlocal used
+        if text in TRANSLATION_TERMS:
+            return TRANSLATION_TERMS[text]
+        if not re.search(r"[A-Za-z]", text) or re.search(EN_DATE, text):
+            return text
+        parts = []
+        remaining = text
+        while remaining:
+            # MyMemory 单次 q 最多 500 UTF-8 字节，在单词边界拆分。
+            chunk = remaining.encode()[:500].decode("utf-8", errors="ignore")
+            if len(chunk) < len(remaining) and " " in chunk:
+                chunk = chunk.rsplit(" ", 1)[0]
+            remaining = remaining[len(chunk):].lstrip()
+            if chunk in cache:
+                parts.append(cache[chunk])
+                continue
+            if used + len(chunk) > limit:
+                raise RuntimeError("本次免费翻译预算已用完，未完成的内容留待下次同步")
+            used += len(chunk)
+            url = "https://api.mymemory.translated.net/get?" + urlencode({
+                "q": chunk, "langpair": "en|zh-CN", "mt": "1",
+            })
+            response = json.loads(get(url))
+            if not isinstance(response, dict):
+                raise ValueError("翻译接口响应格式不正确")
+            body = response.get("responseData")
+            if (response.get("responseStatus") != 200 or response.get("quotaFinished")
+                    or not isinstance(body, dict)
+                    or not isinstance(body.get("translatedText"), str)
+                    or not body["translatedText"].strip()):
+                raise ValueError("翻译接口不可用或免费额度已耗尽")
+            translated = unescape(body["translatedText"]).strip()
+            # 奖励、次数和属性数字不允许被翻译改变；不一致的段落保留英文。
+            numbers = r"[+-]?\d+(?:[.,]\d+)*%?"
+            if sorted(re.findall(numbers, chunk)) != sorted(re.findall(numbers, translated)):
+                print("::warning::机器翻译改变了数字，该段保留英文")
+                parts.append(chunk)
+                continue
+            cache[chunk] = translated
+            parts.append(translated)
+        return " ".join(parts)
+
+    today = data["synced_at"][:10]
+    cutoff = (date.fromisoformat(today) - timedelta(days=30)).isoformat()
+    for notice in data["notices"]:
+        if notice["server"] != "steam" or notice["kind"] != "event":
+            continue
+        if notice["end"] and notice["end"] < today:
+            continue
+        if not notice["end"] and (notice["published"] or "") < cutoff:
+            continue
+        prior = translations.get(notice["id"])
+        if prior and prior["source_sha256"] == notice["sha256"]:
+            continue
+        try:
+            title = translate(notice["title"])
+            original = notice["lines"]
+            if "Who Can Participate" in original:
+                original = original[original.index("Who Can Participate"):]
+            if "Thank you." in original:
+                original = original[:original.index("Thank you.")]
+            lines = []
+            for line in original:
+                if " | " in line:
+                    cells = []
+                    for cell in line.split(" | "):
+                        translated = translate(cell)
+                        if translated != cell and cell not in TRANSLATION_TERMS:
+                            translated += f"（{cell}）"
+                        cells.append(translated)
+                    lines.append(" | ".join(cells))
+                else:
+                    prefix = "- " if line.startswith("- ") else ""
+                    lines.append(prefix + translate(line.removeprefix("- ")))
+            summary = "活动规则与奖励见下方机器译文，可展开英文原文核对。"
+            if "参与方式" in lines:
+                following = lines[lines.index("参与方式") + 1:]
+                if following:
+                    summary = following[0].removeprefix("- ")
+                    if len(summary) > 160:
+                        summary = summary[:160] + "…"
+            translations[notice["id"]] = {
+                "source_sha256": notice["sha256"], "title": title, "summary": summary,
+                "lines": lines, "provider": "MyMemory", "translated_at": data["synced_at"],
+            }
+            print(f"已自动翻译 {notice['id']}")
+        except (URLError, TimeoutError, ConnectionError, RuntimeError, ValueError) as error:
+            print(f"::warning::自动翻译未完成（{notice['id']}）：{error}")
+            break
+    return translations
+
+
 def activities(data):
     """只将有明确起止日期的活动纳入清单，维护公告按编号及区服逐项提取。"""
     result = {}
@@ -344,6 +455,7 @@ def render_notice_lines(lines):
     result = []
     headings = {
         "活动时间", "参与条件", "参与方式", "关卡通关奖励", "本期隐藏奖励",
+        "每日活动任务完成奖励", "按任务完成次数发放的额外奖励", "按活动完成次数发放的额外奖励",
         "我也能享受秋天了！（Now I can enjoy autumn too!）",
         "保持警觉！（Keep Your Wits About You!）",
         "Event Period", "Who Can Participate", "How to Participate",
@@ -456,7 +568,8 @@ def render(data, *, home=False):
                     start = lines.index("参与条件") if "参与条件" in lines else 0
                     end = lines.index("谢谢大家。") if "谢谢大家。" in lines else len(lines)
                     result.append(render_notice_lines(lines[start:end]))
-                    result.append('<p class="source-note notice-attribution">社区中文整理 · '
+                    attribution = "MyMemory 机器翻译，可能存在误译" if translation.get("provider") == "MyMemory" else "社区中文整理"
+                    result.append(f'<p class="source-note notice-attribution">{attribution} · '
                                   f'<a href="{escape(notice["url"])}" target="_blank" rel="noopener">以官方原文为准</a></p>')
                     result.append('<details class="official-original" lang="en"><summary lang="zh-CN">展开英文原文</summary>')
                     result.append(f'<p>{escape(notice["title"])}</p>')
@@ -465,7 +578,7 @@ def render(data, *, home=False):
                 else:
                     result.append(f'<p class="official-source"><a href="{escape(notice["url"])}" target="_blank" rel="noopener">查看官方原文</a></p>')
                     if notice.get("translation_outdated"):
-                        result.append('<p class="source-note">官网已修改本公告，中文翻译待校对，以下显示最新英文原文。</p>')
+                        result.append('<p class="source-note">官网已修改本公告，中文翻译待更新，以下显示最新英文原文。</p>')
                     elif server == "steam" and notice["kind"] == "event":
                         result.append('<p class="source-note">中文翻译待补充，以下为英文原文。</p>')
                     result.extend(f'<p>{escape(line)}</p>' for line in notice["lines"])
@@ -495,11 +608,17 @@ def main():
     args = parser.parse_args()
     previous = json.loads(DATA.read_text()) if DATA.exists() else {"notices": []}
     data = previous if args.render_only else collect(previous, datetime.now(ZoneInfo("Asia/Singapore")))
-    localized = with_translations(data, json.loads(TRANSLATIONS.read_text()))
+    translations = json.loads(TRANSLATIONS.read_text())
+    if not args.render_only:
+        cache = json.loads(TRANSLATION_CACHE.read_text())
+        translations = auto_translate(data, translations, cache)
+    localized = with_translations(data, translations)
     pages = {ROOT / name: update_page((ROOT / name).read_text(), localized, home=name == 'index.html')
              for name in ('current-events.html', 'index.html')}
     if not args.render_only:
         DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        TRANSLATIONS.write_text(json.dumps(translations, ensure_ascii=False, indent=2) + "\n")
+        TRANSLATION_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n")
     for page, html in pages.items():
         page.write_text(html)
     print(f"已同步 {len(data['notices'])} 篇官方公告；同步时间 {data['synced_at']}")

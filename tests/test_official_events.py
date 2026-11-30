@@ -5,10 +5,12 @@ from pathlib import Path
 import re
 import sys
 import unittest
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from sync_official_events import activities, collect, parse_list, parse_notice, render, render_notice_lines, SOURCES, update_page, with_translations
+from sync_official_events import activities, auto_translate, collect, parse_list, parse_notice, render, render_notice_lines, SOURCES, update_page, with_translations
 
 
 CT_URL = "https://ge.8yx.com/news/detail?id=11800"
@@ -161,7 +163,7 @@ class OfficialEventsTests(unittest.TestCase):
         sources[STEAM_URL] = STEAM_DETAIL.replace('Event Card</td><td>2', 'Event Card</td><td>3')
         changed = with_translations(collect(data, NOW, get=sources.__getitem__), translations)
         self.assertNotIn('突破极限', render(changed))
-        self.assertIn('中文翻译待校对', render(changed))
+        self.assertIn('中文翻译待更新', render(changed))
         self.assertIn('Event Card | 3', render(changed))
 
     def test_published_translations_keep_every_reward_row_and_numeric_value(self):
@@ -198,6 +200,114 @@ class OfficialEventsTests(unittest.TestCase):
         self.assertIn('<tr><td>&lt;script&gt;第二份奖励&lt;/script&gt;</td><td>5</td></tr>', html)
         self.assertIn('<tr><td>20</td><td>角色卡</td><td>1</td></tr>', html)
         self.assertNotIn('<script>', html)
+
+
+class AutomaticTranslationTests(unittest.TestCase):
+    def setUp(self):
+        printer = patch('builtins.print')
+        printer.start()
+        self.addCleanup(printer.stop)
+        self.notice = parse_notice('steam', STEAM_URL, STEAM_DETAIL)
+        self.data = {'synced_at': NOW.isoformat(), 'notices': [self.notice]}
+        self.calls = []
+
+    def api(self, url):
+        query = parse_qs(urlsplit(url).query)
+        self.assertEqual(query['langpair'], ['en|zh-CN'])
+        text = query['q'][0]
+        self.assertLessEqual(len(text.encode()), 500)
+        self.calls.append(text)
+        translated = {'Limit Break Event': '突破极限活动', 'All Families': '所有家族',
+                      'Event Card': '活动卡'}.get(text, '译文：' + text)
+        return json.dumps({'responseStatus': 200, 'quotaFinished': False,
+                           'responseData': {'translatedText': translated}})
+
+    def test_new_activity_preserves_tables_original_and_marks_machine_translation(self):
+        self.notice['lines'].insert(-1, 'Event Card | 3')
+        translated = auto_translate(self.data, {}, {}, get=self.api)
+        entry = translated[self.notice['id']]
+        self.assertEqual(entry['title'], '突破极限活动')
+        self.assertIn('道具 | 数量', entry['lines'])
+        self.assertIn('活动卡（Event Card） | 2', entry['lines'])
+        self.assertIn('活动卡（Event Card） | 3', entry['lines'])
+        self.assertEqual(self.calls.count('Event Card'), 1)
+        html = render(with_translations(self.data, translated))
+        self.assertIn('MyMemory 机器翻译，可能存在误译', html)
+        self.assertIn('展开英文原文', html)
+        self.assertNotIn('<script>example</script>', html)
+        self.assertEqual(self.notice['title'], 'Limit Break Event')
+
+    def test_existing_translation_and_expired_foreign_notices_do_not_call_api(self):
+        manual = {self.notice['id']: {'source_sha256': self.notice['sha256'], 'title': '已校对'}}
+        original = copy.deepcopy(manual)
+        self.data['notices'] += [
+            {**self.notice, 'id': 'expired', 'end': '2026-11-01'},
+            {**self.notice, 'id': 'ct', 'server': 'chuangtian'},
+            {**self.notice, 'id': 'old-unknown', 'end': None, 'published': '2026-09-01'},
+        ]
+        self.assertEqual(auto_translate(self.data, manual, {}, get=self.api), original)
+        self.assertEqual(self.calls, [])
+        self.assertEqual(manual, original)
+
+    def test_quota_failure_keeps_partial_cache_and_resumes_changed_notice(self):
+        cache = {}
+        stale = {self.notice['id']: {'source_sha256': 'old', 'title': '旧译文'}}
+
+        def limited_api(url):
+            if cache:
+                return json.dumps({'responseStatus': 429, 'quotaFinished': True,
+                                   'responseData': {'translatedText': 'QUOTA EXCEEDED'}})
+            return self.api(url)
+
+        partial = auto_translate(self.data, stale, cache, get=limited_api)
+        self.assertEqual(partial, stale)
+        self.assertEqual(cache, {'Limit Break Event': '突破极限活动'})
+        self.assertIn('中文翻译待更新', render(with_translations(self.data, partial)))
+        self.calls.clear()
+        complete = auto_translate(self.data, partial, cache, get=self.api)
+        self.assertEqual(complete[self.notice['id']]['source_sha256'], self.notice['sha256'])
+        self.assertNotIn('Limit Break Event', self.calls)
+        self.assertEqual(stale[self.notice['id']]['source_sha256'], 'old')
+
+    def test_long_unicode_text_is_split_by_bytes_and_reused_after_budget_stop(self):
+        self.notice['lines'] = ['How to Participate', '- ' + 'Event 开拓者 rewards. ' * 70]
+        cache = {}
+        self.assertEqual(auto_translate(self.data, {}, cache, get=self.api, limit=100), {})
+        self.assertLessEqual(sum(map(len, self.calls)), 100)
+        self.calls.clear()
+        translated = auto_translate(self.data, {}, cache, get=self.api)
+        self.assertIn(self.notice['id'], translated)
+        self.assertNotIn('Limit Break Event', self.calls)
+        self.assertTrue(all(len(call.encode()) <= 500 for call in self.calls))
+        self.calls.clear()
+        auto_translate(self.data, {}, cache, get=self.api)
+        self.assertEqual(self.calls, [])
+
+    def test_invalid_response_and_network_failure_publish_no_partial_translation(self):
+        for payload in ([], {'responseStatus': 200, 'responseData': None},
+                        {'responseStatus': 200, 'responseData': {'translatedText': ''}}):
+            with self.subTest(response=payload):
+                self.assertEqual(auto_translate(self.data, {}, {}, get=lambda url: json.dumps(payload)), {})
+
+        def unavailable(url):
+            raise TimeoutError('test timeout')
+
+        self.assertEqual(auto_translate(self.data, {}, {}, get=unavailable), {})
+
+    def test_changed_numeric_values_keep_english_segment(self):
+        self.notice['lines'] = ['How to Participate', '- Complete 10 quests to receive 2 cards.']
+
+        def wrong_number(url):
+            text = parse_qs(urlsplit(url).query)['q'][0]
+            if '10 quests' in text:
+                return json.dumps({'responseStatus': 200,
+                                   'responseData': {'translatedText': '完成 10 次任务可获得 20 张卡。'}})
+            return self.api(url)
+
+        cache = {}
+        translated = auto_translate(self.data, {}, cache, get=wrong_number)
+        self.assertIn('- Complete 10 quests to receive 2 cards.', translated[self.notice['id']]['lines'])
+        self.assertNotIn('Complete 10 quests to receive 2 cards.', cache)
 
 
 if __name__ == "__main__":

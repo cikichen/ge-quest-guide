@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/official-events.json current-events.html index.html
+          git add assets/official-events.json assets/official-events.zh-CN.json data/official-events.translation-cache.json current-events.html index.html
           if ! git diff --cached --quiet; then
             git commit -m 'Sync official event announcements'
             git push origin HEAD:main

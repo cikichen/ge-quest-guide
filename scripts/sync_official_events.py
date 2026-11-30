@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets/official-events.json"
+TRANSLATIONS = ROOT / "assets/official-events.zh-CN.json"
 START = "<!-- official-events:start -->"
 END = "<!-- official-events:end -->"
 MONTHS = {name.lower(): i for i, name in enumerate(
@@ -244,14 +245,30 @@ def collect(previous, now, get=fetch):
     return {"schema_version": 1, "synced_at": now.isoformat(timespec="seconds"), "notices": notices}
 
 
+def with_translations(data, translations):
+    """译文独立保存；仅在官网原文未变化时使用，防止修订公告沿用旧奖励。"""
+    notices = []
+    for notice in data["notices"]:
+        translation = translations.get(notice["id"])
+        if translation:
+            if translation["source_sha256"] == notice["sha256"]:
+                notice = {**notice, "translation": translation}
+            else:
+                notice = {**notice, "translation_outdated": True}
+        notices.append(notice)
+    return {**data, "notices": notices}
+
+
 def activities(data):
     """只将有明确起止日期的活动纳入清单，维护公告按编号及区服逐项提取。"""
     result = {}
     for notice in reversed(data["notices"]):
         if notice["kind"] == "event" and notice["start"] and notice["end"]:
+            translation = notice.get("translation", {})
             scope = re.search(r"【([^】]+)】", notice["title"])
-            item = {"title": notice["title"], "scope": scope[1] if scope else SOURCES[notice["server"]]["name"],
-                    "start": notice["start"], "end": notice["end"], "description": "完整规则与奖励见下方官方公告。"}
+            item = {"title": translation.get("title", notice["title"]), "scope": scope[1] if scope else SOURCES[notice["server"]]["name"],
+                    "start": notice["start"], "end": notice["end"],
+                    "description": translation.get("summary", "完整规则与奖励见下方官方公告。")}
             result[(notice["server"], item["scope"], item["title"])] = {**item, "server": notice["server"], "notice": notice["id"]}
         if notice["server"] != "chuangtian" or notice["kind"] != "maintenance" or not notice["published"]:
             continue
@@ -322,6 +339,31 @@ def render_activities(data, *, home=False):
     return '\n'.join(result)
 
 
+def render_notice_lines(lines):
+    """将公告里的连续表格行恢复为可横向滚动的奖励表，缺省列沿用原文分组。"""
+    result = []
+    table_width = 0
+    for line in lines:
+        if " | " in line:
+            cells = line.split(" | ")
+            if not table_width:
+                table_width = len(cells)
+                result.append('<div class="table-wrap"><table><thead><tr>'
+                              + ''.join(f'<th scope="col">{escape(cell)}</th>' for cell in cells)
+                              + '</tr></thead><tbody>')
+            else:
+                cells = [""] * max(0, table_width - len(cells)) + cells
+                result.append('<tr>' + ''.join(f'<td>{escape(cell)}</td>' for cell in cells) + '</tr>')
+        else:
+            if table_width:
+                result.append('</tbody></table></div>')
+                table_width = 0
+            result.append(f'<p>{escape(line)}</p>')
+    if table_width:
+        result.append('</tbody></table></div>')
+    return '\n'.join(result)
+
+
 def render(data, *, home=False):
     synced = datetime.fromisoformat(data["synced_at"]).astimezone(ZoneInfo("Asia/Singapore"))
     result = [START, render_activities(data, home=home),
@@ -332,8 +374,8 @@ def render(data, *, home=False):
         return '\n'.join([*result, END])
     result.extend(['<section id="official-events" class="official-events" aria-labelledby="official-events-heading">',
               '<h2 id="official-events-heading">官方公告与活动详情</h2>',
-              '<p class="source-note">创天公告请区分奥修、雷波多等适用区服。英文和奖励表保留原文；'
-              '图片中的奖励请查看官方原图。活动调整与关闭信息也会出现在维护公告中。</p>',
+              '<p class="source-note">创天公告请区分奥修、雷波多等适用区服。已有中文翻译的 Steam 活动默认显示译文，可展开英文原文核对；'
+              '未确认的道具译名保留英文，图片中的奖励请查看官方原图。活动调整与关闭信息也会出现在维护公告中。</p>',
               '<nav class="official-server-nav" aria-label="官方公告服务器">'
               '<a href="#official-chuangtian">创天服公告</a><a href="#official-steam">Steam 国际服公告</a></nav>'])
     today = synced.date().isoformat()
@@ -355,7 +397,9 @@ def render(data, *, home=False):
             else:
                 result.append(f'<h4>{group}</h4>')
             for notice in rows:
-                result.append(f'<details class="official-notice" id="{notice["id"]}"><summary><span>{escape(notice["title"])}</span>'
+                translation = notice.get("translation")
+                title = translation["title"] if translation else notice["title"]
+                result.append(f'<details class="official-notice" id="{notice["id"]}"><summary><span>{escape(title)}</span>'
                               f'<span class="official-date">公告日期：{notice["published"] or "未标注"}</span></summary><div class="official-notice-body">')
                 if notice["start"] and notice["end"]:
                     start, end = notice["start"], notice["end"]
@@ -365,7 +409,19 @@ def render(data, *, home=False):
                 elif notice["kind"] == "event":
                     result.append('<p class="source-note">本条未提取到完整活动日期，请以原文为准。</p>')
                 result.append(f'<p class="official-source"><a href="{escape(notice["url"])}" target="_blank" rel="noopener">查看官方原文</a></p>')
-                result.extend(f'<p>{escape(line)}</p>' for line in notice["lines"])
+                if translation:
+                    result.append('<p class="source-note">社区中文翻译，专有名词附英文供查找；以官方原文为准。</p>')
+                    result.append(render_notice_lines(translation["lines"]))
+                    result.append('<details class="official-original" lang="en"><summary lang="zh-CN">展开英文原文</summary>')
+                    result.append(f'<p>{escape(notice["title"])}</p>')
+                    result.append(render_notice_lines(notice["lines"]))
+                    result.append('</details>')
+                else:
+                    if notice.get("translation_outdated"):
+                        result.append('<p class="source-note">官网已修改本公告，中文翻译待校对，以下显示最新英文原文。</p>')
+                    elif server == "steam" and notice["kind"] == "event":
+                        result.append('<p class="source-note">中文翻译待补充，以下为英文原文。</p>')
+                    result.extend(f'<p>{escape(line)}</p>' for line in notice["lines"])
                 if notice["images"]:
                     result.append('<p class="source-note">公告原图（含部分奖励与规则）：</p><ul>')
                     result.extend(f'<li><a href="{escape(url)}" target="_blank" rel="noopener">官方原图 {i}</a></li>'
@@ -392,7 +448,8 @@ def main():
     args = parser.parse_args()
     previous = json.loads(DATA.read_text()) if DATA.exists() else {"notices": []}
     data = previous if args.render_only else collect(previous, datetime.now(ZoneInfo("Asia/Singapore")))
-    pages = {ROOT / name: update_page((ROOT / name).read_text(), data, home=name == 'index.html')
+    localized = with_translations(data, json.loads(TRANSLATIONS.read_text()))
+    pages = {ROOT / name: update_page((ROOT / name).read_text(), localized, home=name == 'index.html')
              for name in ('current-events.html', 'index.html')}
     if not args.render_only:
         DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")

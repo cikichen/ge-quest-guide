@@ -2,8 +2,8 @@
   const basePath = '';
   const NAV = [
     { href: '/', text: '首页' },
-    { href: '/current-events.html', text: '当前活动' },
     { href: '/newbie.html', text: '新手入门' },
+    { href: '/current-events.html', text: '当前活动' },
     { href: '/quests.html', text: '任务资料库' },
     { href: '/characters.html', text: '角色与天赋' },
     { href: '/dungeons.html', text: '副本与日常' },

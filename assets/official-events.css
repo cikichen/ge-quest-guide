@@ -32,6 +32,13 @@
 .official-notice-body a { display: inline-flex; align-items: center; min-height: 44px; }
 .official-notice-body .event-period { margin-bottom: 16px; }
 .official-notice-body ul { font-size: 14px; }
+.official-notice-body .table-wrap { margin-block: 12px 24px; }
+.page.full .official-notice-body table { min-width: 0; font-size: 14px; }
+.official-notice-body td:first-child { white-space: normal; min-width: 4em; }
+.official-notice-body th:last-child, .official-notice-body td:last-child { width: 4em; white-space: nowrap; }
+.official-original { margin-block: 20px; }
+.official-original > summary { min-height: 44px; padding-block: 12px; color: var(--site-accent); cursor: pointer; }
+.official-original > p { font-size: 14px; line-height: 1.8; }
 .official-archive { margin-top: 16px; }
 .official-archive > summary { min-height: 44px; padding-block: 12px; color: var(--site-muted); cursor: pointer; }
 @media (max-width: 640px) {

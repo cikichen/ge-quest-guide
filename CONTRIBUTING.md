@@ -16,4 +16,6 @@
 
 `assets/official-events.json`、`current-events.html` 和首页标记区域由官方同步脚本生成，手工修改会在下次同步时被覆盖。活动抓取或展示问题请修改 `scripts/sync_official_events.py`，或通过 Issue 提供官方链接。同步规则见 [官方活动同步说明](docs/官方活动同步.md)。
 
+补充 Steam 活动中文翻译时，修改 `assets/official-events.zh-CN.json`，保留对应原文的 `source_sha256`，然后运行 `python3 scripts/sync_official_events.py --render-only`。参与方式、奖励数量、日期和属性应与原文逐项核对；不确定的专有名词保留英文。无需提供翻译服务密钥。
+
 涉及同步脚本时运行 `python3 -m unittest discover -s tests -v`。修改样式或交互后，用本地静态服务器检查电脑和手机宽度；避免无关页面的批量格式化。

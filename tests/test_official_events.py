@@ -1,12 +1,14 @@
 import copy
 from datetime import datetime
+import json
 from pathlib import Path
+import re
 import sys
 import unittest
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from sync_official_events import activities, collect, parse_list, parse_notice, render, SOURCES, update_page
+from sync_official_events import activities, collect, parse_list, parse_notice, render, SOURCES, update_page, with_translations
 
 
 CT_URL = "https://ge.8yx.com/news/detail?id=11800"
@@ -132,6 +134,56 @@ class OfficialEventsTests(unittest.TestCase):
         self.assertEqual(update_page(html, data), html)
         with self.assertRaises(ValueError):
             update_page('没有区域标记', data)
+
+    def test_translation_survives_sync_but_changed_source_uses_latest_original(self):
+        sources = {url: CT_LIST if server == "chuangtian" else STEAM_LIST
+                   for server, source in SOURCES.items() for url in source["lists"]}
+        sources.update({CT_URL: CT_DETAIL, STEAM_URL: STEAM_DETAIL})
+        data = collect({"notices": []}, NOW, get=sources.__getitem__)
+        notice = next(n for n in data["notices"] if n["server"] == "steam")
+        translations = {notice["id"]: {"source_sha256": notice["sha256"], "title": "突破极限",
+                        "summary": "挑战关卡领取奖励。", "lines": ["道具 | 数量", "活动卡 | 2", "<script>中文</script>"]}}
+        localized = with_translations(data, translations)
+        home = render(localized, home=True)
+        detail = render(localized)
+        self.assertIn('突破极限', home)
+        self.assertIn('挑战关卡领取奖励。', detail)
+        self.assertIn('<summary lang="zh-CN">展开英文原文</summary>', detail)
+        self.assertIn('Limit Break Event', detail)
+        self.assertIn('<td>活动卡</td><td>2</td>', detail)
+        self.assertIn('&lt;script&gt;中文&lt;/script&gt;', detail)
+        self.assertNotIn('<script>', detail)
+        self.assertNotIn('translation', notice)
+        again = collect(data, NOW, get=sources.__getitem__)
+        self.assertIn('突破极限', render(with_translations(again, translations), home=True))
+        sources[STEAM_URL] = STEAM_DETAIL.replace('Event Card</td><td>2', 'Event Card</td><td>3')
+        changed = with_translations(collect(data, NOW, get=sources.__getitem__), translations)
+        self.assertNotIn('突破极限', render(changed))
+        self.assertIn('中文翻译待校对', render(changed))
+        self.assertIn('Event Card | 3', render(changed))
+
+    def test_published_translations_keep_every_reward_row_and_numeric_value(self):
+        root = Path(__file__).resolve().parents[1]
+        data = json.loads((root / 'assets/official-events.json').read_text())
+        translations = json.loads((root / 'assets/official-events.zh-CN.json').read_text())
+        notices = {n['id']: n for n in data['notices']}
+        for key, translation in translations.items():
+            with self.subTest(notice=key):
+                source = notices[key]
+                # 官网修订后的旧译文会自动停用，不应阻止后续定时同步。
+                if translation['source_sha256'] != source['sha256']:
+                    continue
+                original_rows = [line.split(' | ') for line in source['lines'] if ' | ' in line]
+                translated_rows = [line.split(' | ') for line in translation['lines'] if ' | ' in line]
+                self.assertEqual(len(original_rows), len(translated_rows))
+                for original, translated in zip(original_rows, translated_rows):
+                    self.assertEqual(len(original), len(translated))
+                    if re.fullmatch(r'\d+', original[-1]):
+                        self.assertEqual(original[-1], translated[-1])
+                    if re.fullmatch(r'[\d~]+', original[0]):
+                        self.assertEqual(original[0], translated[0])
+                    for value in re.findall(r'[+-]\d+%?', ' '.join(original)):
+                        self.assertIn(value, ' '.join(translated))
 
 
 if __name__ == "__main__":

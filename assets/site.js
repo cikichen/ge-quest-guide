@@ -106,9 +106,33 @@
   footer.className = 'site-footer';
   footer.innerHTML = `<div class="inner">
     <div>卓越之剑（Granado Espada）玩家攻略。任务条件和奖励以游戏内显示为准。</div>
-    <div>交流群：161730210 · <a href="https://github.com/cikichen/ge-quest-guide/issues/new/choose" target="_blank" rel="noopener">参与共建／投稿纠错</a></div>
+    <div><a href="/contribute.html"${path === '/contribute.html' ? ' aria-current="page"' : ''}>攻略共建</a></div>
   </div>`;
   document.body.append(footer);
+
+  // Carry the exact quest anchor to the contribution form.
+  document.querySelectorAll('.task[id], .task-flow[id][data-task-key]').forEach(task => {
+    const heading = task.querySelector(':scope > .task-head > h4, :scope > summary > h3');
+    if (!heading || task.querySelector(':scope > [data-continued-in]')) return;
+    const title = heading.textContent.trim();
+    const params = new URLSearchParams({ source: `${path}#${task.id}`, title });
+    const server = task.dataset.taskKey?.split(':', 1)[0];
+    if (server) params.set('server', server);
+
+    const link = document.createElement('a');
+    link.href = `/contribute.html?${params}`;
+    link.textContent = '补充或纠错';
+    link.setAttribute('aria-label', `补充或纠错：${title}`);
+    const actions = task.querySelector(':scope > .chapter-body > .route-task-actions > nav');
+    if (actions) {
+      actions.prepend(link);
+    } else {
+      const note = document.createElement('div');
+      note.className = 'route-note';
+      note.append(link);
+      task.append(note);
+    }
+  });
 
   // active sidebar links
   document.querySelectorAll('.sidebar.side-nav a').forEach(a => {

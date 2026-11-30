@@ -1,0 +1,30 @@
+.contribute-page .contribution-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block: 12px;
+}
+
+.contribute-page [hidden] { display: none; }
+.contribute-page section { margin-block: 32px; }
+.contribute-page section li { margin-block: 8px; }
+.contribution-source { overflow-wrap: anywhere; }
+.contribution-source a { margin-inline: 8px; }
+.contribute-page .contribution-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.contribute-page .contribution-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 12px;
+  border-bottom: 1px solid var(--site-border);
+  overflow-wrap: anywhere;
+}

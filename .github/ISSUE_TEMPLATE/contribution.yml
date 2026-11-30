@@ -4,7 +4,17 @@ title: "[攻略共建] "
 body:
   - type: markdown
     attributes:
-      value: "感谢提供玩家经验。请注明区服和验证日期，维护者核对后会更新攻略。请勿提交账号密码等私人信息。"
+      value: "请注明区服和验证日期。投稿与附件会公开，请遮住账号、角色昵称等个人信息。"
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 投稿类型
+      options:
+        - 补充现有攻略
+        - 纠正错误或过期内容
+        - 新增攻略
+    validations:
+      required: true
   - type: dropdown
     id: server
     attributes:
@@ -29,13 +39,20 @@ body:
     id: content
     attributes:
       label: 投稿内容或需要纠正的问题
-      description: 请写清前置条件、NPC、步骤、目标和奖励；纠错请说明正确内容。
+      description: 请写清涉及的前置条件、NPC、选项、步骤或奖励；纠错请摘出原文并说明正确做法。
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: 来源与验证时间
-      description: 官方公告链接、游戏内截图或亲测日期；暂未验证也请注明。
+      description: 请写实际验证日期或官方来源链接；尚未验证可注明待核实。
     validations:
       required: true
+  - type: upload
+    id: screenshots
+    attributes:
+      label: 游戏内截图
+      description: 可上传对话、任务目标或结算截图。上传前请遮住个人信息。
+    validations:
+      required: false

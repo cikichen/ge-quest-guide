@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>攻略共建 | 卓越之剑攻略站</title>
+  <meta name="description" content="补充《卓越之剑》攻略、反馈错误或提交区服实测截图，并查看投稿处理进度。">
+  <link rel="stylesheet" href="/assets/style.css?v=20261130b">
+  <link rel="stylesheet" href="/assets/contribute.css">
+  <script defer src="/assets/site.js?v=20261130d"></script>
+  <script defer src="/assets/contribute.js"></script>
+</head>
+<body class="contribute-page">
+  <div class="container">
+    <main class="page full">
+      <article class="content" id="main-content">
+        <nav class="route-breadcrumb" aria-label="当前位置"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">攻略共建</span></nav>
+        <h1>攻略共建</h1>
+        <p class="page-intro">补充一段任务流程、纠正一处错误，或记录创天和 Steam 的实测差异。</p>
+        <p class="contribution-source" id="contribution-source" hidden>对应攻略 <a id="contribution-page"></a><span id="contribution-server"></span></p>
+        <div class="contribution-actions">
+          <a class="chip chip-primary" id="contribution-submit" href="https://github.com/cikichen/ge-quest-guide/issues/new?template=contribution.yml">前往 GitHub 投稿</a>
+          <a href="#contribution-progress">查看投稿进度</a>
+        </div>
+        <p class="source-note">需要 GitHub 账号。投稿与附件会公开，请先遮住账号、角色昵称等个人信息。</p>
+
+        <section aria-labelledby="contribution-checklist">
+          <h2 id="contribution-checklist">投稿需要写什么？</h2>
+          <ul>
+            <li><strong>区服和实测日期。</strong>创天请注明奥修、雷波多或其他区服。待确认的信息可以注明「待核实」。</li>
+            <li><strong>攻略链接或任务名。</strong>从任务条目进入时会带上对应位置。纠错请写清原文和正确做法。</li>
+            <li><strong>实测内容和依据。</strong>按实际流程写 NPC、地图、选项、条件或奖励。可在 GitHub 表单上传截图，或附官方来源链接。</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="contribution-progress">
+          <h2 id="contribution-progress">投稿进度</h2>
+          <p>可在投稿原帖查看回复、补充证据和确认采纳结果。</p>
+          <p class="source-note" id="contribution-status" role="status">也可通过下方链接查看全部投稿。</p>
+          <ul class="contribution-list" id="contribution-list" aria-label="最近更新的投稿" hidden></ul>
+          <div class="contribution-actions">
+            <a class="chip" href="https://github.com/cikichen/ge-quest-guide/issues?q=is%3Aissue+is%3Aopen">查看开放投稿</a>
+            <a class="chip" href="https://github.com/cikichen/ge-quest-guide/issues?q=is%3Aissue+is%3Aclosed">查看已关闭投稿</a>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

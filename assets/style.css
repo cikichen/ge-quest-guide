@@ -80,7 +80,7 @@ blockquote p:last-child { margin-bottom: 0; }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--site-border);
 }
-.site-header .inner { max-width: var(--content-width); margin: 0 auto; padding: 0 calc(24px * var(--site-space)); display: flex; align-items: center; gap: calc(24px * var(--site-space)); height: 60px; }
+.site-header .inner { max-width: 1440px; margin: 0 auto; padding: 0 calc(24px * var(--site-space)); display: flex; align-items: center; gap: calc(24px * var(--site-space)); height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--site-fg); font-family: var(--site-font); font-size: 20px; font-weight: 600; white-space: nowrap; }
 .brand:hover { text-decoration: none; color: var(--site-accent); }
 .brand svg { width: 28px; height: 28px; }
@@ -303,12 +303,12 @@ kbd { display: inline-block; padding: 1px 7px; border-radius: 5px; border: 1px s
   .sidebar.toc a.active { border-left-color: var(--site-accent); }
   .sidebar.toc .group h5 { display: none; }
 }
-@media (max-width: 1160px) {
+@media (max-width: 1220px) {
   .main-nav { display: none; position: absolute; left: 0; right: 0; top: 60px; flex-direction: column; background: #12151c; border-bottom: 1px solid var(--site-border); padding: 10px calc(16px * var(--site-space)); overflow: visible; }
   .main-nav.open { display: flex; }
   .main-nav a { padding: 10px 12px; font-size: 15px; }
   .nav-toggle { display: inline-flex; }
-  .search-wrap { flex: 1; }
+  .search-wrap { flex: 1; max-width: 320px; margin-left: auto; }
   .search-results { width: 100%; left: 0; right: 0; }
   .hero h1 { font-size: 30px; }
   .page { padding-top: 20px; }
@@ -327,7 +327,7 @@ kbd { display: inline-block; padding: 1px 7px; border-radius: 5px; border: 1px s
   .brand { min-width: 0; gap: 8px; font-size: 18px; }
   .brand svg { width: 24px; height: 24px; flex-shrink: 0; }
   .nav-toggle { min-width: 64px; min-height: 44px; justify-content: center; align-items: center; }
-  .search-wrap { grid-column: 1 / -1; width: 100%; min-width: 0; }
+  .search-wrap { grid-column: 1 / -1; width: 100%; min-width: 0; max-width: none; margin-left: 0; }
   .search-wrap input { min-height: 44px; font-size: 16px; }
   .main-nav { top: 100%; max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
   .hero { padding-top: 0; padding-bottom: 24px; }

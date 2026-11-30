@@ -2,6 +2,7 @@
   const basePath = '';
   const NAV = [
     { href: '/', text: '首页' },
+    { href: '/current-events.html', text: '当前活动' },
     { href: '/newbie.html', text: '新手入门' },
     { href: '/quests.html', text: '任务资料库' },
     { href: '/characters.html', text: '角色与天赋' },
@@ -105,7 +106,7 @@
   footer.className = 'site-footer';
   footer.innerHTML = `<div class="inner">
     <div>卓越之剑（Granado Espada）玩家攻略。任务条件和奖励以游戏内显示为准。</div>
-    <div>交流群：161730210</div>
+    <div>交流群：161730210 · <a href="https://github.com/cikichen/ge-quest-guide/issues/new/choose" target="_blank" rel="noopener">参与共建／投稿纠错</a></div>
   </div>`;
   document.body.append(footer);
 
@@ -351,6 +352,36 @@
   const dateParts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Singapore', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
   const parts = Object.fromEntries(dateParts.map(p => [p.type, p.value]));
   const today = `${parts.year}-${parts.month}-${parts.day}`;
+  document.querySelectorAll('[data-official-activity]').forEach(row => {
+    const { start, end } = row.dataset;
+    row.hidden = today > end;
+    row.querySelector('.activity-state').textContent = today > end ? '已结束' : today < start ? '即将开始' : today === start || today === end ? '维护切换日' : '进行中';
+  });
+  document.querySelectorAll('.official-activity-group').forEach(group => {
+    group.querySelector('.activity-empty').hidden = Boolean(group.querySelector('[data-official-activity]:not([hidden])'));
+  });
+  // 活动入口直接打开对应公告，包括归档中的公告。
+  const revealNotice = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.classList.contains('official-notice')) return;
+    target.open = true;
+    const archive = target.closest('.official-archive');
+    if (archive) archive.open = true;
+    requestAnimationFrame(() => target.scrollIntoView());
+  };
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#official-"]');
+    if (link) {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target?.classList.contains('official-notice')) {
+        target.open = true;
+        const archive = target.closest('.official-archive');
+        if (archive) archive.open = true;
+      }
+    }
+  });
+  window.addEventListener('hashchange', revealNotice);
+  revealNotice();
   document.querySelectorAll('.event-status').forEach(status => {
     const { start, end } = status.dataset;
     status.textContent = today < start ? '按公告日期：尚未开始' : today > end ? '按公告日期：已结束' : today === start || today === end ? '今天为公告维护切换日，请核对服务器状态' : '按公告日期：时段内；实际开放以服务器为准';

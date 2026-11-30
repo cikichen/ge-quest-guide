@@ -1,0 +1,41 @@
+name: 攻略投稿或纠错
+description: 补充任务流程、活动信息、区服差异，或指出现有攻略的问题。
+title: "[攻略共建] "
+body:
+  - type: markdown
+    attributes:
+      value: "感谢提供玩家经验。请注明区服和验证日期，维护者核对后会更新攻略。请勿提交账号密码等私人信息。"
+  - type: dropdown
+    id: server
+    attributes:
+      label: 适用区服
+      options:
+        - 创天奥修
+        - 创天雷波多
+        - 创天其他区服（请在正文注明）
+        - Steam 国际服
+        - 多服通用
+        - 待核实
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 对应页面或主题
+      description: 已有页面请提供站内链接；新攻略请写主题名称。
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: 投稿内容或需要纠正的问题
+      description: 请写清前置条件、NPC、步骤、目标和奖励；纠错请说明正确内容。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 来源与验证时间
+      description: 官方公告链接、游戏内截图或亲测日期；暂未验证也请注明。
+    validations:
+      required: true

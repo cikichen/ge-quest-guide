@@ -1,0 +1,128 @@
+import copy
+from datetime import datetime
+from pathlib import Path
+import sys
+import unittest
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from sync_official_events import activities, collect, parse_list, parse_notice, render, SOURCES, update_page
+
+
+CT_URL = "https://ge.8yx.com/news/detail?id=11800"
+STEAM_URL = "https://www.granadoespada.com/page/newsview.php?n=867"
+CT_LIST = '<a class="news-item" href="/news/detail?id=11800"><div class="news-title">【全区服】11月25日维护公告</div></a>'
+STEAM_LIST = '<div class="news_list_box" data-value="867"><p class="news_title">Limit Break Event</p></div>'
+CT_DETAIL = '''<div class="texted"><h1>【全区服】11月25日维护公告</h1></div><div class="dide">
+<p>维护内容：</p><p>--- 【奥修】---</p><p>1. 开放活动。（11月25日维护后～12月2日维护前）</p>
+<p>2. 关闭另一活动。</p><p>--- 【雷波多】---</p><p>例行维护。</p><p>2026年11月24日</p></div>'''
+STEAM_DETAIL = '''<h1></h1><div id="top_title"><h1>Limit Break Event</h1></div><div id="staff"><p>By imcGAMES</p><p>Nov 18th, 2026</p></div>
+<div id="article_text"><h2>Event Period</h2><p><strong>FROM</strong> the maintenance on <b>November 18, 2026</b><br><b>TO</b> the maintenance on December 02, 2026</p>
+<h2>Who Can Participate</h2><p>All Families</p><table><tr><td>Item</td><td>Quantity</td></tr><tr><td>Event Card</td><td>2</td></tr></table>
+<p><img src="/uploads/rewards.png"></p><script>untrusted()</script><p>&lt;script&gt;example&lt;/script&gt;</p></div>'''
+NOW = datetime(2026, 12, 2, 9, 20, tzinfo=ZoneInfo("Asia/Singapore"))
+
+
+class OfficialEventsTests(unittest.TestCase):
+    def test_lists_follow_official_article_links(self):
+        self.assertEqual(parse_list("chuangtian", CT_LIST), {CT_URL: '【全区服】11月25日维护公告'})
+        self.assertEqual(parse_list("steam", STEAM_LIST), {STEAM_URL: 'Limit Break Event'})
+
+    def test_maintenance_preserves_server_scopes_without_combining_dates(self):
+        notice = parse_notice("chuangtian", CT_URL, CT_DETAIL)
+        self.assertEqual(notice["published"], "2026-11-24")
+        self.assertEqual(notice["kind"], "maintenance")
+        self.assertIsNone(notice["end"])
+        self.assertIn('--- 【雷波多】---', notice["lines"])
+        self.assertIn('2. 关闭另一活动。', notice["lines"])
+
+    def test_steam_period_table_and_relative_image(self):
+        notice = parse_notice("steam", STEAM_URL, STEAM_DETAIL)
+        self.assertEqual(notice["title"], "Limit Break Event")
+        self.assertEqual((notice["start"], notice["end"]), ("2026-11-18", "2026-12-02"))
+        self.assertEqual(notice["published"], "2026-11-18")
+        self.assertIn("Event Card | 2", notice["lines"])
+        self.assertEqual(notice["images"], ["https://www.granadoespada.com/uploads/rewards.png"])
+        self.assertNotIn("untrusted()", notice["lines"])
+
+    def test_extension_uses_last_explicit_end(self):
+        html = STEAM_DETAIL.replace('<h2>Who Can Participate', '<p>EXTENDED TO the maintenance on December 09, 2026</p><h2>Who Can Participate')
+        self.assertEqual(parse_notice("steam", STEAM_URL, html)["end"], "2026-12-09")
+
+    def test_unknown_period_does_not_invent_dates(self):
+        html = STEAM_DETAIL.replace('December 02, 2026', 'until further notice')
+        notice = parse_notice("steam", STEAM_URL, html)
+        self.assertIsNone(notice["start"])
+        self.assertIsNone(notice["end"])
+
+    def test_current_activities_extract_each_server_and_dotted_dates(self):
+        html = CT_DETAIL.replace('<p>例行维护。</p>', '''<p>1. 新一期通行证奖励内容。</p>
+            <p>丨本期自选角色：阿妮塔。</p>
+            <p>丨本期活动时间：（2026.11.4维护后~2026.12.2维护前，共四周）。</p>''')
+        notice = parse_notice('chuangtian', CT_URL, html)
+        rows = activities({'notices': [notice]})
+        self.assertEqual(len(rows), 2)
+        by_scope = {row['scope']: row for row in rows}
+        self.assertEqual((by_scope['奥修']['start'], by_scope['奥修']['end']), ('2026-11-25', '2026-12-02'))
+        self.assertEqual((by_scope['雷波多']['start'], by_scope['雷波多']['end']), ('2026-11-04', '2026-12-02'))
+        self.assertIn('本期自选角色：阿妮塔', by_scope['雷波多']['description'])
+        self.assertNotIn('关闭另一活动', [row['title'] for row in rows])
+
+    def test_current_activities_roll_over_year_and_latest_revision_wins(self):
+        html = CT_DETAIL.replace('2026年11月24日', '2026年12月24日').replace('11月25日维护后～12月2日维护前', '12月25日维护后～1月2日维护前')
+        old = parse_notice('chuangtian', CT_URL, html)
+        latest = parse_notice('chuangtian', CT_URL, html.replace('1月2日维护前', '1月9日维护前'))
+        rows = activities({'notices': [latest, old]})
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]['start'], rows[0]['end']), ('2026-12-25', '2027-01-09'))
+
+    def test_home_shows_only_current_or_upcoming_and_links_to_details(self):
+        expired = parse_notice('steam', STEAM_URL, STEAM_DETAIL)
+        unknown = parse_notice('steam', STEAM_URL, STEAM_DETAIL.replace('December 02, 2026', 'until further notice'))
+        upcoming = parse_notice('steam', STEAM_URL, STEAM_DETAIL.replace('November 18, 2026', 'December 18, 2026').replace('December 02, 2026', 'December 23, 2026'))
+        data = {'synced_at': '2026-12-09T09:20:00+08:00', 'notices': [upcoming, expired, unknown]}
+        home = render(data, home=True)
+        self.assertEqual(home.count('data-official-activity'), 1)
+        self.assertIn('即将开始', home)
+        self.assertIn('/current-events.html#official-steam-867', home)
+        self.assertNotIn('2026-11-18 至 2026-12-02', home)
+
+    def test_parser_fails_on_changed_markup(self):
+        with self.assertRaises(ValueError):
+            parse_list("steam", '<html>Service unavailable</html>')
+        with self.assertRaises(ValueError):
+            parse_notice("chuangtian", CT_URL, '<h1>Maintenance</h1>')
+
+    def test_successful_resync_preserves_revision_time_and_failure_keeps_input(self):
+        sources = {url: CT_LIST if server == "chuangtian" else STEAM_LIST
+                   for server, source in SOURCES.items() for url in source["lists"]}
+        sources.update({CT_URL: CT_DETAIL, STEAM_URL: STEAM_DETAIL})
+        data = collect({"notices": []}, NOW, get=sources.__getitem__)
+        later = datetime(2026, 12, 9, 9, 20, tzinfo=NOW.tzinfo)
+        again = collect(data, later, get=sources.__getitem__)
+        self.assertEqual(data["notices"], again["notices"])
+        snapshot = copy.deepcopy(data)
+        del sources[CT_URL]
+        with self.assertRaises(KeyError):
+            collect(data, later, get=sources.__getitem__)
+        self.assertEqual(data, snapshot)
+
+    def test_generated_area_preserves_guides_and_escapes_external_content(self):
+        sources = {url: CT_LIST if server == "chuangtian" else STEAM_LIST
+                   for server, source in SOURCES.items() for url in source["lists"]}
+        sources.update({CT_URL: CT_DETAIL, STEAM_URL: STEAM_DETAIL})
+        data = collect({"notices": []}, NOW, get=sources.__getitem__)
+        page = '人工攻略<!-- official-events:start -->旧内容<!-- official-events:end -->客户端任务'
+        html = update_page(page, data)
+        self.assertTrue(html.startswith('人工攻略<!-- official-events:start -->'))
+        self.assertTrue(html.endswith('<!-- official-events:end -->客户端任务'))
+        self.assertNotIn('<script>', html)
+        self.assertIn('&lt;script&gt;example&lt;/script&gt;', html)
+        self.assertIn('每周三上午 09:20', html)
+        self.assertEqual(update_page(html, data), html)
+        with self.assertRaises(ValueError):
+            update_page('没有区域标记', data)
+
+
+if __name__ == "__main__":
+    unittest.main()

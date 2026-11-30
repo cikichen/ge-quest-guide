@@ -312,7 +312,7 @@ def render_activities(data, *, home=False):
     today = data["synced_at"][:10]
     current = [item for item in activities(data) if item["end"] >= today]
     result = ['<section class="current-events" aria-labelledby="current-events-heading">',
-              '<h2 id="current-events-heading">当前活动</h2>' if home else '',
+              '<h2 id="current-events-heading">当前活动</h2>' if home else '<h2 id="current-events-heading">按服务器查看活动</h2>',
               '<p class="source-note">按官网公布的日期整理；开始和结束当天为维护切换日，实际开放以游戏内为准。</p>',
               '<div class="current-server-grid">']
     for server, config in SOURCES.items():
@@ -340,27 +340,68 @@ def render_activities(data, *, home=False):
 
 
 def render_notice_lines(lines):
-    """将公告里的连续表格行恢复为可横向滚动的奖励表，缺省列沿用原文分组。"""
+    """保留公告小节与列表；把奖励表恢复为按关卡或 NPC 分组的表格。"""
     result = []
-    table_width = 0
-    for line in lines:
-        if " | " in line:
-            cells = line.split(" | ")
-            if not table_width:
-                table_width = len(cells)
-                result.append('<div class="table-wrap"><table><thead><tr>'
-                              + ''.join(f'<th scope="col">{escape(cell)}</th>' for cell in cells)
-                              + '</tr></thead><tbody>')
+    headings = {
+        "活动时间", "参与条件", "参与方式", "关卡通关奖励", "本期隐藏奖励",
+        "我也能享受秋天了！（Now I can enjoy autumn too!）",
+        "保持警觉！（Keep Your Wits About You!）",
+        "Event Period", "Who Can Participate", "How to Participate",
+        "Stage Clear Rewards", "This Season's Hidden Reward",
+        "Daily Event Quest Completion Rewards",
+        "Additional Rewards by Quest Completion Count",
+        "Additional Rewards by Event Completion Count",
+    }
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        heading = line.removeprefix("- ")
+        if (heading in headings or line.startswith((
+                "- 每日任务奖励（", "- 每日活动任务完成奖励", "- 按任务完成次数",
+                "- 按活动完成次数", "- 各 NPC 好感度达到上限", "- 全关卡通关额外奖励"))):
+            result.append(f'<h5 class="notice-section-heading">{escape(heading)}</h5>')
+        elif " | " in line:
+            headers = line.split(" | ")
+            rows = []
+            index += 1
+            while index < len(lines) and " | " in lines[index]:
+                cells = lines[index].split(" | ")
+                rows.append([""] * max(0, len(headers) - len(cells)) + cells)
+                index += 1
+            table_class = ' class="grouped-rewards"' if len(headers) > 2 else ''
+            result.append(f'<div class="table-wrap"><table{table_class}><thead><tr>'
+                          + ''.join(f'<th scope="col">{escape(cell)}</th>' for cell in headers)
+                          + '</tr></thead><tbody>')
+            for row_index, cells in enumerate(rows):
+                rendered_cells = []
+                for column, cell in enumerate(cells):
+                    rowspan = 1
+                    if len(headers) > 2 and column == 0:
+                        if not cell:
+                            continue
+                        for following in rows[row_index + 1:]:
+                            if following[0]:
+                                break
+                            rowspan += 1
+                    span = f' rowspan="{rowspan}"' if rowspan > 1 else ''
+                    bilingual = re.fullmatch(r'([^（]+)（([A-Za-z].*)）', cell)
+                    if bilingual:
+                        content = f'{escape(bilingual[1])}<span class="reward-original-name">{escape(bilingual[2])}</span>'
+                    else:
+                        content = escape(cell)
+                    rendered_cells.append(f'<td{span}>{content}</td>')
+                result.append('<tr>' + ''.join(rendered_cells) + '</tr>')
+            result.append('</tbody></table></div>')
+            continue
+        elif line.startswith("- "):
+            item = f'<li>{escape(line[2:])}</li>'
+            if result and result[-1].endswith('</ul>'):
+                result[-1] = result[-1][:-5] + item + '</ul>'
             else:
-                cells = [""] * max(0, table_width - len(cells)) + cells
-                result.append('<tr>' + ''.join(f'<td>{escape(cell)}</td>' for cell in cells) + '</tr>')
+                result.append('<ul class="notice-instructions">' + item + '</ul>')
         else:
-            if table_width:
-                result.append('</tbody></table></div>')
-                table_width = 0
             result.append(f'<p>{escape(line)}</p>')
-    if table_width:
-        result.append('</tbody></table></div>')
+        index += 1
     return '\n'.join(result)
 
 
@@ -408,15 +449,21 @@ def render(data, *, home=False):
                                   f'<span class="event-status" data-start="{start}" data-end="{end}">按公告日期：{state}</span></p>')
                 elif notice["kind"] == "event":
                     result.append('<p class="source-note">本条未提取到完整活动日期，请以原文为准。</p>')
-                result.append(f'<p class="official-source"><a href="{escape(notice["url"])}" target="_blank" rel="noopener">查看官方原文</a></p>')
                 if translation:
-                    result.append('<p class="source-note">社区中文翻译，专有名词附英文供查找；以官方原文为准。</p>')
-                    result.append(render_notice_lines(translation["lines"]))
+                    result.append(f'<p class="notice-overview">{escape(translation["summary"])}</p>')
+                    lines = translation["lines"]
+                    # 日期已在上方标明，正文从参与条件开始；完整公告保留在英文原文中。
+                    start = lines.index("参与条件") if "参与条件" in lines else 0
+                    end = lines.index("谢谢大家。") if "谢谢大家。" in lines else len(lines)
+                    result.append(render_notice_lines(lines[start:end]))
+                    result.append('<p class="source-note notice-attribution">社区中文整理 · '
+                                  f'<a href="{escape(notice["url"])}" target="_blank" rel="noopener">以官方原文为准</a></p>')
                     result.append('<details class="official-original" lang="en"><summary lang="zh-CN">展开英文原文</summary>')
                     result.append(f'<p>{escape(notice["title"])}</p>')
                     result.append(render_notice_lines(notice["lines"]))
                     result.append('</details>')
                 else:
+                    result.append(f'<p class="official-source"><a href="{escape(notice["url"])}" target="_blank" rel="noopener">查看官方原文</a></p>')
                     if notice.get("translation_outdated"):
                         result.append('<p class="source-note">官网已修改本公告，中文翻译待校对，以下显示最新英文原文。</p>')
                     elif server == "steam" and notice["kind"] == "event":

@@ -8,7 +8,7 @@ import unittest
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from sync_official_events import activities, collect, parse_list, parse_notice, render, SOURCES, update_page, with_translations
+from sync_official_events import activities, collect, parse_list, parse_notice, render, render_notice_lines, SOURCES, update_page, with_translations
 
 
 CT_URL = "https://ge.8yx.com/news/detail?id=11800"
@@ -142,7 +142,7 @@ class OfficialEventsTests(unittest.TestCase):
         data = collect({"notices": []}, NOW, get=sources.__getitem__)
         notice = next(n for n in data["notices"] if n["server"] == "steam")
         translations = {notice["id"]: {"source_sha256": notice["sha256"], "title": "突破极限",
-                        "summary": "挑战关卡领取奖励。", "lines": ["道具 | 数量", "活动卡 | 2", "<script>中文</script>"]}}
+                        "summary": "挑战关卡领取奖励。", "lines": ["关卡通关奖励", "- 与 NPC 对话领取活动奖励。", "道具 | 数量", "活动卡 | 2", "<script>中文</script>"]}}
         localized = with_translations(data, translations)
         home = render(localized, home=True)
         detail = render(localized)
@@ -151,6 +151,8 @@ class OfficialEventsTests(unittest.TestCase):
         self.assertIn('<summary lang="zh-CN">展开英文原文</summary>', detail)
         self.assertIn('Limit Break Event', detail)
         self.assertIn('<td>活动卡</td><td>2</td>', detail)
+        self.assertIn('<h5 class="notice-section-heading">关卡通关奖励</h5>', detail)
+        self.assertIn('<ul class="notice-instructions">', detail)
         self.assertIn('&lt;script&gt;中文&lt;/script&gt;', detail)
         self.assertNotIn('<script>', detail)
         self.assertNotIn('translation', notice)
@@ -184,6 +186,18 @@ class OfficialEventsTests(unittest.TestCase):
                         self.assertEqual(original[0], translated[0])
                     for value in re.findall(r'[+-]\d+%?', ' '.join(original)):
                         self.assertIn(value, ' '.join(translated))
+
+    def test_multiple_rewards_remain_associated_with_their_stage(self):
+        html = render_notice_lines([
+            '关卡通关奖励', '关卡 | 道具 | 数量',
+            '10 | 活动用灵魂水晶（Event Soul Crystal） | 2',
+            '<script>第二份奖励</script> | 5', '20 | 角色卡 | 1',
+        ])
+        self.assertIn('<td rowspan="2">10</td>', html)
+        self.assertIn('活动用灵魂水晶<span class="reward-original-name">Event Soul Crystal</span>', html)
+        self.assertIn('<tr><td>&lt;script&gt;第二份奖励&lt;/script&gt;</td><td>5</td></tr>', html)
+        self.assertIn('<tr><td>20</td><td>角色卡</td><td>1</td></tr>', html)
+        self.assertNotIn('<script>', html)
 
 
 if __name__ == "__main__":

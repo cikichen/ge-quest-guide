@@ -87,6 +87,16 @@ class OfficialEventsTests(unittest.TestCase):
         self.assertIn('/current-events.html#official-steam-867', home)
         self.assertNotIn('2026-11-18 至 2026-12-02', home)
 
+    def test_home_includes_later_events_to_replace_expired_preview_rows(self):
+        notices = []
+        for number, end in enumerate(('02', '09', '16', '23'), 1):
+            html = STEAM_DETAIL.replace('Limit Break Event', f'Event {number}').replace('December 02, 2026', f'December {end}, 2026')
+            notices.append(parse_notice('steam', STEAM_URL, html))
+        data = {'synced_at': '2026-11-30T09:20:00+08:00', 'notices': notices}
+        home = render(data, home=True)
+        self.assertEqual(home.count('data-official-activity'), 4)
+        self.assertIn('Event 4', home)
+
     def test_parser_fails_on_changed_markup(self):
         with self.assertRaises(ValueError):
             parse_list("steam", '<html>Service unavailable</html>')

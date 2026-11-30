@@ -358,7 +358,9 @@
     row.querySelector('.activity-state').textContent = today > end ? '已结束' : today < start ? '即将开始' : today === start || today === end ? '维护切换日' : '进行中';
   });
   document.querySelectorAll('.official-activity-group').forEach(group => {
-    group.querySelector('.activity-empty').hidden = Boolean(group.querySelector('[data-official-activity]:not([hidden])'));
+    const available = [...group.querySelectorAll('[data-official-activity]:not([hidden])')];
+    if (document.body.classList.contains('home-page')) available.slice(3).forEach(row => { row.hidden = true; });
+    group.querySelector('.activity-empty').hidden = available.length > 0;
   });
   // 活动入口直接打开对应公告，包括归档中的公告。
   const revealNotice = () => {

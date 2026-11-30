@@ -302,7 +302,7 @@ def render_activities(data, *, home=False):
         rows = [item for item in current if item["server"] == server]
         result.extend([f'<section class="official-activity-group" id="current-{server}">',
                        f'<h3>{config["name"]}</h3>', '<ul class="current-activity-list">'])
-        for item in rows[:3] if home else rows:
+        for item in rows:
             href = ('/current-events.html' if home else '') + '#' + item['notice']
             title = escape(item["title"])
             state = "即将开始" if today < item["start"] else "维护切换日" if today in (item["start"], item["end"]) else "进行中"

@@ -7,6 +7,7 @@
     { href: '/quests.html', text: '任务资料库' },
     { href: '/characters.html', text: '角色与天赋' },
     { href: '/dungeons.html', text: '副本与日常' },
+    { href: '/farm.html', text: '农场' },
     { href: '/economy.html', text: '搬砖经济' },
     { href: '/tools.html', text: '技巧工具' },
     { href: '/downloads.html', text: '资料索引' }

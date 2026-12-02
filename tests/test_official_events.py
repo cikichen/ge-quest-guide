@@ -223,11 +223,13 @@ class AutomaticTranslationTests(unittest.TestCase):
                            'responseData': {'translatedText': translated}})
 
     def test_new_activity_preserves_tables_original_and_marks_machine_translation(self):
+        self.notice['lines'][0:0] = ['Item | Quantity', 'Event Card | 1', 'Thank you.']
         self.notice['lines'].insert(-1, 'Event Card | 3')
         translated = auto_translate(self.data, {}, {}, get=self.api)
         entry = translated[self.notice['id']]
         self.assertEqual(entry['title'], '突破极限活动')
-        self.assertIn('道具 | 数量', entry['lines'])
+        self.assertEqual(entry['lines'].count('道具 | 数量'), 2)
+        self.assertIn('活动卡（Event Card） | 1', entry['lines'])
         self.assertIn('活动卡（Event Card） | 2', entry['lines'])
         self.assertIn('活动卡（Event Card） | 3', entry['lines'])
         self.assertEqual(self.calls.count('Event Card'), 1)

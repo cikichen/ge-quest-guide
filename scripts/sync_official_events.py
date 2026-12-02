@@ -334,13 +334,8 @@ def auto_translate(data, translations, cache, *, get=fetch, limit=5000):
             continue
         try:
             title = translate(notice["title"])
-            original = notice["lines"]
-            if "Who Can Participate" in original:
-                original = original[original.index("Who Can Participate"):]
-            if "Thank you." in original:
-                original = original[:original.index("Thank you.")]
             lines = []
-            for line in original:
+            for line in notice["lines"]:
                 if " | " in line:
                     cells = []
                     for cell in line.split(" | "):

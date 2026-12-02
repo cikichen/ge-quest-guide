@@ -4,8 +4,11 @@ on:
   push:
     branches: [main]
   schedule:
-    # UTC 01:20 = 北京时间／新加坡时间每周三上午 09:20。
-    - cron: '20 1 * * 3'
+    # Weekly sync and catch-up in Singapore time.
+    - cron: '20 9 * * 3'
+      timezone: Asia/Singapore
+    - cron: '27 11 * * 3'
+      timezone: Asia/Singapore
   workflow_dispatch:
 
 concurrency:
@@ -20,13 +23,40 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
-      - name: Test announcement parsing
-        run: python3 -m unittest discover -s tests -v
+        with:
+          ref: ${{ github.event_name == 'schedule' && github.event.repository.default_branch || github.sha }}
+      - name: Check whether the weekly sync is due
+        id: weekly_sync
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timedelta
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          now = datetime.now(ZoneInfo('Asia/Singapore'))
+          wednesday = now - timedelta(days=(now.weekday() - 2) % 7)
+          due = wednesday.replace(hour=9, minute=20, second=0, microsecond=0)
+          if due > now:
+              due -= timedelta(days=7)
+
+          data = json.loads(Path('assets/official-events.json').read_text(encoding='utf-8'))
+          last_sync = datetime.fromisoformat(data['synced_at'])
+          should_sync = last_sync < due
+          print(f'Weekly sync due at {due.isoformat()}, last sync at {last_sync.isoformat()}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              print(f'needed={str(should_sync).lower()}', file=output)
+          PY
       - name: Sync official announcements
-        if: github.event_name != 'push'
+        id: sync
+        if: github.event_name == 'workflow_dispatch' || steps.weekly_sync.outputs.needed == 'true'
         run: python3 scripts/sync_official_events.py
+      - name: Validate announcements before publish
+        run: python3 -m unittest discover -s tests -v
       - name: Save successful sync
-        if: github.event_name != 'push'
+        if: steps.sync.outcome == 'success'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

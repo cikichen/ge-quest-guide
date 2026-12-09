@@ -373,5 +373,38 @@
     ],
     "provider": "MyMemory",
     "translated_at": "2026-12-02T11:15:25+08:00"
+  },
+  "official-steam-876": {
+    "source_sha256": "d9a431a40a25664a36034630d6c5044ccaea50e29fe144e21c0ddf6cbfb903c7",
+    "title": "2026年“这颗心能被翻译吗？”活动",
+    "summary": "进入城镇时，系统将向您发送活动任务邮件，您可以与雷博德市区中心的NPC“小狗”交谈，以开始任务。",
+    "lines": [
+      "各位开拓者，大家好。",
+      "2026 Can This Heart Be Translated? event will start after the Scheduled Maintenance on December 09, 2026, and will be held for 3 weeks!",
+      "活动时间",
+      "FROM the scheduled maintenance on December 09, 2026 TO the scheduled maintenance on December 30, 2026",
+      "参与条件",
+      "- 此活动面向所有家庭开放",
+      "参与方式",
+      "- 进入城镇时，系统将向您发送活动任务邮件，您可以与雷博德市区中心的NPC“小狗”交谈，以开始任务。",
+      "- 每日活动任务完成奖励",
+      "道具 | 数量",
+      "活动灵魂水晶（Event Soul Crystal） | 2",
+      "高级A经验卡（Superior A EXP Card） | 10",
+      "- 每次完成 Quest 任务均可获得额外奖励",
+      "完成次数 | 道具 | 数量",
+      "1 | 活动高阶大师卡片（Event High Master Card） | 3",
+      "2 | 活动兵营槽位许可证（Event Barrack Slot License） | 5",
+      "3 | 活动：莎拉的泪水（Event Tears of Sara） | 1",
+      "6 | 活动星星泪滴（Event Star Teardrop） | 1",
+      "7 | 高级B经验卡（Superior B EXP Card） | 10",
+      "11 | 收藏神圣角色卡盒优惠券（Collection Sacred Character Card Box Coupon） | 1",
+      "12 | 神秘鲁道夫玩偶（7天）（Mystical Rudolph Doll (7 Days)） | 1",
+      "13 | 活动 5 元素武器召唤石（Event 5 Elemental Weapon Summon Stone） | 1",
+      "谢谢大家。",
+      "imcGAMES"
+    ],
+    "provider": "MyMemory",
+    "translated_at": "2026-12-09T20:56:07+08:00"
   }
 }

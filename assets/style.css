@@ -566,6 +566,29 @@ details.client-record[open] > summary h2::after { transform: rotate(45deg); }
 .quest-stage-list > li > h4 { border: 0; padding: 0; margin: 0; font: 600 var(--reading-size, 1rem)/1.7 var(--site-body-font); color: var(--site-fg); white-space: pre-line; overflow-wrap: anywhere; }
 .quest-stage-list > li > h4 span { display: block; font-size: 0.875rem; color: var(--site-muted); }
 .quest-stage-list .quest-stage-reward { margin-bottom: 0; }
+
+/* Manual progress for route stages and the existing written walkthroughs. */
+.quest-task-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-block: 8px 16px; }
+.quest-task-status { color: var(--site-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.quest-task-progress a, .quest-task-progress button { display: inline-flex; align-items: center; min-height: 44px; font: 400 0.875rem/1.5 var(--site-body-font); }
+.quest-task-progress button { padding: 8px 12px; border: 1px solid var(--site-border); border-radius: 6px; background: var(--site-bg); color: var(--site-muted); cursor: pointer; }
+.quest-task-progress button:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent-line); color: var(--site-fg); }
+.quest-task-progress button:active:not(:disabled) { transform: translateY(1px); }
+.quest-task-progress button:disabled { opacity: 0.5; cursor: default; }
+.route-progress > a { min-width: 0; flex: 1 1 240px; overflow-wrap: anywhere; }
+.content .task-steps li.quest-progress-step,
+.content .flow > li.quest-progress-step,
+.content .quest-stage-list > li.quest-progress-step { position: relative; min-height: 44px; padding: 8px 12px 8px 48px; margin-bottom: 8px; border-radius: 6px; scroll-margin-top: calc(var(--header-height) + 24px); }
+.content .quest-stage-list > li.quest-progress-step { padding-block: 16px; }
+.content li.quest-progress-step::before { display: none; }
+.content .quest-flow .flow > li.quest-progress-step:not(.num) { padding-left: 80px; }
+.content .quest-flow .flow > li.quest-progress-step:not(.num)::before { display: block; left: 48px; top: 12px; }
+.quest-progress-step.is-step-complete { background: rgba(127, 196, 138, 0.06); }
+.quest-progress-step.is-current-step { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.quest-step-check { position: absolute; top: 0; left: 0; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; cursor: pointer; }
+.quest-stage-list .quest-step-check { top: 12px; }
+.quest-step-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--site-accent); cursor: pointer; }
+.quest-step-marker { display: block; margin-bottom: 4px; font: 600 0.875rem/1.5 var(--site-body-font); color: var(--site-accent); }
 .task-route-page .content { max-width: 1040px; margin-inline: auto; width: 100%; }
 .task-route-page .chapter-pager { margin-bottom: 24px; }
 @media (min-width: 900px) {

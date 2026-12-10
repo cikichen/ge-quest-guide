@@ -70,6 +70,23 @@ jobs:
           mkdir _site
           cp .nojekyll CNAME ./*.html _site/
           cp -R assets images client-quests task-routes downloads _site/
+          python3 - <<'PY'
+          import hashlib
+          import re
+          from pathlib import Path
+
+          site = Path('_site')
+          versions = {
+              name: hashlib.sha256((site / 'assets' / name).read_bytes()).hexdigest()[:12]
+              for name in ('style.css', 'task-routes.js')
+          }
+          references = re.compile(r"""(/assets/(style\.css|task-routes\.js))(?:\?[^"'\s<>]*)?""")
+          for page in site.rglob('*.html'):
+              original = page.read_text(encoding='utf-8')
+              versioned = references.sub(lambda match: f'{match[1]}?v={versions[match[2]]}', original)
+              if versioned != original:
+                  page.write_text(versioned, encoding='utf-8')
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

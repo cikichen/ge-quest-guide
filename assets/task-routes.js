@@ -1,4 +1,4 @@
-(function () {
+(async function () {
   const directory = document.querySelector('.category-task-routes');
   const filter = directory?.querySelector('.route-directory-filters');
   if (filter) {
@@ -102,8 +102,8 @@
   // Track a task's actionable steps once; expanded source copies and notes stay read-only.
   const ownerSelector = '.task[id], .task-flow[data-task-key], details.chapter[id]';
   const stepsByOwner = new Map();
-  document.querySelectorAll('.quest-stage-list > li, .task-steps > ol > li, .task-steps > ul > li, .flow > li').forEach(step => {
-    if (step.matches('.note, .hd') || step.closest('.route-extra, details.src, .pre, [data-continued-in]')) return;
+  document.querySelectorAll('.quest-stage-list > li, .task-steps > ol > li, .task-steps > ul > li, .flow > li, .guide-prose > ol > li').forEach(step => {
+    if (step.matches('.note, .hd') || step.closest('.route-extra, details.src, [data-continued-in]')) return;
     const owner = step.closest(ownerSelector);
     if (!owner || owner.querySelector(':scope > [data-continued-in]')) return;
     if (!stepsByOwner.has(owner)) stepsByOwner.set(owner, []);
@@ -118,6 +118,28 @@
   }));
   if (!groups.length) return;
 
+  const scriptURL = new URL(document.currentScript.src);
+  const prerequisitesURL = new URL('task-prerequisites.json', scriptURL);
+  prerequisitesURL.search = scriptURL.search;
+  const prerequisites = await fetch(prerequisitesURL).then(response => {
+    if (!response.ok) throw new Error('Task prerequisites unavailable');
+    return response.json();
+  }).catch(() => null);
+  const requires = prerequisites?.requires || {};
+  const totals = prerequisites?.totals || {};
+  const dependents = new Map();
+  for (const [key, requirements] of Object.entries(requires)) {
+    for (const previous of new Set(requirements.flat())) {
+      if (!dependents.has(previous)) dependents.set(previous, []);
+      dependents.get(previous).push(key);
+    }
+  }
+  const visiblePredecessors = new Map();
+  groups.forEach((group, index) => {
+    totals[group.key] = group.steps.length || 1;
+    if (index && group.owner.matches('.task-flow')) visiblePredecessors.set(group.key, groups[index - 1].key);
+  });
+
   let panel = document.querySelector('.route-progress');
   if (!panel) {
     panel = document.createElement('div');
@@ -129,7 +151,9 @@
   }
   panel.hidden = false;
   const saveNote = panel.querySelector('#route-save-note');
-  const instructions = '勾选某步，同一任务前面的步骤一并完成；取消某步，从这步重新做。';
+  const instructions = prerequisites
+    ? '勾选某步，此前步骤及关联前置任务一并完成；取消或重置会回退依赖它的后续任务。'
+    : '前置关系加载失败，当前仅记录本任务步骤，请刷新重试。';
   const storageKey = 'ge-task-step-progress-v1';
   const state = { tasks: {}, last: {} };
   let storage = null;
@@ -153,9 +177,33 @@
         state.tasks = Object.fromEntries(completed.filter(key => typeof key === 'string').map(key => [key, Number.MAX_SAFE_INTEGER]));
       }
     }
-    storage.setItem(storageKey, JSON.stringify(state));
   } catch {
     storage = null;
+  }
+
+  const completePrerequisites = (key, followVisibleRoute = false) => {
+    const pending = [key];
+    const visited = new Set();
+    while (pending.length) {
+      const current = pending.pop();
+      if (visited.has(current)) continue;
+      visited.add(current);
+      for (const alternatives of requires[current] || []) {
+        const previous = (followVisibleRoute && alternatives.find(option => option === visiblePredecessors.get(current)))
+          || alternatives.find(option => state.tasks[option] >= totals[option])
+          || alternatives.find(option => state.tasks[option] > 0) || alternatives[0];
+        state.tasks[previous] = totals[previous];
+        pending.push(previous);
+      }
+    }
+  };
+  // Backfill prerequisite marks for progress saved by the earlier, per-task release.
+  for (const [key, count] of Object.entries(state.tasks)) {
+    if (count > 0) completePrerequisites(key);
+  }
+  if (storage) {
+    try { storage.setItem(storageKey, JSON.stringify(state)); }
+    catch { storage = null; }
   }
 
   const renderProgress = () => {
@@ -200,6 +248,24 @@
   const setProgress = (group, count) => {
     state.tasks[group.key] = count;
     state.last[location.pathname] = group.key;
+    if (count > 0) completePrerequisites(group.key, true);
+    if (count < group.total) {
+      const pending = [group.key];
+      const visited = new Set();
+      while (pending.length) {
+        const current = pending.pop();
+        if (visited.has(current)) continue;
+        visited.add(current);
+        for (const next of dependents.get(current) || []) {
+          const missing = requires[next].some(alternatives =>
+            !alternatives.some(previous => state.tasks[previous] >= totals[previous]));
+          if (missing) {
+            state.tasks[next] = 0;
+            pending.push(next);
+          }
+        }
+      }
+    }
     if (storage) {
       try { storage.setItem(storageKey, JSON.stringify(state)); }
       catch { storage = null; }

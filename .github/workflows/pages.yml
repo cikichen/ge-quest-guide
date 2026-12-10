@@ -55,6 +55,8 @@ jobs:
         run: python3 scripts/sync_official_events.py
       - name: Validate announcements before publish
         run: python3 -m unittest discover -s tests -v
+      - name: Validate task prerequisite links
+        run: python3 scripts/build_task_prerequisites.py --check
       - name: Save successful sync
         if: steps.sync.outcome == 'success'
         run: |
@@ -80,6 +82,10 @@ jobs:
               name: hashlib.sha256((site / 'assets' / name).read_bytes()).hexdigest()[:12]
               for name in ('style.css', 'task-routes.js')
           }
+          versions['task-routes.js'] = hashlib.sha256(
+              (site / 'assets/task-routes.js').read_bytes()
+              + (site / 'assets/task-prerequisites.json').read_bytes()
+          ).hexdigest()[:12]
           references = re.compile(r"""(/assets/(style\.css|task-routes\.js))(?:\?[^"'\s<>]*)?""")
           for page in site.rglob('*.html'):
               original = page.read_text(encoding='utf-8')

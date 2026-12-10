@@ -273,10 +273,13 @@
   // search
   const input = header.querySelector('input');
   const panel = header.querySelector('.search-results');
+  const scriptURL = new URL(document.currentScript.src);
+  const searchURL = new URL('search-index.json', scriptURL);
+  searchURL.search = scriptURL.search;
   let index = null;
   const load = () => {
     if (index) return Promise.resolve(index);
-    return fetch(basePath + '/assets/search-index.json?v=20261129l').then(r => {
+    return fetch(searchURL).then(r => {
       if (!r.ok) throw new Error('搜索索引加载失败');
       return r.json();
     }).then(d => (index = d));

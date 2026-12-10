@@ -148,6 +148,18 @@ blockquote p:last-child { margin-bottom: 0; }
 .home-page #quick { margin-top: 32px; }
 .home-page .card { padding: calc(20px * var(--site-space)); }
 .home-page .card .meta { margin-top: 4px; padding-top: 0; }
+.today-tasks { margin: 28px 0 8px; padding: 16px 20px 8px; border: 1px solid var(--accent-line); border-radius: var(--site-radius); background: var(--site-surface); }
+.today-tasks-head, .task-calendar-label { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 20px; flex-wrap: wrap; }
+.today-tasks h2 { margin: 0; padding: 0; border: 0; }
+.today-tasks-head a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+.today-tasks > .source-note { margin: 4px 0 6px; }
+.task-calendar-list { list-style: none; margin: 0; padding: 0; }
+.task-calendar-list > li { padding: 12px 0 8px; border-top: 1px solid var(--site-border); }
+.task-calendar-label h3 { margin: 0; font-family: var(--site-body-font); font-size: 1rem; }
+.task-calendar-label span { color: var(--site-accent); font-size: .875rem; }
+.task-calendar-list p { margin: 4px 0 0; }
+.task-calendar-links { display: flex; gap: 4px 18px; flex-wrap: wrap; }
+.task-calendar-links a { display: inline-flex; align-items: center; min-height: 36px; font-size: .875rem; }
 .chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--site-border); background: var(--site-surface); color: var(--site-fg); font-size: 14px; }
 .chip-primary { border-color: var(--accent-line); background: var(--accent-soft); color: var(--site-accent); }
 .chip:hover { border-color: var(--accent-line); text-decoration: none; color: var(--site-accent); }

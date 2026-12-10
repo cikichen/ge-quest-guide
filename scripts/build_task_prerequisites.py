@@ -60,6 +60,23 @@ CLIENT_STORY_CHAINS = [
      'main-history-etc_scenario_burlon3'],
 ]
 
+# These quests branch from a shared story or unlock independent repeatable jobs.
+# IDs are shared by the two clients; each server gets its own progress links.
+CLIENT_PREREQUISITE_OVERRIDES = {
+    138002: 132006,  # The dark and justice branches are mutually exclusive.
+    133007: 133006,  # Pal's proposal unlocks the weekly crystal hand-in.
+    **dict.fromkeys(range(131506, 131512), 131512),  # Six separate Symbol jobs.
+    142306: 142305,  # Durang's questionnaire chain precedes his daily.
+    142163: 142162,  # The first café mission unlocks the repeatable version.
+    **dict.fromkeys(range(142212, 142215), 142211),  # Victor's random material jobs.
+    **dict.fromkeys(range(142302, 142305), 142301),  # Ork's random book jobs.
+    **dict.fromkeys(range(142308, 142312), 142307),  # Lica's random thesis jobs.
+    **dict.fromkeys(range(142312, 142316), 142316),  # Simon and Daniel's introduction.
+    142601: 142600,  # First Bristia Scar route opens the weapon fragment job.
+    142605: 142604,  # The second route opens the soldier tag job.
+    150101: 150007,  # Jack's story opens the night patrol daily.
+}
+
 
 class GuideProgress(HTMLParser):
     """Collect the same actionable lists as task-routes.js, excluding source copies."""
@@ -154,6 +171,8 @@ def build(root=ROOT):
             for previous, current in zip(chain, chain[1:]):
                 if (server, previous) in stories and (server, current) in stories:
                     requires[stories[(server, current)][0]].append([stories[(server, previous)][-1]])
+        for current, previous in CLIENT_PREREQUISITE_OVERRIDES.items():
+            requires[f'{server}:quest-{current}'] = [[f'{server}:quest-{previous}']]
     linked = set(requires) | {key for groups in requires.values() for group in groups for key in group}
     for key in linked:
         if key in client_totals:

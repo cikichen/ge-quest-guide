@@ -28,7 +28,8 @@
             const matchesQuery = exactMap ? normalize(region.dataset.routeMap) === search : exactId ? matches.length > 0 : row.dataset.routeSearch.includes(search);
             row.hidden = !serverMatches || !matchesQuery;
             const routeMatch = normalize(row.dataset.routeTitle) === search;
-            row.querySelector('a').href = row.dataset.routeUrl + (matches.length && !routeMatch && !exactMap ? '#' + matches[0].id : '');
+            const anchor = matches.length && !routeMatch && !exactMap ? matches[0].id : row.dataset.routeAnchor;
+            row.querySelector('a').href = row.dataset.routeUrl + (anchor ? '#' + anchor : '');
             if (!row.hidden) count++;
           });
           region.hidden = count === 0;

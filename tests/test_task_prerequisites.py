@@ -50,6 +50,28 @@ class TaskPrerequisiteTests(unittest.TestCase):
         self.assertIn(['steam:quest-133002', 'steam:quest-133003'],
                       self.graph['requires']['steam:quest-132003'])
 
+    def test_byron_black_and_white_choices_are_separate(self):
+        for server in ['chuangtian', 'steam']:
+            dark = f'{server}:quest-138002'
+            justice = f'{server}:quest-131512'
+            weekly = f'{server}:quest-133007'
+            shared = f'{server}:quest-132006'
+            self.assertEqual(self.graph['requires'][dark], [[shared]])
+            self.assertEqual(self.graph['requires'][weekly], [[f'{server}:quest-133006']])
+            self.assertNotIn(justice, self.ancestors(dark))
+            self.assertNotIn(dark, self.ancestors(justice))
+            self.assertTrue({dark, shared}.issubset(self.ancestors(weekly)))
+            self.assertNotIn(justice, self.ancestors(weekly))
+
+    def test_black_and_white_weekly_has_actionable_total(self):
+        for server in ['chuangtian', 'steam']:
+            self.assertEqual(self.graph['totals'][f'{server}:quest-133007'], 2)
+
+    def test_moved_repeat_jobs_keep_their_story_prerequisites(self):
+        for server in ['chuangtian', 'steam']:
+            for job, intro in [(142601, 142600), (142605, 142604), (150101, 150007)]:
+                self.assertIn(f'{server}:quest-{intro}', self.ancestors(f'{server}:quest-{job}'))
+
 
 if __name__ == '__main__':
     unittest.main()

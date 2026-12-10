@@ -1,0 +1,167 @@
+[
+  {
+    "id": "byron-dark-temptation",
+    "title": "拜伦 · 黑暗诱惑周常",
+    "days": [0],
+    "when": "仅周日交付",
+    "detail": "带齐 50 个玲珑水晶，回拜伦找指挥官帕尔交任务。",
+    "basis": "周日交付来自玩家补充，适用区服待确认。两服客户端均有此任务。",
+    "links": {
+      "chuangtian": "/task-routes/chuangtian-unknown-list-65b4ea275315-1.html#quest-133007",
+      "steam": "/task-routes/steam-unknown-list-65b4ea275315-1.html#quest-133007"
+    }
+  },
+  {
+    "id": "nacria-sword-officer",
+    "title": "纳克里亚城 · 利剑军官讨伐",
+    "days": [3],
+    "when": "周三 21:00（服务器时间）",
+    "detail": "利剑军官在纳克里亚城堡出现。先在艾利斯·帕尔雷莫找蕾欧娜接任务。",
+    "basis": "两服客户端任务说明。",
+    "links": {
+      "chuangtian": "/task-routes/chuangtian-unknown-list-6e9b9266bab2-1.html#quest-68220",
+      "steam": "/task-routes/steam-unknown-list-6e9b9266bab2-1.html#quest-68220"
+    }
+  },
+  {
+    "id": "ludin-hell-fragment",
+    "title": "露汀编入 · 拜伦战场地狱碎片",
+    "days": [1, 2, 3, 4, 5, 6, 0],
+    "when": "按星期轮换",
+    "detail": "「好奇心 2」要集齐七种。周一卑、周二桠、周三陌、周四麻、周五探、周六喜、周日露。",
+    "dayDetails": {
+      "1": "去拜伦战场收「地狱的碎片-卑」，用于露汀的「好奇心 2」。",
+      "2": "去拜伦战场收「地狱的碎片-桠」，用于露汀的「好奇心 2」。",
+      "3": "去拜伦战场收「地狱的碎片-陌」，用于露汀的「好奇心 2」。",
+      "4": "去拜伦战场收「地狱的碎片-麻」，用于露汀的「好奇心 2」。",
+      "5": "去拜伦战场收「地狱的碎片-探」，用于露汀的「好奇心 2」。",
+      "6": "去拜伦战场收「地狱的碎片-喜」，用于露汀的「好奇心 2」。",
+      "0": "去拜伦战场收「地狱的碎片-露」，用于露汀的「好奇心 2」。"
+    },
+    "basis": "两服客户端任务说明。",
+    "links": {
+      "chuangtian": "/task-routes/chuangtian-recruit-history-viron_scout_ludin-1.html#quest-146006",
+      "steam": "/task-routes/steam-recruit-history-viron_scout_ludin-1.html#quest-146006"
+    }
+  },
+  {
+    "id": "behemoth-weekly-rank",
+    "title": "巨兽剧集 · 燃烧的黑色火焰",
+    "days": [1, 3, 4, 5],
+    "when": "周一、周三至周五",
+    "detail": "客户端列出 Rank 本的轮换。周一巨兽 8+。周三冰与火的恶魔 3+、卡斯托尔与弗洛克斯 5+。周四火焰拉巴雷克 2、夏克密斯 6。周五死灵法师 3。任务还列有其他掉落来源。",
+    "dayDetails": {
+      "1": "Rank 8+ 巨兽。",
+      "3": "Rank 3+ 冰与火的恶魔、Rank 5+ 卡斯托尔与弗洛克斯。",
+      "4": "Rank 2 火焰拉巴雷克、Rank 6 夏克密斯（Steam：火门拉法瑞、熔岩战神）。",
+      "5": "Rank 3 死灵法师（Steam：隐蔽要塞）。"
+    },
+    "basis": "两服客户端任务说明。副本译名及其他掉落来源见对应流程。",
+    "links": {
+      "chuangtian": "/task-routes/chuangtian-episode-history-alt_episode_behemoth-1.html#quest-265",
+      "steam": "/task-routes/steam-episode-history-alt_episode_behemoth-1.html#quest-265"
+    }
+  },
+  {
+    "id": "faction-war-claude",
+    "title": "战场克劳德 · 阵营战",
+    "days": [0],
+    "when": "周日（旧攻略）",
+    "detail": "给克劳德穿上时装参战并存活至结束，流程记载需累计五次。开战时段请查所在服。",
+    "basis": "玩家历史攻略。原有资料的开战时间有差异，具体区服和时段待确认。",
+    "href": "/recruitment.html#chm-23563ec021"
+  },
+  {
+    "id": "r-shop-monthly",
+    "title": "R 币商店 · 月度更新",
+    "monthDays": [1],
+    "when": "每月 1 日（玩家资料）",
+    "detail": "可以到雷波多的 R 币商店查看新一期的兑换库存和限额。",
+    "basis": "站内搬砖攻略，适用区服与刷新时刻待确认。",
+    "href": "/economy.html#rcoin"
+  },
+  {
+    "id": "ortesia-daily-reward",
+    "title": "奥驰亚 · 每日额外奖励",
+    "daily": true,
+    "when": "服务器 00:00 前",
+    "detail": "做完伊利西亚、阿尔莫尼亚、布里顿或贝斯法纽娜的日常后，当天找对应 NPC 领取额外奖励。",
+    "basis": "两服客户端任务 77031–77034 均注明服务器午夜后无法领取。",
+    "links": {
+      "chuangtian": "/task-routes/chuangtian-repeat-list-772840ce121f-1.html#quest-77031",
+      "steam": "/task-routes/steam-repeat-list-772840ce121f-1.html#quest-77031"
+    }
+  },
+  {
+    "id": "ailis-daily-reset",
+    "title": "艾利斯 · 阵营日常",
+    "daily": true,
+    "when": "服务器午夜后重置",
+    "detail": "过午夜再进入村庄时，未完成的当日阵营委托会重置。做完后记得先交。",
+    "basis": "两服客户端伊利西亚和卡泰阵营任务说明。",
+    "href": "/repeatable.html#ailis-daily"
+  },
+  {
+    "id": "vitality-delivery",
+    "title": "活力日常 · 限时交付",
+    "daily": true,
+    "when": "接取或采集后按任务计时",
+    "detail": "螃蟹油、巨蜥皮等材料会随时间变质，部分还受入夜限制。先看任务计时，收齐后及时回报。",
+    "basis": "两服客户端任务说明和站内活力攻略。各委托的计时与交付条件不同。",
+    "href": "/dungeons.html#daily-flow"
+  },
+  {
+    "id": "rank-rotation",
+    "title": "Rank 个人副本 · 五日轮换",
+    "when": "周一至周五（旧轮换表）",
+    "detail": "周一生物、周二人族、周三恶魔、周四无生命、周五不死。开打前用 Ctrl+M 核对当前服务器的入口。",
+    "basis": "站内副本攻略，现行轮换待核。指定材料任务可优先参考各自流程。",
+    "href": "/dungeons.html#rank-rotation"
+  },
+  {
+    "id": "wc-pvp",
+    "title": "跨服世界 PVP",
+    "when": "周一至周五（旧攻略）",
+    "detail": "旧资料记载时段为 10:50–11:30。开场时间及适用区服请以游戏内为准。",
+    "basis": "站内 PVP 商店攻略。旧资料没有注明时区。",
+    "href": "/economy.html#pvp"
+  },
+  {
+    "id": "kielce-bookshop",
+    "title": "凯尔采 · 欧勒克书店日常",
+    "when": "当天交付，具体时刻待核",
+    "detail": "先完成找回藏书的前置，再接随机书皮委托。旧稿提醒「12 点前」回报，未注明中午还是午夜，接取时先看游戏提示。",
+    "basis": "《GE赠送活力每日任务》及两服任务记录 142301–142304。",
+    "href": "/repeatable.html#kielce-favor"
+  },
+  {
+    "id": "faction-weekly-access",
+    "title": "阵营与讨伐周常 · 完成条件",
+    "when": "按游戏内进度与周期",
+    "detail": "艾利斯的「可疑的机械兵」要求对应阵营进度达到 90，完成一边后须等下一轮。远古都城的「扫荡堕落怪物」须等堕落维奥莱特出现。",
+    "basis": "两服客户端周常说明和 Steam 的阵营攻略。",
+    "href": "/repeatable.html#ailis-weekly"
+  },
+  {
+    "id": "pet-hatch",
+    "title": "梦幻岛宠物 · 温室孵化",
+    "when": "按放入温室后的天数",
+    "detail": "客户端写明照顾蛋三天可孵化 Grabber。想要 Buppet 时，第二天需要喂营养。",
+    "basis": "两服客户端任务说明，天数按游戏进度。",
+    "links": {
+      "chuangtian": "/task-routes/chuangtian-unknown-history-etc_etc_pet-1.html#quest-95003",
+      "steam": "/task-routes/steam-unknown-history-etc_etc_pet-1.html#quest-95003"
+    }
+  },
+  {
+    "id": "sherryn-magic-book",
+    "title": "雪琳的魔法书",
+    "when": "分三天交材料",
+    "detail": "按顺序准备魔法书页 20 张、天神水 1 个、33 级魔法武器结晶 1 个。队伍至少两人，并包含雪琳或冰雪雪琳。",
+    "basis": "两服客户端任务说明。",
+    "links": {
+      "chuangtian": "/task-routes/chuangtian-side-history-etc_sub_sherryn-1.html#quest-50202",
+      "steam": "/task-routes/steam-side-history-etc_sub_sherryn-1.html#quest-50202"
+    }
+  }
+]

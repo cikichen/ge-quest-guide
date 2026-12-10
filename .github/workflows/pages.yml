@@ -78,15 +78,20 @@ jobs:
           from pathlib import Path
 
           site = Path('_site')
-          versions = {
-              name: hashlib.sha256((site / 'assets' / name).read_bytes()).hexdigest()[:12]
-              for name in ('style.css', 'task-routes.js')
+          assets = site / 'assets'
+          dependencies = {
+              'style.css': (),
+              'site.js': ('search-index.json',),
+              'client-quests.js': ('client-quests/index.json',),
+              'task-routes.js': ('task-prerequisites.json',),
+              'task-schedule.js': ('task-schedule.json',),
           }
-          versions['task-routes.js'] = hashlib.sha256(
-              (site / 'assets/task-routes.js').read_bytes()
-              + (site / 'assets/task-prerequisites.json').read_bytes()
-          ).hexdigest()[:12]
-          references = re.compile(r"""(/assets/(style\.css|task-routes\.js))(?:\?[^"'\s<>]*)?""")
+          versions = {
+              name: hashlib.sha256(b''.join((assets / path).read_bytes() for path in (name, *data))).hexdigest()[:12]
+              for name, data in dependencies.items()
+          }
+          names = '|'.join(map(re.escape, versions))
+          references = re.compile(rf"""(/assets/({names}))(?:\?[^"'\s<>]*)?""")
           for page in site.rglob('*.html'):
               original = page.read_text(encoding='utf-8')
               versioned = references.sub(lambda match: f'{match[1]}?v={versions[match[2]]}', original)

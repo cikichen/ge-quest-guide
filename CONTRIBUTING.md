@@ -22,4 +22,6 @@
 
 补充 Steam 活动中文翻译时，修改 `assets/official-events.zh-CN.json`，保留对应原文的 `source_sha256`，然后运行 `python3 scripts/sync_official_events.py --render-only`。参与方式、奖励数量、日期和属性应与原文逐项核对；不确定的专有名词保留英文。无需提供翻译服务密钥。
 
+特殊任务的时间表维护在 `assets/task-schedule.json`。固定星期用 `days`（周日为 0、周六为 6），固定日期用 `monthDays`，每日截止用 `daily`。这些条目按 UTC+8 的日期出现在首页；具体游戏时刻要写清服务器时间与来源。日期未核或需玩家推进后起算的条件，只收录到完整时间表。
+
 涉及同步脚本时运行 `python3 -m unittest discover -s tests -v`。修改样式或交互后，用本地静态服务器检查电脑和手机宽度；避免无关页面的批量格式化。

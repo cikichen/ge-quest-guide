@@ -1,6 +1,9 @@
 (function () {
   const form = document.getElementById('client-quest-filters');
   if (!form) return;
+  const scriptURL = new URL(document.currentScript.src);
+  const indexURL = new URL('client-quests/index.json', scriptURL);
+  indexURL.search = scriptURL.search;
   const results = document.getElementById('client-results');
   const count = document.getElementById('client-result-count');
   const empty = document.getElementById('client-empty');
@@ -62,7 +65,7 @@
     error.hidden = true;
     count.textContent = '正在加载客户端任务筛选索引…';
     form.setAttribute('aria-busy', 'true');
-    return fetch('/assets/client-quests/index.json?v=20261129j').then(response => {
+    return fetch(indexURL).then(response => {
       if (!response.ok) throw new Error('任务索引请求失败');
       return response.json();
     }).then(data => {

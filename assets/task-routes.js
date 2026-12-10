@@ -328,4 +328,8 @@
   renderProgress();
   const initialStep = document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (initialStep?.classList.contains('quest-progress-step')) revealStep(initialStep);
+  else if (!initialStep) {
+    const last = groups.find(group => group.key === state.last[location.pathname]);
+    if (last) revealStep(last.steps[last.count] || last.steps[last.steps.length - 1] || last.owner);
+  }
 })();

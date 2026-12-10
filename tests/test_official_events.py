@@ -201,6 +201,33 @@ class OfficialEventsTests(unittest.TestCase):
         self.assertIn('<tr><td>20</td><td>角色卡</td><td>1</td></tr>', html)
         self.assertNotIn('<script>', html)
 
+    def test_multi_event_translation_keeps_rewards_before_participation(self):
+        notice = parse_notice('steam', STEAM_URL, STEAM_DETAIL)
+        translation = {'source_sha256': notice['sha256'], 'title': '礼盒与每日委托',
+                       'summary': '两项活动。', 'lines': [
+                           '各位开拓者，大家好。', '礼盒开启奖励',
+                           '道具 | 数量', '礼盒奖励 | 20',
+                           '参与条件', '- 所有家族均可参加。',
+                           '每日委托奖励', '道具 | 数量', '每日奖励 | 2',
+                           '谢谢大家。',
+                       ]}
+        data = {'synced_at': NOW.isoformat(), 'notices': [notice]}
+        html = render(with_translations(data, {notice['id']: translation}))
+        self.assertIn('<td>礼盒奖励</td><td>20</td>', html)
+        self.assertIn('<td>每日奖励</td><td>2</td>', html)
+
+    def test_rank_rewards_keep_single_cell_continuations_with_their_winner(self):
+        html = render_notice_lines([
+            '持有量排名 | 奖励道具', '第 1 名 | 武器 +10 箱', '卷轴甲', '卷轴乙',
+            '第 2 名 | 武器 +9 箱', '卷轴乙', '第 3 名 | 武器 +8 箱',
+            '※ 每周维护时回收抽奖券。',
+        ])
+        self.assertIn('<td rowspan="3">第 1 名</td><td>武器 +10 箱</td>', html)
+        self.assertIn('<td rowspan="2">第 2 名</td><td>武器 +9 箱</td>', html)
+        self.assertIn('<tr><td>卷轴甲</td></tr>', html)
+        self.assertIn('<tr><td>第 3 名</td><td>武器 +8 箱</td></tr>', html)
+        self.assertIn('</table></div>\n<p>※ 每周维护时回收抽奖券。</p>', html)
+
 
 class AutomaticTranslationTests(unittest.TestCase):
     def setUp(self):

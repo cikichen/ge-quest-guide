@@ -453,6 +453,9 @@ def render_notice_lines(lines):
         "每日活动任务完成奖励", "按任务完成次数发放的额外奖励", "按活动完成次数发放的额外奖励",
         "我也能享受秋天了！（Now I can enjoy autumn too!）",
         "保持警觉！（Keep Your Wits About You!）",
+        "露西亚的神秘礼盒开启活动", "露西亚的冬季补给委托活动",
+        "露西亚的神秘礼盒内容", "累计开箱奖励", "累计开箱奖励一览",
+        "勋章", "抽奖奖励一览", "冬季代币商店兑换一览",
         "Event Period", "Who Can Participate", "How to Participate",
         "Stage Clear Rewards", "This Season's Hidden Reward",
         "Daily Event Quest Completion Rewards",
@@ -470,12 +473,20 @@ def render_notice_lines(lines):
         elif " | " in line:
             headers = line.split(" | ")
             rows = []
+            ranked_rewards = headers[0] in {"Owned", "持有量排名"}
             index += 1
-            while index < len(lines) and " | " in lines[index]:
-                cells = lines[index].split(" | ")
+            while index < len(lines):
+                if " | " in lines[index]:
+                    cells = lines[index].split(" | ")
+                elif ranked_rewards and not lines[index].startswith(("※", "- ")):
+                    # 排名奖励表的续行只有道具名，沿用上一行的名次。
+                    cells = [lines[index]]
+                else:
+                    break
                 rows.append([""] * max(0, len(headers) - len(cells)) + cells)
                 index += 1
-            table_class = ' class="grouped-rewards"' if len(headers) > 2 else ''
+            grouped = len(headers) > 2 or ranked_rewards
+            table_class = ' class="grouped-rewards"' if grouped else ''
             result.append(f'<div class="table-wrap"><table{table_class}><thead><tr>'
                           + ''.join(f'<th scope="col">{escape(cell)}</th>' for cell in headers)
                           + '</tr></thead><tbody>')
@@ -483,7 +494,7 @@ def render_notice_lines(lines):
                 rendered_cells = []
                 for column, cell in enumerate(cells):
                     rowspan = 1
-                    if len(headers) > 2 and column == 0:
+                    if grouped and column == 0:
                         if not cell:
                             continue
                         for following in rows[row_index + 1:]:
@@ -559,8 +570,8 @@ def render(data, *, home=False):
                 if translation:
                     result.append(f'<p class="notice-overview">{escape(translation["summary"])}</p>')
                     lines = translation["lines"]
-                    # 日期已在上方标明，正文从参与条件开始；完整公告保留在英文原文中。
-                    start = lines.index("参与条件") if "参与条件" in lines else 0
+                    # 多活动公告的参与条件可能出现在第二节，不能据此裁掉前文。
+                    start = 1 if lines and lines[0] == "各位开拓者，大家好。" else 0
                     end = lines.index("谢谢大家。") if "谢谢大家。" in lines else len(lines)
                     result.append(render_notice_lines(lines[start:end]))
                     attribution = "MyMemory 机器翻译，可能存在误译" if translation.get("provider") == "MyMemory" else "社区中文整理"

@@ -277,17 +277,24 @@
   const scriptURL = new URL(document.currentScript.src);
   const searchURL = new URL('search-index.json', scriptURL);
   searchURL.search = scriptURL.search;
+  const clientURL = new URL('client-database/index.json', scriptURL);
+  clientURL.search = scriptURL.search;
+  const fetchIndex = url => fetch(url).then(response => {
+    if (!response.ok) throw new Error('搜索索引加载失败');
+    return response.json();
+  });
+  let clientIndexLoad = null;
+  window.loadGEClientIndex = () => {
+    if (!clientIndexLoad) clientIndexLoad = fetchIndex(clientURL).catch(error => { clientIndexLoad = null; throw error; });
+    return clientIndexLoad;
+  };
   let index = null;
   let loadingIndex = null;
   const load = () => {
     if (index) return Promise.resolve(index);
     if (loadingIndex) return loadingIndex;
-    const clientURL = new URL('client-database/index.json', scriptURL);
-    clientURL.search = scriptURL.search;
-    loadingIndex = Promise.all([searchURL, clientURL].map(url => fetch(url).then(r => {
-      if (!r.ok) throw new Error('搜索索引加载失败');
-      return r.json();
-    }))).then(([guides, client]) => (index = [...guides, ...client.filter(row => row.v)]))
+    loadingIndex = Promise.all([fetchIndex(searchURL), window.loadGEClientIndex()])
+      .then(([guides, client]) => (index = [...guides, ...client.filter(row => row.v)]))
       .catch(error => { loadingIndex = null; throw error; });
     return loadingIndex;
   };

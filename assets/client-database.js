@@ -4,8 +4,6 @@
   const status = document.getElementById('client-data-status');
   const results = document.getElementById('client-data-results');
   const pagination = document.getElementById('client-data-pages');
-  const url = new URL('client-database/index.json', document.currentScript.src);
-  url.search = new URL(document.currentScript.src).search;
   const labels = { character: '角色', item: '物品', stance: '姿势', skill: '技能', mission: '副本', raid: '野外首领', alchemy: '炼金', map: '地图', tip: '旧版操作提示' };
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
@@ -70,10 +68,7 @@
   });
   window.addEventListener('popstate', () => { fromURL(); render(); });
   fromURL();
-  fetch(url).then(response => {
-    if (!response.ok) throw new Error('客户端资料索引加载失败');
-    return response.json();
-  }).then(data => {
+  window.loadGEClientIndex().then(data => {
     rows = data.map(row => ({ ...row, search: norm(row.s), name: norm(row.h), shortName: norm(row.h.split(/[（(]/)[0]), code: norm(row.s.split(' ID ')[0]), id: row.u.slice(row.u.lastIndexOf('-') + 1) }));
     render();
   }).catch(() => {

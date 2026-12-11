@@ -2,10 +2,13 @@
 import argparse
 import collections
 import gzip
+import hashlib
 import html
 import json
 from pathlib import Path
 import re
+from urllib.parse import parse_qs, urlsplit
+from client_database_zh import chinese, TRANSLATIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = {
@@ -35,6 +38,17 @@ LABELS = {
     'Count': '数量字段', 'WorldMapName': '世界地图名称', 'Continent': '大陆代码',
     'SaveWarp': '可记忆瞬移标记', 'LockWarp': '瞬移限制标记', 'EnablePK': 'PK 标记', 'Text': '客户端原文',
 }
+LABELS = {key: value.replace('字段', '').replace('标记', '').replace('代码', '') for key, value in LABELS.items()}
+LABELS.update({'ClassType': '类型', 'Gender': '性别', 'Home': '所属地区', 'Create': '创建方式',
+               'DefaultStance': '基础姿势', 'VeteranStance': '精英姿势', 'ExpertStance': '达人姿势',
+               'CharacterBuff': '角色增益', 'JobSkill': '职业技能', 'Continent': '大陆',
+               'SpendItemID': '消耗物品', 'RewardItem': '奖励物品', 'LWeaponType': '武器类型'})
+RAW_ONLY = {'Name', 'ItemName', 'EngName', 'InfoView', 'AutoInspect', 'Npc', 'CreationCard', 'CollectCard',
+            'EndQuestProperty', 'EndQuestComplete', 'PreProperty1', 'PreProperty2', 'PreProperty3',
+            'Property', 'DropItem', 'Rulletlist', 'Item_Enter', 'Item_Play', 'Item_Request'}
+SOURCE_LABELS = {'shop': '商店购买', 'mission': '副本掉落', 'raid': '首领奖励', 'bundle': '礼包内容',
+                 'box': '开箱候选', 'craft': '制作合成', 'farm': '农场合成', 'monster': '怪物掉落',
+                 'quest': '任务奖励', 'quest-drop': '任务限定掉落'}
 
 
 def plain(value):
@@ -43,7 +57,11 @@ def plain(value):
     return re.sub(r'\{(?:/|/?(?:b|i|s|u)|/?font[^{}]*|/?color[^{}]*|/?#?[0-9a-fA-F]{6,8}|img[^{}]*)\}', '', value)
 
 
-def build(data):
+def build(data, acquisition=None):
+    if acquisition is None:
+        acquisition = json.loads(gzip.decompress((ROOT / 'data/client-database/item-sources.json.gz').read_bytes()))
+    if acquisition['profile_id'] != data['profile_id']:
+        raise ValueError('获取途径与资料快照版本不符')
     records = data['records']
     if len({r['key'] for r in records}) != len(records):
         raise ValueError('客户端条目键重复')
@@ -60,6 +78,14 @@ def build(data):
             by_code[(row['kind'], row['code'])].append(row)
         by_id[(row['kind'], row['id'])].append(row)
     regional = {(r['table'].removeprefix('steam/'), r['id']) for r in records if r['table'].startswith('steam/')}
+    names = {r['key']: plain(chinese(r['name'])) for r in records}
+    quest_index = {row['class_name']: row for row in json.loads((ROOT / 'assets/client-quests/index.json').read_text()) if row['server'] == 'steam'}
+    for row in records:
+        if names[row['key']] == '客户端未提供文本' or (row['kind'] == 'map' and not re.search('[\u4e00-\u9fff]', names[row['key']])):
+            names[row['key']] = f'未命名{categories[row["kind"]]}（ID {row["id"]}）'
+        elif row['kind'] == 'item' and re.fullmatch(r'\[?[A-Za-z0-9]\]?', names[row['key']]):
+            token = names[row['key']].strip('[]')
+            names[row['key']] = ('数字 ' if token.isdigit() else '字母 ') + names[row['key']]
     outputs, index = {}, []
     esc = lambda value: html.escape(str(value), quote=True)
     def shell(title, content, scripts=''):
@@ -69,7 +95,7 @@ def build(data):
 <body class="library-page client-database-page"><div class="container"><main class="page full"><article class="content wide">{content}</article></main></div>
 <script src="/assets/site.js?v=20261211"></script>{scripts}</body></html>\n'''
         return '\n'.join(line.rstrip() for line in page.splitlines()) + '\n'
-    note = ('Steam 国际服 · 2026年12月11日客户端快照。中文来自当前安装的玩家汉化词典。'
+    note = ('Steam 国际服 · 2026年12月11日客户端快照。中文来自玩家汉化词典及本站补译。'
             '本地定义可能包含历史或未开放内容；副本门槛、掉落和刷新以所在服务器为准。')
     for kind, rows in groups.items():
         for start in range(0, len(rows), 60):
@@ -84,41 +110,109 @@ def build(data):
             pager += '</nav>'
             body = f'<h1>{esc(title)}</h1><p class="source-note">{note}</p>{pager}'
             for row in rows[start:start+60]:
-                body += f'<details class="chapter client-record" id="{row["key"]}"><summary><h2>{esc(row["name"])}</h2><span>{esc(categories[kind])} · ID {row["id"]} · {esc(row["code"])}</span></summary><div class="chapter-body">'
+                name = names[row['key']]
+                body += f'<details class="chapter client-record" id="{row["key"]}"><summary><h2>{esc(name)}</h2><span>{esc(categories[kind])} · ID {row["id"]}</span></summary><div class="chapter-body">'
                 if row['table'].startswith('steam/'):
                     body += '<p class="source-note">Steam 区域表定义，单列保留。</p>'
                 elif (row['table'], row['id']) in regional:
                     body += '<p class="source-note">此条还有 Steam 区域定义，检索默认显示区域版本。</p>'
                 if kind == 'tip':
                     body += '<p class="source-note">旧版操作提示原文，不能用作当前版本规则。</p>'
+                source_text = []
+                if kind == 'item':
+                    priority = ['craft', 'shop', 'mission', 'raid', 'box', 'bundle', 'monster', 'quest', 'quest-drop', 'farm']
+                    source_rows = sorted(acquisition['items'].get(row['code'], []), key=lambda s: (priority.index(s['type']), '未解析' in s['label']))
+                    body += '<section class="item-sources"><h3>获取途径</h3>'
+                    if source_rows:
+                        evidence_rows = []
+                        body += '<ul>'
+                        for source in source_rows:
+                            label = plain(chinese(source['label']))
+                            detail = plain(chinese(source['detail']))
+                            target = urls.get(source['target'], source['url'])
+                            if source['type'] in ('quest', 'quest-drop') and target:
+                                query = parse_qs(urlsplit(target).query).get('q', [''])[0]
+                                quest = quest_index.get(query) or quest_index.get(query + '_set')
+                                if quest:
+                                    target = quest['url']
+                                    if source['type'] == 'quest-drop':
+                                        label = quest['title'] + '（任务限定）'
+                            rendered_label = f'<a href="{esc(target)}">{esc(label)}</a>' if target else esc(label)
+                            source_text.append(SOURCE_LABELS[source['type']] + '：' + label)
+                            body += f'<li><strong>{SOURCE_LABELS[source["type"]]}</strong>：{rendered_label}<p>{esc(detail)}</p></li>'
+                            evidence_rows.append(f'<li>{esc(label)}：<code>{esc(source["evidence"])}</code></li>')
+                        body += '</ul><details class="src"><summary>查看获取途径的数据依据</summary><ul>' + ''.join(evidence_rows) + '</ul></details><p class="source-note">以上为客户端静态定义，可能含旧活动或未开放内容；未提供概率，也不保证每次获得。</p>'
+                    else:
+                        body += '<p>本次客户端资料尚未解析到获取途径。可在游戏内信息中心核对；不能据此认定没有来源。</p>'
+                    body += '</section>'
                 body += '<dl class="quest-facts">'
+                display_values = []
                 for field, value in row['fields'].items():
-                    label = LABELS.get(field, '技能效果字段 ' + field.removeprefix('SpecDesc') if field.startswith('SpecDesc') else field)
+                    if field in RAW_ONLY:
+                        continue
+                    label = LABELS.get(field, '技能效果 ' + field.removeprefix('SpecDesc') if field.startswith('SpecDesc') else '技能 ' + field.removeprefix('SkillID') if field.startswith('SkillID') else field)
                     if kind == 'character' and field == 'Rank':
-                        label = '编入档位字段'
-                    rendered = esc(plain(value))
+                        label = '编入档位'
+                    translated = plain(chinese(value, field, kind))
+                    if not translated:
+                        continue
+                    rendered = esc(translated)
                     linked = []
-                    target_kind = 'stance' if field in ('DefaultStance', 'VeteranStance', 'ExpertStance') else 'skill' if field == 'JobSkill' or field.startswith('SkillID') else 'item' if field in ('SpendItemID', 'RewardItem') else 'map' if field in ('Map', 'MapClassName') else ''
+                    target_kind = 'stance' if field in ('DefaultStance', 'VeteranStance', 'ExpertStance') else 'skill' if field == 'JobSkill' or field.startswith('SkillID') else 'item' if field in ('SpendItemID', 'RewardItem') else 'map' if field in ('Map', 'MapClassName', 'WorldMapName') else ''
+                    if field == 'Location':
+                        map_code, _, coordinates = str(value).partition(' ')
+                        matches = by_code.get(('map', map_code), [])
+                        if matches:
+                            translated = names[matches[0]['key']] + (' · 坐标 ' + coordinates if coordinates else '')
+                            rendered = esc(translated)
                     if field == 'StartQuest':
-                        rendered = f'<a href="/client-quests.html?server=steam&amp;q={esc(value)}">{esc(value)} · 查看任务</a>'
+                        rendered = f'<a href="/client-quests.html?server=steam&amp;q={esc(value)}">查看编入任务</a>'
+                        translated = '查看编入任务'
                     if target_kind:
-                        for part in str(value).split(','):
+                        for part in str(value).removesuffix('_btn').split(','):
                             matches = by_code.get((target_kind, part.strip()), [])
                             if part.strip().isdigit():
                                 matches = by_id.get((target_kind, int(part.strip())), [])
                             for target in matches:
-                                linked.append(f'<a href="{urls[target["key"]]}">{esc(target["name"])}</a>')
-                    body += f'<div><dt>{esc(label)} <code>{field}</code></dt><dd class="client-text">{rendered}'
+                                linked.append(f'<a href="{urls[target["key"]]}">{esc(names[target["key"]])}</a>')
                     if linked:
-                        body += '<br>' + ' · '.join(linked)
-                    body += '</dd></div>'
+                        rendered = ' · '.join(dict.fromkeys(linked))
+                        translated = re.sub('<[^>]+>', '', html.unescape(rendered))
+                    elif target_kind:
+                        rendered = '未关联到资料条目（原始值见下方）'
+                        translated = ''
+                    body += f'<div><dt>{esc(label)}</dt><dd class="client-text">{rendered}</dd></div>'
+                    if translated and not any(v.endswith('：' + translated) for v in display_values):
+                        display_values.append(label + '：' + translated)
                 body += '</dl>'
+                body += '<details class="src"><summary>查看原始字段与英文代码</summary><dl class="quest-facts">'
+                body += f'<div><dt>内部代码</dt><dd>{esc(row["code"])}</dd></div>'
+                for field, value in row['fields'].items():
+                    body += f'<div><dt><code>{field}</code></dt><dd class="client-text">{esc(value)}</dd></div>'
+                body += '</dl></details>'
                 if row['legacy_decoded_fields']:
                     body += '<p class="source-note">部分源字段含旧编码，按韩文 CP949 解码。</p>'
                 body += f'<p class="source-note">来源表：<code>{esc(row["table"])}</code> · 字典 ID：{", ".join(map(str, row["dictionary_ids"])) or "无"} · <a href="#{row["key"]}">本条链接</a></p></div></details>\n'
                 searchable = ' '.join(dict.fromkeys(plain(v) for v in row['fields'].values()))
-                index.append(dict(t=f'Steam {categories[kind]}：{row["name"]}', h=row['name'],
-                                  s=f'{row["code"]} ID {row["id"]} {searchable}',
+                description = ' · '.join(display_values)[:380]
+                source_text = list(dict.fromkeys(source_text))
+                types = set()
+                preview = []
+                for text in source_text:
+                    source_type = text.split('：', 1)[0]
+                    if source_type not in types and len(preview) < 3:
+                        preview.append(text)
+                        types.add(source_type)
+                acquisition_summary = '；'.join(preview)
+                if len(source_text) > len(preview):
+                    acquisition_summary += f'；另有{len(source_text)-len(preview)}处（详见详情）'
+                if kind == 'item':
+                    acquisition_summary = acquisition_summary or '尚未解析到获取途径'
+                supplemental = ' '.join(dict.fromkeys(chinese(value, field, kind) for field, value in row['fields'].items()
+                                                      if chinese(value, field, kind) != str(value)))
+                index.append(dict(t=f'Steam {categories[kind]}：{name}', h=name,
+                                  s=f'{row["code"]} ID {row["id"]} {searchable} {name if name not in searchable else ""} {supplemental} {"；".join(source_text)}',
+                                  d=description, a=acquisition_summary,
                                   u=urls[row['key']], k='client-data', c=kind,
                                   v=row['visible'] and (row['table'].startswith('steam/') or (row['table'], row['id']) not in regional)))
             outputs[f'client-data/{kind}-{number:03}.html'] = shell(title, body + pager)
@@ -140,10 +234,15 @@ def build(data):
 <p>角色与编入来自 Job、NPCList；物品来自 Item 系列表；副本来自 MissionList；首领来自 Raid_RespawnTime；炼金材料来自 Alchemy。任务入口沿用站内已有资料。仅录入本次核验的 Steam 快照，创天资料没有混入。</p>
 <p>原信息中心的动态计算、服务器实际掉落概率、实时刷新、炼金产出转盘和隐藏内容是否开放，本地表不能完整还原。炼金页保留材料、数量和等级字段，未推算配方或概率。163 条旧版提示作为单独类别保留。</p>
 <p>基础表和 Steam 区域表分别保留。网页按区域条目优先展示，供查找时去重；未逐字段验证客户端加载顺序或服务器最终采用值。“全部定义”可查看原基础版本。</p>
-<p>词典有 14 个新文本 ID 采用同版本官方英文回退；未发现缺失的字典引用。<a href="/assets/client-database/manifest.json">查看来源哈希与覆盖清单</a></p></section>'''
+<p>在玩家汉化词典基础上补译 {len(TRANSLATIONS['texts'])} 种完整文本，包含 14 个新增词典 ID 对应的英文回退文本及旧活动内容。专有缩写、型号和模板参数保留；缺失名称明确标注，原始字段可展开核对。本站补译不是官方译名。</p>
+<p>已为 {len(acquisition['items']):,} 种物品关联客户端可解析的获取途径，包含商店、副本、首领、怪物、礼包、配方和部分任务。没有关联的物品显示“尚未解析到获取途径”；服务端转盘奖池与脚本兑换仍未完整还原。<a href="/assets/client-database/manifest.json">查看来源哈希与覆盖清单</a></p></section>'''
     outputs['client-database.html'] = shell('客户端信息中心', content, '<script src="/assets/client-database.js?v=20261211"></script>')
     outputs['assets/client-database/index.json'] = json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n'
-    outputs['assets/client-database/manifest.json'] = json.dumps({k: v for k, v in data.items() if k != 'records'}, ensure_ascii=False, indent=2) + '\n'
+    manifest = {k: v for k, v in data.items() if k != 'records'}
+    manifest['localization'] = dict(supplemental_texts=len(TRANSLATIONS['texts']), source='data/client-database/zh-CN.json', sha256=hashlib.sha256((ROOT / 'data/client-database/zh-CN.json').read_bytes()).hexdigest())
+    manifest['item_sources'] = {k: v for k, v in acquisition.items() if k != 'items'}
+    manifest['item_sources']['items_with_sources'] = len(acquisition['items'])
+    outputs['assets/client-database/manifest.json'] = json.dumps(manifest, ensure_ascii=False, indent=2) + '\n'
     return outputs
 
 

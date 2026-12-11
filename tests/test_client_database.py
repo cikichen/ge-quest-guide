@@ -4,10 +4,12 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import sys
 import unittest
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 SPEC = importlib.util.spec_from_file_location('client_database', ROOT / 'scripts/build_client_database.py')
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
@@ -59,6 +61,32 @@ class ClientDatabaseTests(unittest.TestCase):
         self.assertIn('#steam-datatable_stance-', entry)
         self.assertNotIn('q="', entry)
         self.assertNotIn('q=&', entry)
+
+    def test_localization_uses_full_source_and_keeps_original_search_keys(self):
+        self.assertEqual(MODULE.chinese('(#?)0012171(##)This item cannot be traded, discarded, or sold.(?#)'), '此物品无法交易、丢弃或出售。')
+        self.assertEqual(MODULE.chinese('(#?)0012171(##)Unreviewed text(?#)'), 'Unreviewed text')
+        self.assertEqual(MODULE.chinese('Female', 'Gender'), '女')
+        self.assertEqual(MODULE.chinese('TRUE', 'Tradable'), '是')
+        self.assertEqual(MODULE.chinese('TRUE', 'DamageType'), '真实伤害')
+        self.assertEqual(MODULE.chinese('Bless'), 'Bless')
+        self.assertEqual(MODULE.chinese('_TWN_ItemName17'), '客户端未提供文本')
+        self.assertNotIn('塞尔瓦', MODULE.chinese('7201', 'LWeaponType'))
+        translated = next(i for i in self.index if i['h'] == '生与死')
+        self.assertIn('Life and Death', translated['s'])
+        self.assertNotIn('Accom', translated['d'])
+        self.assertNotIn('SCR_TIP_', next(i for i in self.index if i['h'] == '露西亚的深深谢意')['d'])
+        for source, translation in MODULE.TRANSLATIONS['texts'].items():
+            self.assertEqual(re.findall(r'%[dsf]', source), re.findall(r'%[dsf]', translation), source)
+
+    def test_sources_are_visible_in_item_details_and_chinese_search_summaries(self):
+        indexed = next(i for i in self.index if i['s'].startswith('SwordofQueen ID '))
+        self.assertIn('制作合成', indexed['a'])
+        page = self.outputs[urlsplit(indexed['u']).path.lstrip('/')]
+        entry = page.split('id="' + urlsplit(indexed['u']).fragment + '"', 1)[1]
+        self.assertIn('<h3>获取途径</h3>', entry)
+        self.assertIn('制作合成', entry)
+        self.assertIn('查看原始字段与英文代码', entry)
+        self.assertTrue(all(i['a'] for i in self.index if i['c'] == 'item'))
 
 
 if __name__ == '__main__':

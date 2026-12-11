@@ -8,7 +8,7 @@
 <div class="library-search"><label for="data-query">名称、英文名、ID、代码或说明</label><input id="data-query" name="q" type="search" placeholder="例如：克洛伊、HealingAmpul、20000" autocomplete="off"></div>
 <div><label for="data-kind">资料类别</label><select id="data-kind" name="kind"><option value="">全部类别</option><option value="character">角色（411 条）</option><option value="item">物品（28,998 条）</option><option value="stance">姿势（588 条）</option><option value="skill">技能（5,384 条）</option><option value="mission">副本（325 条）</option><option value="raid">野外首领（143 条）</option><option value="alchemy">炼金（82 条）</option><option value="map">地图（2,717 条）</option><option value="tip">旧版操作提示（163 条）</option></select></div>
 <div><label for="data-scope">记录范围</label><select id="data-scope" name="scope"><option value="">默认展示</option><option value="all">全部定义（含隐藏与区域基础版本）</option></select></div><button type="reset">重置筛选</button></form>
-<p class="source-note">Steam 国际服 · 2026年12月11日客户端快照。中文来自当前安装的玩家汉化词典。本地定义可能包含历史或未开放内容；副本门槛、掉落和刷新以所在服务器为准。 默认按信息中心展示标记筛选物品，并优先显示 Steam 区域定义。技能说明中的变量来自客户端模板，未替换成角色实战数值。</p>
+<p class="source-note">Steam 国际服 · 2026年12月11日客户端快照。中文来自玩家汉化词典及本站补译。本地定义可能包含历史或未开放内容；副本门槛、掉落和刷新以所在服务器为准。 默认按信息中心展示标记筛选物品，并优先显示 Steam 区域定义。技能说明中的变量来自客户端模板，未替换成角色实战数值。</p>
 <p id="client-data-status" role="status">正在加载客户端资料索引…</p>
 <div id="client-data-results"></div><nav id="client-data-pages" class="client-pagination" aria-label="搜索结果分页"></nav>
 <noscript><p>开启 JavaScript 可筛选资料；也可直接打开下方的静态分卷。</p></noscript>
@@ -17,5 +17,6 @@
 <p>角色与编入来自 Job、NPCList；物品来自 Item 系列表；副本来自 MissionList；首领来自 Raid_RespawnTime；炼金材料来自 Alchemy。任务入口沿用站内已有资料。仅录入本次核验的 Steam 快照，创天资料没有混入。</p>
 <p>原信息中心的动态计算、服务器实际掉落概率、实时刷新、炼金产出转盘和隐藏内容是否开放，本地表不能完整还原。炼金页保留材料、数量和等级字段，未推算配方或概率。163 条旧版提示作为单独类别保留。</p>
 <p>基础表和 Steam 区域表分别保留。网页按区域条目优先展示，供查找时去重；未逐字段验证客户端加载顺序或服务器最终采用值。“全部定义”可查看原基础版本。</p>
-<p>词典有 14 个新文本 ID 采用同版本官方英文回退；未发现缺失的字典引用。<a href="/assets/client-database/manifest.json">查看来源哈希与覆盖清单</a></p></section></article></main></div>
+<p>在玩家汉化词典基础上补译 543 种完整文本，包含 14 个新增词典 ID 对应的英文回退文本及旧活动内容。专有缩写、型号和模板参数保留；缺失名称明确标注，原始字段可展开核对。本站补译不是官方译名。</p>
+<p>已为 5,782 种物品关联客户端可解析的获取途径，包含商店、副本、首领、怪物、礼包、配方和部分任务。没有关联的物品显示“尚未解析到获取途径”；服务端转盘奖池与脚本兑换仍未完整还原。<a href="/assets/client-database/manifest.json">查看来源哈希与覆盖清单</a></p></section></article></main></div>
 <script src="/assets/site.js?v=20261211"></script><script src="/assets/client-database.js?v=20261211"></script></body></html>

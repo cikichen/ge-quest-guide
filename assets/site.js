@@ -312,18 +312,19 @@
         const heading = norm(item.h);
         const body = norm(item.s);
         if (heading.includes(q) || body.includes(q)) {
-          const m = rx.exec(item.s);
+          const display = item.k === 'client-data' ? (item.c === 'item' ? `获取途径：${item.a}。` : '') + (item.d || item.h) : item.s;
+          const m = item.k === 'client-data' ? null : rx.exec(display);
           const i = m ? m.index : 0;
           const exactClientKey = item.k === 'client-data' && (norm(item.s.split(' ID ')[0]) === q || item.u.endsWith(`-${q}`));
           const score = (heading === q || norm(item.h.split(/[（(]/)[0]) === q || exactClientKey ? 1200 : heading.startsWith(q) ? 900 : heading.includes(q) ? 650 : 100)
             + (item.k === 'heading' ? 80 : 0) - Math.min(heading.length, 60);
-          const hit = { ...item, score, snip: item.s.slice(Math.max(0, i - 30), i + 100) };
+          const hit = { ...item, score, display, snip: display.slice(Math.max(0, i - 30), i + 100) };
           if (!destinations.has(item.u) || destinations.get(item.u).score < score) destinations.set(item.u, hit);
         }
       }
       const hits = [...destinations.values()].sort((a, b) => b.score - a.score).slice(0, 12);
       panel.innerHTML = hits.length
-        ? `<div class="search-count">找到 ${destinations.size} 处相关内容${destinations.size > 12 ? '，显示前 12 处' : ''}</div>` + hits.map(h => `<a href="${h.u}"><span class="t">${esc(h.t)}</span><span class="s">${esc(h.snip)}${h.snip.length < h.s.length ? '…' : ''}</span></a>`).join('')
+        ? `<div class="search-count">找到 ${destinations.size} 处相关内容${destinations.size > 12 ? '，显示前 12 处' : ''}</div>` + hits.map(h => `<a href="${h.u}"><span class="t">${esc(h.t)}</span><span class="s">${esc(h.snip)}${h.snip.length < h.display.length ? '…' : ''}</span></a>`).join('')
         : '<div class="empty">没有找到相关内容，请换用任务名、地图名或角色名搜索。</div>';
       panel.classList.add('open');
     }).catch(() => {

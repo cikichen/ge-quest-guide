@@ -465,5 +465,3066 @@
     288332,
     288333,
     288334
-  ]
+  ],
+  "localization": {
+    "supplemental_texts": 543,
+    "source": "data/client-database/zh-CN.json",
+    "sha256": "6e7b48655b2b90059526be54c132cf4bb6824864481b51bb938e62edc1394f02"
+  },
+  "item_sources": {
+    "schema": 1,
+    "profile_id": "steam-424422",
+    "snapshot_date": "2026-12-11",
+    "tables": {
+      "datatable_farm_mixitem.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "c31a151ab77f65a7d4c24146c6e7b2a7eaa8d3139b107a980081ce490a378b5d",
+        "rows": 31
+      },
+      "datatable_itembundle.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "7c14bb6786d916284a7b4d052c1bc116f7b2ea225276b40c3810bdcf1142a2f9",
+        "rows": 789
+      },
+      "datatable_itemmake.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "94805281f30cfb3325c03ad1761588c3d4c1cb9bd534449e4ae66c341a0f473a",
+        "rows": 1478
+      },
+      "datatable_monster.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "f71818132c98ace0b6f120bd58f8ed6ae0398749fc9cd037bdb1230f9e78ae2a",
+        "rows": 3109
+      },
+      "datatable_monster_1.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "fb7819201cf396394258c6b871f2be2bf7823299ac3773eeb05d5672dfa0459b",
+        "rows": 1455
+      },
+      "datatable_monster_2.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "91e6450ba0839bfb02edf02d49bbbbe607a36bbd8c036c78d647c5a0b68984de",
+        "rows": 1363
+      },
+      "datatable_monster_3.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "9606b5d4a9149d483cfcc373103ecb94847a6dbe8297e6a4adce6e22887a3916",
+        "rows": 722
+      },
+      "datatable_monster_4.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "574448ed5323d3c71995237d650d8b83da8d751f8dd86154ef0e10af31db61a1",
+        "rows": 2369
+      },
+      "datatable_nquestquit.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "ca12e55d6ae1ff16ff46ce072935d9ce148e4ceca5ae4447c7b553e425f2a620",
+        "rows": 409
+      },
+      "datatable_nquestset.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "87cd6adcec5f34e4789afbc4506de3dd4590b599d303755de0e45162067941be",
+        "rows": 409
+      },
+      "datatable_nqueststart.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "8f84bd0d22509bee645c342798b73eb6d42cae29efa17e408f7dd3c4d49c488d",
+        "rows": 409
+      },
+      "datatable_productitem.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "a1457f6de86d1a611b1253cc08f91b191bc4b443deb88dd59639effb46eb270e",
+        "rows": 28
+      },
+      "datatable_questcheckup.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "f60404dc62f94d6aea45331858e813aec051314465eaeccc9dcf08d619ecab3b",
+        "rows": 3772
+      },
+      "datatable_shop.ies": {
+        "archive": "ies00000.ipf",
+        "sha256": "2a0a5e78842b77b9b28e176e2528a2311bc24806984d64c3e623bed9c917c360",
+        "rows": 2226
+      },
+      "mongentype_arena_city.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "fcbedea42afb3fcbe7b7d22270ce488047aa386c4fee7723cbf54138b742a0e7",
+        "rows": 1
+      },
+      "mongentype_bst_night.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "6f8b9821e86fb92e367cc04763bed8527ce44d5d97a7953d5795db51e682368a",
+        "rows": 26
+      },
+      "mongentype_btl_alq01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "d7d94027e758c453d292dbbc715d4ef89b24404f94240e6eadf6609a4525adf1",
+        "rows": 9
+      },
+      "mongentype_btl_alq02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "9e95081ca56af1ded8b279cafa116c0eb04db5747b7ddb74bbc89d756cc279e8",
+        "rows": 6
+      },
+      "mongentype_btl_arm01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "e4bcba566fd09b556490b369e699b9ea7dc0ed0623ed1b5aa61c0fbd43b2c61a",
+        "rows": 23
+      },
+      "mongentype_btl_auch01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "c765b165cea367fa472dcbc6fd52baf993a1b5548a3a7eb5ce64f57d1276a3ba",
+        "rows": 15
+      },
+      "mongentype_btl_auch02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "a27f79ed35ed1147a2c4d5ed64651c8fba95d33bb9eb048113160aeb8c09016d",
+        "rows": 11
+      },
+      "mongentype_btl_auch03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "1bcd2748fa02fabd6a9a8236102691e2d4b09d32b88845ec7def2816a98a3b3e",
+        "rows": 18
+      },
+      "mongentype_btl_bah01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "56d9584138c8af8e61fcf4672025c753da8b26b92ce4b5d880cb5b3585d3ea4f",
+        "rows": 15
+      },
+      "mongentype_btl_bah02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "719560b1f49984761cf6662482d126b8103391ce7e99bf5fb6e983ef40ee7dd6",
+        "rows": 12
+      },
+      "mongentype_btl_bah03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "2aff830c0322f4f1c6e03201a6c5c3fc0b52a76876731fc92da26f78bc2c8102",
+        "rows": 12
+      },
+      "mongentype_btl_bah04.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "6a0bb4b80324b3844bfa74e5b626f9c65624b4be00bf0b418ad71ad77983eb10",
+        "rows": 11
+      },
+      "mongentype_btl_bah05.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "76d76544f410d8781e89ae100158ea7f0e068faa2a3de5c4e010638131879f57",
+        "rows": 1
+      },
+      "mongentype_btl_bah06.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "10c20d4eb459ecfab9204228bcffa8d12b220d4354ab8b754159580867fa1588",
+        "rows": 1
+      },
+      "mongentype_btl_bedel01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "e530a09e8d341b5c46446bce06b055f38e881016ce58f4956f39093ae611a07f",
+        "rows": 11
+      },
+      "mongentype_btl_bst01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "8627615d5cb2eefe893e15f751018e447c3ff49ee8ef170dbd40b0e0017b1088",
+        "rows": 26
+      },
+      "mongentype_btl_bst02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "bd43e9059ee7ff7eace17e81624c261dd024a94ada7fa52e5be1747c11355691",
+        "rows": 1
+      },
+      "mongentype_btl_cas01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "90c1f99c98f0876e1925da36699a5378f69dfe6794e1a2f33b024d70d2a59f9e",
+        "rows": 147
+      },
+      "mongentype_btl_cas02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "863de1904a4a39171b55df292dc185df014fff5a282789a43fc556814964224c",
+        "rows": 136
+      },
+      "mongentype_btl_cas03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "6102497cd115a441834c583956b7c24ce6be07415af7979d5a2b839b45ddd6ad",
+        "rows": 20
+      },
+      "mongentype_btl_chainrush.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "3f3bfce3d76fc2698263d4bc3dc160d4447e3777e33be12ef26b312b74ad11ad",
+        "rows": 11
+      },
+      "mongentype_btl_clover.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "4644962b8d73440e43c328c953e7b53de9330dd40ecca063c6eb860a08b52b37",
+        "rows": 1
+      },
+      "mongentype_btl_clover2.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "123b513501085fd7aef1e535f7ec040401901267b20b68d2546844fbcca90194",
+        "rows": 1
+      },
+      "mongentype_btl_coim01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "3b3703442e6b387b69de0cfae64ba26273506d5c0e0ed973d5a5d1bf471b099f",
+        "rows": 8
+      },
+      "mongentype_btl_coim02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "19a209d01edc0c52683a18d0a1afde5e6c866720834d88abb10a571a3815ef0e",
+        "rows": 12
+      },
+      "mongentype_btl_erc01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "fbbacd305079e659f3a60cf9afd300c1608047ce542c329a3e0871b2a6350e6d",
+        "rows": 6
+      },
+      "mongentype_btl_erc02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "c2c1ff7abfd3a0079c00863dab0938e321add4c05f83621e37d359eeb110aeb7",
+        "rows": 7
+      },
+      "mongentype_btl_gig01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "04b9b43bceb145d710f3e32323bb1a0a90e72dbdde70bdebd50b71afc6006733",
+        "rows": 38
+      },
+      "mongentype_btl_gig01_2.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "d37bbe7897ca3bcb949c178c4db624a4cebc35a94b9c441c30ed375c756e38b6",
+        "rows": 38
+      },
+      "mongentype_btl_jaq01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "c3c6812f0d281d4782dab6cc82243610d57c392fb5a3001f30503bb78895ab88",
+        "rows": 9
+      },
+      "mongentype_btl_jaq02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "be1be822406b6cf5cb4fa61a97e3e8cd530ee894cb94215339f121358f67f5f2",
+        "rows": 9
+      },
+      "mongentype_btl_jaq03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "c00e5f93dccd795e1c951ad0f31b00690dd4d58bd7b4006bd44f81728eb07428",
+        "rows": 10
+      },
+      "mongentype_btl_jaq04.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "09c44bd3af4a5c5d74b3abd877c40d0bc87ecfebb4398c839fb1156769be308d",
+        "rows": 8
+      },
+      "mongentype_btl_ktv01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "beadb49705b3fba4ae2bc5bbbcbfadc9f268426323f5eecacab0f1516c42aa58",
+        "rows": 12
+      },
+      "mongentype_btl_ktv02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "cec63d62387d10d52ea13a47f33f79e53271991a85840d72a8d3b59d28018136",
+        "rows": 13
+      },
+      "mongentype_btl_ktv03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "8ccb4441a5572d7d55a26ef01c730d2668ad61d92d21339eb368378c4264ecfd",
+        "rows": 15
+      },
+      "mongentype_btl_ktv04.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "099ad612b8a756c49f7fac3b48e6e51a099e138814a3b6ff8a910bb0439a59a2",
+        "rows": 15
+      },
+      "mongentype_btl_ktv05.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "4bc69a33485e28d935b724583602f5c2d9aa88d701bf380d8b7ace2a25dca755",
+        "rows": 16
+      },
+      "mongentype_btl_ktv05_tomb.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "895dc40d34c06fd3693edfc94d268b9b6fb7f0ae6143d6769bdf2be474f3e94c",
+        "rows": 16
+      },
+      "mongentype_btl_liberty.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "2cacdfa225af53f8d5205e4cdaa31ccc57a043e4d7c32d614288675886680b3c",
+        "rows": 9
+      },
+      "mongentype_btl_liberty2.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "afe054f0b3c14ba2478671da036563af049c058de6b172c353ce915090d5aa80",
+        "rows": 4
+      },
+      "mongentype_btl_los01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "f449fb0d96a9007796870367f6407cc2dbf5b652826918807ac1c95bd13b42b2",
+        "rows": 24
+      },
+      "mongentype_btl_los01_2.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "3f6b29e0706c281a1a4b3f0bab7d2a1302b8a56d154fc371bf20dd3f0d88caf9",
+        "rows": 24
+      },
+      "mongentype_btl_lucifer01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "0b016fb477ca78415e26a9d229d801b96af0a1aec101eaa59b26001d84a64a88",
+        "rows": 13
+      },
+      "mongentype_btl_lucifer02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "ac906fb31c1096d02b004ad39147e9735bf3dabf38e01569dbe1df0245293c09",
+        "rows": 13
+      },
+      "mongentype_btl_poisonyard.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "6c0de66c9bf3ed57010d934cb3253baaff7b3a7d68b271e708553f485e0f007e",
+        "rows": 4
+      },
+      "mongentype_btl_prison01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "1a4100f42df2492001270b950f2eb0063f3e3d467f9ff98f82560c8aa0ab7453",
+        "rows": 13
+      },
+      "mongentype_btl_prison02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "0142036f5dd7f59a9bfd9ee97622f98da6ce7749fa3f3e58b8019a97befdb488",
+        "rows": 2
+      },
+      "mongentype_btl_ptv01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "5182e95666884ca36cb5d92b04b036319741bfdaede4cdbd6606265abc6d9902",
+        "rows": 7
+      },
+      "mongentype_btl_ptv02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "4a794cf3b4f2f36a73b968c382101f9b151aa8eed5b7f4988b22238044076037",
+        "rows": 11
+      },
+      "mongentype_btl_rafflesia.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "63009ab323e818da332124eae1602295ccc8f32ee2c1335c2fdef6ec0682793a",
+        "rows": 10
+      },
+      "mongentype_btl_reb01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "4f16fc6842f2b56fd54b1862873e7649ad6437cd60a6fcdf54612c99c0f3fbd8",
+        "rows": 9
+      },
+      "mongentype_btl_reb02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "d232e72237320b9d4676f044daac4c6121f0c1f8abe3ba77dfc2fc7836794528",
+        "rows": 10
+      },
+      "mongentype_btl_reb03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "cee218c712cc8463a554877358207b3292b4456dde90d8bfcd80297f240227cf",
+        "rows": 13
+      },
+      "mongentype_btl_reb04.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "07ef4d81f1823169054c79a64cef282bf8cf02478f600ba714f0037964a8c25a",
+        "rows": 20
+      },
+      "mongentype_btl_reb05.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "70a643ffc3760d98e4c951d91bff4c539a7eaf6e4a0921c2c986fc4cb399ca20",
+        "rows": 7
+      },
+      "mongentype_btl_reb06.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "3740ff282e0ad75ba41c32698b1fbfbece20a7a5f9e70cabe146c131a149776a",
+        "rows": 8
+      },
+      "mongentype_btl_royalrumble.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "aaf5a7e43ccf1fe7d044f6ef9628294336f6cccd927d13979ff3d9b22e7ada32",
+        "rows": 1
+      },
+      "mongentype_btl_sed01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "3b4247258196983338ff0bab38b7522c3f2eabb2bfd457f9f8c62144d01e494c",
+        "rows": 5
+      },
+      "mongentype_btl_shadowtemple.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "66ec4643a941557906755af364471051a373fceff059dfb196de6ca9e729c376",
+        "rows": 4
+      },
+      "mongentype_btl_tbk01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "8e2432621f51eced80d5bbfeb7b5a2e4ae1c265093c5975626868ee1a8e70fcf",
+        "rows": 11
+      },
+      "mongentype_btl_tbk02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "3857915aed42fd5a9c62287cf3fdde4b410859569e143079ee59338912c5aada",
+        "rows": 11
+      },
+      "mongentype_btl_tbk03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "316b81e64fadc31fac97bd9f440b64871c11fa6adb9151e07bc8bf7c4613beba",
+        "rows": 11
+      },
+      "mongentype_btl_ttr01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "398171460020db1a35f72ef6f9c94cf2686409e85772d44447c9fc157a385073",
+        "rows": 5
+      },
+      "mongentype_btl_ttr02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "bbc21352dd72d69224bc039b48483053edb5d671d199d1ffc64e1c4234c632b8",
+        "rows": 6
+      },
+      "mongentype_btl_ttr03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "274a7f101538b2ad23d86a92c6bcf0c5dd84d6943d49476042db5ca5078e3d71",
+        "rows": 12
+      },
+      "mongentype_btl_ust01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "4e9191aa8f07e267cd01670910d1d0856f27b2fe7de4e6faed81d47128f9b90f",
+        "rows": 11
+      },
+      "mongentype_btl_ust02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "0286e75b7f69b3f16ca8e90ede16cd377243d9b1c265a644b85b28282ac1f8eb",
+        "rows": 11
+      },
+      "mongentype_btl_ust03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "238feee9d7ce900c845070451a8ff341d586896aa43fc3b17a812414142672aa",
+        "rows": 12
+      },
+      "mongentype_btl_ust04.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "06104dda1c23b06e08661ac4cce6241ac5997bd4359892c36aae3714e0d92de1",
+        "rows": 14
+      },
+      "mongentype_btl_viron01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "4a5b774f2d63db6cd1999908bb37ac4dc4dafd0d86855ab6159a7b334283e238",
+        "rows": 28
+      },
+      "mongentype_btl_viron02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "a170c84f6350840f45a9bd53714ad07c4192574209fd3dc6e9cc3f8326c45a49",
+        "rows": 35
+      },
+      "mongentype_btl_viron03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "d624ea9e5e5588503aa2a08e372d51d4d26922b9724ab06876be34024dcb7a26",
+        "rows": 56
+      },
+      "mongentype_dun_alq01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "449313f6e6d1436d324bef3e875b3a1eb85729b6901608656a1bc7d096e9947a",
+        "rows": 9
+      },
+      "mongentype_dun_alq02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "6a872b762768ef62639d02a93a20f5a00ebae42377ed585f29db7a00cf58aa64",
+        "rows": 10
+      },
+      "mongentype_dun_alq03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "bdda201ccc6c2333f453f4ebc2bdcebafcb8721058e6f758aee14ece0815ebc4",
+        "rows": 28
+      },
+      "mongentype_dun_alq04.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "839a24dad99b60972a6c9707b1bd816ff39b1dc1c3f3b3fe2fb8b6afe146557a",
+        "rows": 26
+      },
+      "mongentype_dun_alq05.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "adf19804fde9f91d7a607d10d9c70e467f5c3f7eeefbf53a7a5e90ea47bfd6bf",
+        "rows": 23
+      },
+      "mongentype_dun_alq_boss.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "885d433cf99333eac1736e9f45c4e06dbf14f5f95481d01db5211825dad24a22",
+        "rows": 3
+      },
+      "mongentype_dun_arm01.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "5875aa241a521099a0bfb2f70d9654c07fcecf8f3e1b6e48e824a825a6f9637c",
+        "rows": 13
+      },
+      "mongentype_dun_arm01_cash.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "f236b35820fc73e60e24daedfe5a6e8f2774afe22eeaf78d00755b903971dca1",
+        "rows": 19
+      },
+      "mongentype_dun_arm02.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "c7d4b6f3ee0e677749e7d51239b55ff74d0ccc401515fe79f95672d25db7c6fb",
+        "rows": 11
+      },
+      "mongentype_dun_arm03.ies": {
+        "archive": "ies00001.ipf",
+        "sha256": "e42f9913586d857482043409dd292927830ed2ae8b6ed00f4acb75725a2b048f",
+        "rows": 19
+      },
+      "mongentype_dun_arm04.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "9ab2bc6b261b6bde4a0772dd6971f56b791353e053c0c8ab0c4f8698399073eb",
+        "rows": 23
+      },
+      "mongentype_dun_arm05_blue.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "a84301ca1c99c8d4f73add44296a92e3e80342473c9a5f184f60c26b79e06a6c",
+        "rows": 9
+      },
+      "mongentype_dun_arm05_red.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "2d731b9f8d089070a1d180e371dbaaf50dea7857a75e68f8d45d60f58ea8b6a2",
+        "rows": 10
+      },
+      "mongentype_dun_bah01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "b0d3d8bf61a6bb4967d70d7243a29668b28713d4b6136384c5cbd376cf4f6573",
+        "rows": 16
+      },
+      "mongentype_dun_bah02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "7f484ed41e09e2b99b3e7d622077b3cf9364940fa7d361f1db62f20ffd5c2562",
+        "rows": 11
+      },
+      "mongentype_dun_bah04.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "99e64c38b76430d534b6778e7bf7bf5e7137cb44e53c374da3ecdf03c023998c",
+        "rows": 16
+      },
+      "mongentype_dun_bah04_nonpk.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "9dbed8102463a9750d74f2e654d46d4f148642003bcbcc80fdf49b768406a198",
+        "rows": 16
+      },
+      "mongentype_dun_bah05.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "faba32815730237fbe3d5f531f3a5313fdd105664a94e19cdd66843d68ac7c54",
+        "rows": 16
+      },
+      "mongentype_dun_casile01_hard.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "f68b3c0f42596f7da14dd2eea48d83d0cbce45ab6a5791353141cd2d53058f7c",
+        "rows": 51
+      },
+      "mongentype_dun_casile01_normal.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "88c67beb23d162523519f445d19a23ce9a290452d58add6d4b4e7bfa92147186",
+        "rows": 50
+      },
+      "mongentype_dun_casile01_raid.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "3f293c04533b0a8874f4ffcdad868a06cc2f446ca0310b51bcdb5edfcb9e5b59",
+        "rows": 26
+      },
+      "mongentype_dun_caslucifer01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "a0b194dd3390cf6b1167d15dc22df33765cd568f3b335bb9bb945848f762acbe",
+        "rows": 4
+      },
+      "mongentype_dun_caslucifer02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "75dc747ea8d14d9c0ec64182858f9342ad168e8503ff54acdf109b5cb9a0bd6a",
+        "rows": 34
+      },
+      "mongentype_dun_caslucifer04.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "da94d39b54dc8c7a87ccc55952caa662c0fd933f5be62911a4feac2817ef2b8e",
+        "rows": 18
+      },
+      "mongentype_dun_clocktower03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "b359a2ac12d89883cf903694e0de6458d56b4b146d36f6abba07a70d144d17c2",
+        "rows": 28
+      },
+      "mongentype_dun_clocktower04.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "2655dbde0e3947b2a470a4ee79cf04244bae4f4e437ed24c41849862f3207a05",
+        "rows": 28
+      },
+      "mongentype_dun_clock_maze01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "f096fad39cd786ccbcccaf710f221144ac2a39812ccaf3cb41d2f6de6ea46766",
+        "rows": 28
+      },
+      "mongentype_dun_clock_maze02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "d67b931e17965ac00273be9941c1d2258476483b073da0467eb1f9395f9ff099",
+        "rows": 28
+      },
+      "mongentype_dun_erc01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "d9484e91dc7481d6737a59022484b5f74622f754e6deb2ab6050a38e0f4da7c6",
+        "rows": 8
+      },
+      "mongentype_dun_evil_raid.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "fc02e6f848f671c01dfd087cd3f32f32a5ac7a4deadb85d23f7419325a7b24c3",
+        "rows": 1
+      },
+      "mongentype_dun_gig_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "896a23e02d144e1c11387ae53cca6f16ac0b0ebd5defcd508a8060280a4ea7c8",
+        "rows": 4
+      },
+      "mongentype_dun_ile01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ef9cfbc622e54548e085e7c8d2e92b0aad5b596c10edb8e8e245be1da194c690",
+        "rows": 22
+      },
+      "mongentype_dun_ile02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "6e23b970e8ba619c26f7ba39d2c1db88865a4de4f4a5aca94ef138f1f3b1f8be",
+        "rows": 7
+      },
+      "mongentype_dun_jaq01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "b7d321c5486c343d8e8ad8f443fd7ca0856a027fdb169f7bc913023262f88a53",
+        "rows": 14
+      },
+      "mongentype_dun_jaq03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "c191de5d0bda6c8f5f661b02609674aba74ae955d453dcbca14c64761a017af1",
+        "rows": 13
+      },
+      "mongentype_dun_jaq05.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "e56ba5c274103eaaca731dfcd535d71e7a4d7097fa0da8f22865c325f9e8ed3a",
+        "rows": 14
+      },
+      "mongentype_dun_jaq06.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "8c4387e531cabb8c5335279d94dd3f86472d9dc92f3c3c91b241a480cd8587a4",
+        "rows": 20
+      },
+      "mongentype_dun_jaq06_tw.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "e2ba23acbde4309f2770a68fdc144a2b290ded57af55764d3c816e5be1070351",
+        "rows": 20
+      },
+      "mongentype_dun_jaq_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "30286e1766d34699cc89b50b9797b22af446f7159dfd42ff8fcdd316c6b16425",
+        "rows": 6
+      },
+      "mongentype_dun_jaq_c01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "fdd4055391e43692473fe61b26b35aa0cfef1b872d87bc87b779d7543c02632c",
+        "rows": 9
+      },
+      "mongentype_dun_jaq_c04.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4b358155fcefdf72f07e3128450593b74b4d25a0413add3197e29a731ebc7c5b",
+        "rows": 12
+      },
+      "mongentype_dun_ktv01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "9cee1d204040272611b79301946ef2be8e517540110d5e4a20b1d10e925c506e",
+        "rows": 10
+      },
+      "mongentype_dun_ktv02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5a7bac982d28887f724bad7c5792d91eced9d4e260326f84614a04dd154c18d5",
+        "rows": 14
+      },
+      "mongentype_dun_ktv03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "269ef38ec2bb09fe19072cbfd4e3c9caeeeafc05b6c7042dd2ee6562b1546b1f",
+        "rows": 7
+      },
+      "mongentype_dun_ktv04.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ac472dd4ea641d56a4a9cb5d6f6e4c8dd247e4500dc0bedd3b478819cf8cef4f",
+        "rows": 14
+      },
+      "mongentype_dun_ktv05.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ca96112ec9491f32879520f69f616a3aacfb4b047a9efde944d7f040ffaabe31",
+        "rows": 17
+      },
+      "mongentype_dun_ktv_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "1687926628f02f03f2878359c2aa75c404392f0d1e15f46e0a158b1b2c7d9e93",
+        "rows": 9
+      },
+      "mongentype_dun_lucifer01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "dc822624247e72ddeff518c6d06da7175c0d2e81304d46eb5af7b85eee5b6cc1",
+        "rows": 20
+      },
+      "mongentype_dun_lucifer02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "2a66ba415989ed5896a753c4faa3d9756983e74f0c4c829eb1c996aca4c711c7",
+        "rows": 7
+      },
+      "mongentype_dun_ptv01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "9fce83a4408b3990b3926967d496ddac95f6d4e6eeb5f76d502496983ad7d6bf",
+        "rows": 11
+      },
+      "mongentype_dun_ptv02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "537eb299d409d61dd68fe445ae5108d407adb712ef06361abbd0cd92fc6c3d1d",
+        "rows": 18
+      },
+      "mongentype_dun_ptv03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "1a6c0b0d9bdb64d2760cda65e71c97ae3e8931fcd3ce6bc362a0906757c2c41c",
+        "rows": 8
+      },
+      "mongentype_dun_ptv04.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "b76d7cf53cab7185b4e414d9d629ff1eee4a753b755a1459781698a8e19d3b12",
+        "rows": 16
+      },
+      "mongentype_dun_ptv04_tw.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "199fe5ec33f2527e2ce95a23dc01c0e3790196f43b4b49dc57606e6ad7538fbc",
+        "rows": 16
+      },
+      "mongentype_dun_ptv_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "9bc6a4f02f5cb50fc18a5e1de8a75ef1e2e4caaff59001abe19e5e69d22af916",
+        "rows": 4
+      },
+      "mongentype_dun_sctw01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "a54b9e2e35b7fa22dac0377c9ba1d95b173be5d389e7ec0095b202adfa087ee2",
+        "rows": 7
+      },
+      "mongentype_dun_sctw03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "c2e7395fc44fd313825af02d77993107e02bc3931c2f516e575357fe9ceb5695",
+        "rows": 7
+      },
+      "mongentype_dun_sed01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "825a06b1c3716f123decf29a8ddb1110935a72c71cdbc02319fe8fbfc7710176",
+        "rows": 3
+      },
+      "mongentype_dun_sed02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "8f58588ced210b44d84ec1797fd960bc4b743f69e8ee16187368622bbc9f2df5",
+        "rows": 7
+      },
+      "mongentype_dun_sed03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4209a3cbb6da561174cf73a659bb43eb9e437ceb871108b9b37125ce30bc073b",
+        "rows": 6
+      },
+      "mongentype_dun_sed04.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "3afc74bffe29eef65318cb1197a1a44c2c37fba57b96c7432345f4e511932441",
+        "rows": 8
+      },
+      "mongentype_dun_sed04_nonpk.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5fb5b6c9e732eccabbab83601ea41df5537c38da2ff2110f9ef7c157212080ab",
+        "rows": 23
+      },
+      "mongentype_dun_sil01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "07238cae82fa226e0853e73e7bdd6127ee294cd23b6023b240891a1b10e5669c",
+        "rows": 68
+      },
+      "mongentype_dun_sil02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "29419cabddee2ce38d82394a65f52282cfc5fdb02ea86e1628137bdf2491f2b2",
+        "rows": 66
+      },
+      "mongentype_dun_sil_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4456ce5d229aa8bef09f4fe2ce6bce06e2981d0737514b382f575f81e1123cf9",
+        "rows": 12
+      },
+      "mongentype_dun_sub.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "bd17f689b41585cd742e8cc93bdecbbe722f183c5a611e07fe6a2c53588687be",
+        "rows": 7
+      },
+      "mongentype_dun_tbk01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "920cc5306f8e09c9473b25d64535126377d9a89db9b1dd9cb8db262a57a2e4f3",
+        "rows": 12
+      },
+      "mongentype_dun_tbk02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4033b8e8189aedfe9f05f810330f57ff2775e3fa8ea2471e051574780bd38d94",
+        "rows": 15
+      },
+      "mongentype_dun_tbk_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "a688b6f057da925d7838b70d60c3a7a56d4b608b613b83d744e18efd3ef5c9e5",
+        "rows": 48
+      },
+      "mongentype_dun_tor01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "efd1caa48912ac7fbe758caf3eafde54905efd69581dd581a4c8d373359ba6ac",
+        "rows": 15
+      },
+      "mongentype_dun_tor01_lavid.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "436c44881bb32c0e26df5584133b4592512a32f4a293db47685edca31cd0b3ea",
+        "rows": 16
+      },
+      "mongentype_dun_tor02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "b22201c198884630710fdd62b1bd00844c9234d1433994a6a057caf5a5daa73d",
+        "rows": 15
+      },
+      "mongentype_dun_tor04.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "26e1d1b7540593c02ebd7490dda574559752953f2dd4da6930d186a734aa76b9",
+        "rows": 27
+      },
+      "mongentype_dun_tor04_tw.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "7f41b10bea448016b618fd516756c150ff053670a1d8287276f104acb06408d4",
+        "rows": 20
+      },
+      "mongentype_dun_ttr01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "6c952870c3a3323d01e48c1a95c69985a5d6e7b3a136bdd7ddabe23c2f68e4f3",
+        "rows": 9
+      },
+      "mongentype_dun_ttr02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "286f1ff076874abd1e2bc3c862daa2925c4901c7cefacab69f67649ee3765695",
+        "rows": 23
+      },
+      "mongentype_dun_ttr03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "0688d44847f0c3b9b551386ff41746046b334577dbf7c22ecf2c955fa25037e6",
+        "rows": 8
+      },
+      "mongentype_dun_ttr06.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "81ba31d4979741ece63521b92082637feb60817ed25f93f5600e2438a23507b2",
+        "rows": 20
+      },
+      "mongentype_dun_ttr06_tw.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "3e4f5501a4a54f84ece2432df23f8ab4fb86cabe4553e537dad5b9ee80eebbcf",
+        "rows": 20
+      },
+      "mongentype_dun_ttr_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "1a40ccec527ce01cc54aa176560e4c6d6a864c58088dfd9c786877619650b90c",
+        "rows": 3
+      },
+      "mongentype_dun_ust01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "78a60d34b797986d1fcbf6f4db7dfcef30cf53e821bcacb36784acf70d50bd5c",
+        "rows": 12
+      },
+      "mongentype_dun_ust02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "230f3eec2ed432087fb47f40d7091628c6bbca8708542cb8f9a3da13b98e1539",
+        "rows": 11
+      },
+      "mongentype_dun_ust03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "8477b02486ba561934745dacbec934c8c1b57964f5e185d5809b63cdeadca3ca",
+        "rows": 13
+      },
+      "mongentype_dun_ust04.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "08efaef90ca4e198cf8b75859897632e2fabd463bc9c068ec74fedf3fed705b6",
+        "rows": 16
+      },
+      "mongentype_dun_ust04_2.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "7f3b71ded9833f3ebaf544a33c0ec70ee54970ece876d1aeb9be0f71f756a497",
+        "rows": 16
+      },
+      "mongentype_dun_ust04_2_tw.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "2a6aa43038651b991b61a10698332340321356c4f40bc5c4d1ea4db9bd06d5b0",
+        "rows": 16
+      },
+      "mongentype_dun_ust04_nonpk.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "7027136d3dd5d0b119064e4929c88d0f1c7355ed27c588277900676074417e07",
+        "rows": 16
+      },
+      "mongentype_dun_ust04_tw.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "f847e939fd1ac3e8b6952584d39a0379453898e09f605b90fb077d0b3ea0fe09",
+        "rows": 16
+      },
+      "mongentype_dun_ust05.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ac79c14c3c5e84f5cdc52249151d91b098b89efeb23dbf14e2c89295cd795504",
+        "rows": 19
+      },
+      "mongentype_dun_ust05_nonpk.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "1f8a3bba3b054b6a71301c0e1ec639d96a3a1f94d79734b5726458a5fac4394f",
+        "rows": 19
+      },
+      "mongentype_dun_ust05_tw.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "a010aae6f44959e689bbbd25176ae670a98f39c47a1bbb3a92ad95c3affbc7c5",
+        "rows": 19
+      },
+      "mongentype_dun_ust_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "87e5c49a1a492fb65989ba58e73cafd0f66d5eebe0fdb50270f7e585cfa03e00",
+        "rows": 4
+      },
+      "mongentype_fld_alq.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "73b40b2bd816beab86835834fd8fd3d9943005e9cfcefaee282cbbe32b66e9eb",
+        "rows": 11
+      },
+      "mongentype_fld_bst01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "45d8f30abf5b9c1a374d63141835a2f568f4ce1d8cde675133ca236e9432a7de",
+        "rows": 10
+      },
+      "mongentype_fld_bst02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "7c6ad2f5d91717d92e41bd8034df0b2e1df379cce8d2dd1c884c60afbef00c52",
+        "rows": 10
+      },
+      "mongentype_fld_gig.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ccfcff39afc1de549ce765103a99f246e91e21d91fc28d211c8e09c1a2a5db3c",
+        "rows": 7
+      },
+      "mongentype_fld_jaq.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "51633069b86184235a344306577b2fde3a9479b582daa32b0405063988ff515f",
+        "rows": 8
+      },
+      "mongentype_fld_ptv.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "795ee807b9d19992a2e8ac4df83a94dfc58b98ac20379f2c9504a11a751c737a",
+        "rows": 9
+      },
+      "mongentype_fld_ptv_tuto.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "c9060ce2b6a531951ef05e982550e212cec9ed3b110767560a213a2e257dbd56",
+        "rows": 6
+      },
+      "mongentype_fld_tor.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5fbd5fd909d88b66c475eac6f0b8b2f4a33db5b4e264d2978c461b13ae3dff83",
+        "rows": 9
+      },
+      "mongentype_fld_ttr.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "2bab463ade60ea91ba904eddedec9484e13797a19027220821de183a86608ef7",
+        "rows": 6
+      },
+      "mongentype_h_mission_masung_bah.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "f66cbb8576bb26c68ab9dae74bcd1636f03e0e945b044564586e3fcccb34ed93",
+        "rows": 30
+      },
+      "mongentype_h_mission_masung_erc.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "3c978ad32b426a4be5d4798d004de8130dd0ffdad3a972ce8ff49e95859371d9",
+        "rows": 15
+      },
+      "mongentype_h_mission_masung_jaq.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "a3dca51e50c9c7e09354697810c756de3868762e18bb498e20eca0df4e74b9f3",
+        "rows": 30
+      },
+      "mongentype_h_mission_masung_ktv.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "0172c7c190579db3e9110cac1d74e91a81476621884248d57c5078c173a0e0d5",
+        "rows": 16
+      },
+      "mongentype_h_mission_masung_pot.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ea014ab10c888867d3ec1b98c6a9d202af1b85d700f9b2650118d1bc7f71882d",
+        "rows": 30
+      },
+      "mongentype_h_mission_masung_sct.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "e8c84a84ae29d236eae4e92a5e696c20af5383aca725c3a9b7233d03bf964b59",
+        "rows": 15
+      },
+      "mongentype_h_mission_masung_sed.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "c48285f5c9693f5a9457f91bfc9a7b45cb02b3eeb74281085de5a87b052d25d3",
+        "rows": 18
+      },
+      "mongentype_h_mission_masung_tbk.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "1460ecaf6a40e8f3f924ba266b74637695ef06363bb20b3bc1d020c3eb8a0811",
+        "rows": 21
+      },
+      "mongentype_h_mission_masung_tor.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "bff2fe81ed9300c15ac9cf574ac593e7a8ac780b74990075cfc2ca5332c4d287",
+        "rows": 25
+      },
+      "mongentype_h_mission_masung_ust.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4c2f40ed1431b795d41c122be4729360d6052943f7ac281cf437da4264a9c4bf",
+        "rows": 25
+      },
+      "mongentype_mission_alq_boss_a.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "f4dcc89ac983f16961e66f74dd2f2a70bf199426da3f3d906642b18199deb507",
+        "rows": 5
+      },
+      "mongentype_mission_alq_treasure_a.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ddeb44df24404031bae3863b85ba92bf9a61afc456f8c06bc32904998560736f",
+        "rows": 2
+      },
+      "mongentype_mission_angie_skill.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "a8241f5f3d32af2aaec9571d262b8358c5be47db8d08284722f9415fe11c2d46",
+        "rows": 4
+      },
+      "mongentype_mission_arm01_party.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "9c8bb0d89f9760c2f04093babd3a5c52e2102e259090d6299df298935ca24a80",
+        "rows": 1
+      },
+      "mongentype_mission_arm_dark.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5d29e1c752697c100be97dbd97d9f3bba84114726887efbc1ce51069f4db9099",
+        "rows": 1
+      },
+      "mongentype_mission_arm_fury.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "736ca6fcbcd3d2793d8eaa82e2482d1c4f0257995b03198410387d961e2c4556",
+        "rows": 4
+      },
+      "mongentype_mission_arm_hate.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "7dc0ea2aae086695efc35a505058b534c52f20b4033f9e1a27bab0f238cb53ec",
+        "rows": 2
+      },
+      "mongentype_mission_arm_madness.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "8df2ad902e6cd6e42554ef34e86f5ed899f39b47989ac8c86633196cc3f9e95e",
+        "rows": 8
+      },
+      "mongentype_mission_auchsoldier.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "bed8238bf8977e3eeb6f2837dd968e016b3006d89540b11ab81a7a30ec82ff9d",
+        "rows": 1
+      },
+      "mongentype_mission_bah_week.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ee64155dae51800eceda099a354a299e679d25ff8a7932f16edb0edaab9af0f0",
+        "rows": 4
+      },
+      "mongentype_mission_bst_night.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "98fa5d1d66c1c18f543b5af6375513b49719aa7b53911703a50c1bf10716d7cb",
+        "rows": 3
+      },
+      "mongentype_mission_cas_kinghenry.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "e82cdf8a99e6c83385e4b9352fe46a16c49cffa27d072d22acdedf74c67235f7",
+        "rows": 6
+      },
+      "mongentype_mission_cator_03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "8d004d9b05185065bcdbc5d67f70a448dfedaea8899f82edf4d5b750a3ae8c0e",
+        "rows": 7
+      },
+      "mongentype_mission_chainrush.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "193f53adbf9cfb42a9ee041ec5c7050ea303e6bce04fd41b51960bb2589c0263",
+        "rows": 11
+      },
+      "mongentype_mission_chainrush_party.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "892973dddaf87929866e4bede2342d857a36a93a4853cac31e8d816d13cbbd1d",
+        "rows": 11
+      },
+      "mongentype_mission_cherlyn.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "86804e3cd484109eb61909d157e599bace4479a80fc6429e7233c5dcbe777823",
+        "rows": 7
+      },
+      "mongentype_mission_clocktower_b07.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "8e3bc84985424be0ce154aed7f63cc5904440e61e4e5e0ebe95c239f51d43c56",
+        "rows": 16
+      },
+      "mongentype_mission_cow_party.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "1628bb5b206c7005ff43b0b333addb45cf7998cf24ee7945843ac1d2de241f2e",
+        "rows": 4
+      },
+      "mongentype_mission_dun_alq06.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "13a5d41e97f3e7272f5db85de522f3e2e8f073aa82504dfc200909954bdc6e58",
+        "rows": 12
+      },
+      "mongentype_mission_dun_alq_db.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "03ccda1cc5d6eea162eaf8e5624f7167cf6cf22ef8214d9510c7f8949709fc81",
+        "rows": 2
+      },
+      "mongentype_mission_dun_gold_a.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "223ddd9f2c96f94819e3251d81f522ad5fc6c436c2658874ea804eea3ae4d52f",
+        "rows": 4
+      },
+      "mongentype_mission_dun_gold_b.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "89e7fe2145bff40ca9c21114428bd3fb64f49df0465ac23491f6fcc6f6462677",
+        "rows": 4
+      },
+      "mongentype_mission_dun_gold_c.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "d359e0fc6ab0998983c232f7c0456a1cd0dfe0517b591a7902f1447fb79c2ac6",
+        "rows": 4
+      },
+      "mongentype_mission_dun_jaq_under.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "f82e8e7f8539d73ef3496318ca9618486644a1f1bbf650370bbdf5de87ced840",
+        "rows": 21
+      },
+      "mongentype_mission_dun_ktv.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "69585c8c3850cf3d69d4ff98331da72a3a221b3ee88ee8906e132a2a215db9ab",
+        "rows": 16
+      },
+      "mongentype_mission_dun_ktv_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "cedd4fe1290426289c11636d4e6704cac45f6527b40b7a62c4f376001c06d5d6",
+        "rows": 10
+      },
+      "mongentype_mission_dun_ptv_db.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4c05a344df4a7a3d9b2e5c320d47db53beebab758dd82ddeb1443931b77ad744",
+        "rows": 2
+      },
+      "mongentype_mission_dun_sil01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "c7810d66b24c90ddfa15e2fdc420c1044282a3950e11bc9c122b10147055171b",
+        "rows": 68
+      },
+      "mongentype_mission_dun_sil02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "d15cee9232788e114fce5bcecadd67d9c20b116c463581ec7a20c08a8ecd8a91",
+        "rows": 66
+      },
+      "mongentype_mission_dun_sil_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "204498f6726c3d0aab1256bfd8777e81dd916dae548b050be4180244ea1d2a48",
+        "rows": 11
+      },
+      "mongentype_mission_dun_tor00.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "740575554e2a53e4870a4a4d75950f0a00762c29d1c0bd3dcf649918584a64d3",
+        "rows": 38
+      },
+      "mongentype_mission_dun_tor01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "fc2e23c88121f6ee3292a0346406a5a67054e0d62bbdbd2982eb99f45a09f815",
+        "rows": 8
+      },
+      "mongentype_mission_dun_tor02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "aea6b372b9fe71f32d8cc2f806b52562b3ed2f5673e4db1c7a12388998bb407d",
+        "rows": 8
+      },
+      "mongentype_mission_dun_tor_quest.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "419fafa81176601d2b9632738373d823bbc2dd7d93bfa91850180ecd0b7fef8e",
+        "rows": 38
+      },
+      "mongentype_mission_dun_ttr04.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ade7058a8d9dbfe18e7d1700dec253281d2fb28f437f9ebbb967323b8355f935",
+        "rows": 9
+      },
+      "mongentype_mission_dun_ttr_db.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "e4800b876d83f9157e04f24434eb97172a9d97d4f228c51f93c0594d5062862c",
+        "rows": 2
+      },
+      "mongentype_mission_dun_ust_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "e860607724bb9042429288fe5a3bc1df6e77085b85e6f47a77d0773c30b77d51",
+        "rows": 3
+      },
+      "mongentype_mission_erc_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4bad1a1f21b4f92fb23b72f9ed20a503ae0e394784ae5ff57cf52853ac5ccadd",
+        "rows": 1
+      },
+      "mongentype_mission_escudo.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "b96b8f052c66fb85e2df3cb4628c7571903e848f18a9d3fb3268a9099d0d9fef",
+        "rows": 7
+      },
+      "mongentype_mission_event_duskfall.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "d027d8c97ab1263be44998c4fc9b3c5e326b83db984c70cbcc0413e74edadd20",
+        "rows": 6
+      },
+      "mongentype_mission_event_duskfall_1.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ef7875131d5475f27c22d7c4fc883a5574bb8777297f2ba2dabe0949864513f1",
+        "rows": 6
+      },
+      "mongentype_mission_fld_alq.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "dcaac6610084ddd37c36b8c7c4df6499f6bd8e6f2f74adebbe5c1af2dda565c6",
+        "rows": 5
+      },
+      "mongentype_mission_hellbreaker.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "45dc93c48f2bb187d64f6299d999baaa93b73fd6c62b94781077b8ac63f2ba49",
+        "rows": 46
+      },
+      "mongentype_mission_hellvally.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "984f8ff84f00e76348b78c1f154140d55b18d4baab76bc97efd9d2101c5e6841",
+        "rows": 4
+      },
+      "mongentype_mission_jack_rock.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5292d1ce357028ebbea3333ddfa670b23fd48042daaddef539aa3baf47f90fa3",
+        "rows": 1
+      },
+      "mongentype_mission_jaq01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "2766d4ab30fc22d2be2cd710e0aec49881fbf9a1180b4c89ab7977c31d9123e0",
+        "rows": 5
+      },
+      "mongentype_mission_jaq_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "79be83d0d1b7ba61abb8c36deeb483f04115cb2eabf15505084554ca604dc9de",
+        "rows": 5
+      },
+      "mongentype_mission_jaq_boss_b.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5fd7f5627db9c0d8bba0de7346de2ff497de7a3758f61bad6784a9ed758d7e15",
+        "rows": 6
+      },
+      "mongentype_mission_jaq_que01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "1184e7fff5d494cc8152cfb02b155bb2bb221a9e90f3c6957e6ffaed6debd133",
+        "rows": 3
+      },
+      "mongentype_mission_jaq_que03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "f72ede305ffa161428b9ca1af73a70f5a9eecfb9bc635c56e83c3c082f302511",
+        "rows": 4
+      },
+      "mongentype_mission_jaq_treasure.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "b0e2558ae2bbfefdf88d7779fe1cbe98e36b3d858dd28f456833710fc87bd704",
+        "rows": 2
+      },
+      "mongentype_mission_latem.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4e1ba70e6958ecbfb69ab5e5117ed6ccb4ea04a3b2650a0752dfa13239fcddd4",
+        "rows": 4
+      },
+      "mongentype_mission_lostship.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "05b4a00e02911ca7d0800ef8809fcd5c9c3c12c0c322548f851251cb4a177a9f",
+        "rows": 4
+      },
+      "mongentype_mission_lovidic.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "e75c7d80a8c2c13845a0b044060dc52a20f9750972ef16be6f97f647a929aa79",
+        "rows": 7
+      },
+      "mongentype_mission_ludin_sightseeing.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5db40c1b77a4e94bcc55bb494190ca174824d4bd5033b9e4096708b071816bdf",
+        "rows": 3
+      },
+      "mongentype_mission_masung_bah.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "06f0b9dc0eb8f6c46099eb795ed427618bbe65f4157770f281829ffdbeb0df7d",
+        "rows": 30
+      },
+      "mongentype_mission_masung_cas01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "a29a9ef6a2c5cc4281f0e1ec2109de02362360403ac39266f77769a58a01e5e8",
+        "rows": 2
+      },
+      "mongentype_mission_masung_cas02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "c9cb03298db12df0e317d23ae9c277530c7e45ea400bbd4f6c63c829571d7c4f",
+        "rows": 4
+      },
+      "mongentype_mission_masung_cas03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "755f13ce869a5b45eab75be0ba60058b309bdd9bf868db6ac99f969d9bda994f",
+        "rows": 3
+      },
+      "mongentype_mission_masung_erc.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ba931e3735172da6148f45a355871dc3ad3742fd695ad73905a428bb01a50fac",
+        "rows": 15
+      },
+      "mongentype_mission_masung_jaq.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "506452893d1f1ac0a135653ac014f2c1acee242de5fa3ee8001060ec839a83ba",
+        "rows": 30
+      },
+      "mongentype_mission_masung_ktv.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "0804cde34b718f713a52235db7233ead07928d722a7f482cfabc1a224b92a0d5",
+        "rows": 16
+      },
+      "mongentype_mission_masung_pot.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4eea300f9b2b7209fd3e3273351f030c95ce36c8ff1d141a684599c4c6b084c0",
+        "rows": 30
+      },
+      "mongentype_mission_masung_sct.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "0029ac309deed9211c76e4c19be76818b644ea23b5cf7272d08ed0e325178df8",
+        "rows": 15
+      },
+      "mongentype_mission_masung_sed.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "92b7d1f7e37044f6eabf91475d191099e9f0df71cab1ae1a61006d0d63edb065",
+        "rows": 18
+      },
+      "mongentype_mission_masung_tbk.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5d58c31204462c417c9f13e036741a84a79a630a0021bc64cd3ed836160dc2e8",
+        "rows": 21
+      },
+      "mongentype_mission_masung_tor.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "52bc93271ff9c33f41dc93855d9c2d0f6718d7cb29c8f0938845d214facb9ff9",
+        "rows": 25
+      },
+      "mongentype_mission_masung_ust.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "6d43fcf8f3f7ad5fdd8eb8b48cc48035f8d9686122d316f7a8c15e2bad2e7c26",
+        "rows": 25
+      },
+      "mongentype_mission_private_rafflesia.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "3d60b605affc995f60416784da467d81799a19e0d05a55056e89a61f29f8ccaf",
+        "rows": 9
+      },
+      "mongentype_mission_ptv_boss_a.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "14426e3b33a354c112358f105532544ddf36b983fe4bf43a97f7fb1988884742",
+        "rows": 8
+      },
+      "mongentype_mission_quarry.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "12b9740a85f862184a6dceb0ae39cc6ccf22194415f62314415f1713d12290d5",
+        "rows": 5
+      },
+      "mongentype_mission_rafflesia.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "d4ae9725de638f3f759180766776b54674423dbc50df879b0b9baf4722f0559d",
+        "rows": 9
+      },
+      "mongentype_mission_rafflesia_party.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "9fe6ae0e9e8b8b7a43d325822a6fdc25e011b20744984d42dd8edf623b292988",
+        "rows": 11
+      },
+      "mongentype_mission_ramiro_trap.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "b7487e600c6107e7a8f004aee057b945fb39df38cdc7d1fd202d178fcaabd320",
+        "rows": 4
+      },
+      "mongentype_mission_rank_d_c.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "1a823cbbf166a7c713f708ba396d33630cdc86b7c929d041a7cfd103f16dbd6f",
+        "rows": 3
+      },
+      "mongentype_mission_robber.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "ce7934f3b5325c2289fcc1bec10a27b53cffdb706a6d58e18cd38989411e8a45",
+        "rows": 6
+      },
+      "mongentype_mission_sctw01.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "b063bf8671e25f967faa5aa17cc176fa8a92971b207ce1ffc9d5e327f4120c4b",
+        "rows": 3
+      },
+      "mongentype_mission_sctw02.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "2de655952f698d597f8a0dbe8114d0a131263a63f6fdee3c4799601e1d7530ef",
+        "rows": 3
+      },
+      "mongentype_mission_sctw03.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "0d1c2db293de29a97d1530f5ffa8a4ddb019aaa6ecedda9a8b36781e8452d0da",
+        "rows": 7
+      },
+      "mongentype_mission_sctw_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5cef31cb6e6b4a53be1263c3a91d02031291d118946d08e7b926a0a8afdd554d",
+        "rows": 3
+      },
+      "mongentype_mission_sed_boss.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4886df1a91e6110d43d02e8aa9559a22dafbb280b35a2799688665f3b3b8cea3",
+        "rows": 2
+      },
+      "mongentype_mission_sekhmet_party.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "6560678350441ef15d1c3b269af128394ffc2159929e28aa5b36fcc9790dc88f",
+        "rows": 16
+      },
+      "mongentype_mission_shadowtemple.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "df1b35787b4ab40e51fc92c1eb1118d99584e17b1fb1033991b022546e0e46ba",
+        "rows": 2
+      },
+      "mongentype_mission_thefortress_o.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "22401dceb96b80cab104129d561d4bc932b54baeb5795f1066e7f5711c7381ba",
+        "rows": 9
+      },
+      "mongentype_mission_thefortress_o_a.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "2c2c54ead2dec1fcafb52fe597efb25517c01dcfe710a9b7d234ac150c8605cf",
+        "rows": 9
+      },
+      "mongentype_mission_thefortress_o_b.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "31c6bac0822ef98027b346b19953bf68936294a961907ac5c033b16230649145",
+        "rows": 9
+      },
+      "mongentype_mission_thefortress_o_c.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "de3dc4161e7d6c51cd3161c1b757f8c85753822dfc97b682646396436e0abc18",
+        "rows": 10
+      },
+      "mongentype_mission_tor_boss_b.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5017d1944277d90a25ddc3879993926e322b5cfcade5477f9875469bce4425f1",
+        "rows": 8
+      },
+      "mongentype_mission_treasure_feso.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "99c6e2a81fb93aaeba0b11d5c3667cf40fe65cec506648d5d118db9ab13a22ab",
+        "rows": 2
+      },
+      "mongentype_mission_treasure_feso2.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4f61477e972d12f4c4f3a0c3e9b95d2e3eb9e4bb21eeb299b55abb4a2a21c7de",
+        "rows": 2
+      },
+      "mongentype_mission_treasure_feso3.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "cc4d762f20c5e696ba713f5407d170235a45dd6cfeeb232a5a3788f16fb42970",
+        "rows": 2
+      },
+      "mongentype_mission_treasure_feso4.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "eaa050938bc174c618afe50da839fffb67e2d8855f23f31504b8f72e7bc12762",
+        "rows": 2
+      },
+      "mongentype_mission_tree_party.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "38c5d3736f8275ca636aa1a19d05f433f8ce2bc5c21d506f3ace7cc985ce05d5",
+        "rows": 1
+      },
+      "mongentype_mission_ttr_boss_a.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5e4a5b744014d729233b95c1be04a7142e7ac57a6acaee1ed6ae3d6e7544a674",
+        "rows": 7
+      },
+      "mongentype_mission_ttr_treasure_a.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "d89e0c74d1b0e4cf3a5d274b1b1e47618eb2ce890e8f73acf523965bb3320813",
+        "rows": 2
+      },
+      "mongentype_mission_under_tor.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "0090396276cb43297b1625a267fd8319ca034e2a37f7c81a8a472bee07a79801",
+        "rows": 3
+      },
+      "mongentype_mission_uraeus_party.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "e8bd613d719d1f7c1c52a75ffca08b1ce95846f0ef9bf8d7ecc946cc3cbe6c78",
+        "rows": 1
+      },
+      "mongentype_mission_ust_farm.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "d93247302f08e2f0e86672379e98ebddf0cd3812068f55b011eb40517ec19767",
+        "rows": 8
+      },
+      "mongentype_mission_viron_crowforest.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "96303f508808a878beb69a290b07883c52c979820bb76cf6732bc4662612584c",
+        "rows": 3
+      },
+      "mongentype_mission_viron_curse.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "92b934eee5d503306e791a3722a8b071fb41f917494d490d0844ee80860b73cf",
+        "rows": 3
+      },
+      "mongentype_mission_xmas_ktv.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "502ef90635744a2dabd3010f1b74e9aa494d317164b934ee120fd8969966f169",
+        "rows": 4
+      },
+      "mongentype_mission_xmas_poison.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "8cda1dd90b9858df4b9a1f15f07e332e9ec680c49ef9a3a109fdaad10664139e",
+        "rows": 4
+      },
+      "mongentype_mission_xmas_sed.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "5a7d823b85284c12b993956df8c06346b37cec38f034fe27e621b443ec696331",
+        "rows": 6
+      },
+      "mongentype_raid_hellvally.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "7e11d1f3ea39704483d44e15159f52ac83c0759132373aab625c6c6bea45050f",
+        "rows": 8
+      },
+      "mongentype_saint_base.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "4a1b312e80d4282f2a6ee0ac125d468dcc1f5e695c856155d5b53b4edc083f50",
+        "rows": 2
+      },
+      "mongentype_ust_farm.ies": {
+        "archive": "ies00002.ipf",
+        "sha256": "f9db8a62c74e70631b45ebd9f466a5957f57540f923e4aca618d6c7bf3782cf1",
+        "rows": 1
+      },
+      "mongentype_btl_ail01.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "1b49022fbc4109d19e767d08db54a3534090e2e9cb76d6038d11ef2324be91b2",
+        "rows": 10
+      },
+      "mongentype_btl_ail02.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "a7e87eb41aa0c7ec13a70d808fbd5bb464d6c0d355b4018c2dc9bcd680d9a874",
+        "rows": 11
+      },
+      "mongentype_btl_ail03.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "ac772c182c8f383d4b5ba5a22b8e613471ba527b89dab208329d062777ef444c",
+        "rows": 12
+      },
+      "mongentype_dun_casile02_hard.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "79abdf61330d53179cbced3ce9e4410cb693d7f8bda4ccf419b8d4c31b29a310",
+        "rows": 63
+      },
+      "mongentype_dun_casile02_normal.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "54d27d3db77e33935535e7836141ba863f515227e6bb06cebfe73045c215fd1f",
+        "rows": 63
+      },
+      "mongentype_dun_casile02_raid.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "2e592907795aa7fecc7c77c48a7ab909a074ba66b840424184987475995ca2f5",
+        "rows": 17
+      },
+      "mongentype_dun_casile03_normal.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "e26fab15a2d5a2ce0b0dfef12dd8f19e5207534afd3f7c9e169a9ea7461be13d",
+        "rows": 25
+      },
+      "mongentype_dun_einheril01.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "c48886f2619718b3a4d8d278616ece44e64a946077eca78ed7c87862f3139021",
+        "rows": 12
+      },
+      "mongentype_fld_alt01.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "80b712e94dcda018ad28a8a8071e5d127fa70b77e7312ec21251228c279b6f85",
+        "rows": 13
+      },
+      "mongentype_fld_alt02.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "03b7c11fc4175a44bcc0d6cf33dfb0d550f0cc231b44f3494945a4e101d2b39f",
+        "rows": 4
+      },
+      "mongentype_fld_alt03.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "cf48e49a858d025d0b855b7019d4cd3c6232feb68c1249a225c9fe6a46578682",
+        "rows": 12
+      },
+      "mongentype_fld_alt04.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "81dde07cca850174d10e9dc9b061e9a0375d49a71bd77d45fcf15de10d0427c6",
+        "rows": 8
+      },
+      "mongentype_fld_cefar01.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "46fb2a5af4b6c280541813687a09cf85ee3c2017ed01d8b2477ffc4db5656a58",
+        "rows": 10
+      },
+      "mongentype_fld_ifarm01.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "99550ed3d44b8bb78fb9957445f0e28c54a8a28fc83537fc5f11ca6ead2fee49",
+        "rows": 15
+      },
+      "mongentype_fld_ifarm02.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "9340cbb788b606661e86d63d657dfb82593da57689ec9c20cb11e0d23b80e2db",
+        "rows": 9
+      },
+      "mongentype_mission_arm_fury_h.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "a5d62e0a33d7ab7701db079251916b941166c5ec2af5c08bc52f0d161f5fbde1",
+        "rows": 4
+      },
+      "mongentype_mission_arm_hate_h.ies": {
+        "archive": "ies00003.ipf",
+        "sha256": "beddd64c61a5fae8e741585058ffbe5141f831ecd46d2b17f459be2ad85f369f",
+        "rows": 2
+      },
+      "mongentype_btl_erc03.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "66f8a282bd4cd033b5b70cc740706620841e6df50b74bc60f116d066370abb06",
+        "rows": 1
+      },
+      "mongentype_dun_truman02.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "c37525bc50ed79123e5e1c2f422a7071625fc58e807b51cb85eec1dd70f02ef6",
+        "rows": 5
+      },
+      "mongentype_fld_alt03_cash.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "1a1bb95304bcb634d0263d4cb33bde42b8bae25c106e017e56dbe3960be6079f",
+        "rows": 30
+      },
+      "mongentype_mission_arm_dark_hard.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "6f5edeef1ff368298a5c7f902e7371998246ddceb98797c836f12b84f8691fa6",
+        "rows": 1
+      },
+      "mongentype_mission_beastlair01.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "220c702bf6cf273744c6fc21e1e1a3220de34dc860071f6ea7a6424f619ee300",
+        "rows": 14
+      },
+      "mongentype_mission_clocktower_b07_h.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "6b0d31714d6f378ad1dc7e05722cb41abd75f259f205001bb4dea5ee18a0ac65",
+        "rows": 16
+      },
+      "mongentype_mission_event_2105ep1.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "b4e0a007ad1bea2ad22e4b226ea9ee7e06ec11404876784b3facb6dd2f366e6d",
+        "rows": 14
+      },
+      "mongentype_mission_event_2105ep2.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "a6cd09a7ce11871244551cc9d50c40e9429502044e0043f836f7b439a8d1aef7",
+        "rows": 12
+      },
+      "mongentype_mission_ev_2024xamsberrel.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "973689dc31b6766067d5c6606a34c3339d0daf626eba2cd5bc9791c367f61f1c",
+        "rows": 16
+      },
+      "mongentype_mission_masung_alt01.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "2412397ea3a794342c14bb86beab62305045dd40e6fcdd85994e74b5c06f46ca",
+        "rows": 2
+      },
+      "mongentype_mission_masung_alt02.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "c04951e9097321717a9a8fa6bcd8a977cd656efce7785b4e06d26acb5280a1ba",
+        "rows": 2
+      },
+      "mongentype_mission_masung_alt03.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "00e62ad84fb6f2b213f3c0cebfe402c68ac97bd7b193edf375c42a76cbd247d3",
+        "rows": 2
+      },
+      "mongentype_mission_masung_arm01.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "dc2ba3279664020b11e0e5d5dd0fc66dc80b621a80547abf92559a1fa24274ff",
+        "rows": 2
+      },
+      "mongentype_mission_masung_arm02.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "037abefed46568cfe8e2a585da5d6bee952ab0c39003c0c01ab79bdca2f43041",
+        "rows": 2
+      },
+      "mongentype_mission_masung_arm03.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "9ca1faadcbc8c257942c2fd9b5b688e80ebce92033b7909cb52cfe1f34ea6793",
+        "rows": 2
+      },
+      "mongentype_mission_masung_cas03_scenario.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "1380241fa5e7adb55d9d107e62d12cd0759d9e983ff78231347f12467e4365f1",
+        "rows": 3
+      },
+      "mongentype_mission_rafflesia_1player.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "c55383976bef85cc5beaf986db0ccfdc0779d5f482a5783d551ac660561821b5",
+        "rows": 11
+      },
+      "steam/datatable_droptable_itembox43943.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "d1e33a3115be69adc4fd8eaff4e24b62cc8f78daa43ca6145b350797648fd46a",
+        "rows": 21
+      },
+      "steam/datatable_droptable_itembox43944.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "f3d45b2d88a8573c7713e077281cb77b0b70aeffda06d8cf9c799c764032a877",
+        "rows": 24
+      },
+      "steam/datatable_droptable_itembox43945.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "c64a0573846e8c687c7bdfca9cd63d37798547c483cd9aec1f7732828cf98fff",
+        "rows": 15
+      },
+      "steam/datatable_droptable_itembox43946.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "179cd3ad1a1f8b1b7beb941e2c6cc50e0d0e757116c897af801b8d5ddc13f7f8",
+        "rows": 13
+      },
+      "steam/datatable_droptable_itembox43947.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "c32ab5059f7beb561416433702364e98c245399b24743e33bd04e625ea34a675",
+        "rows": 10
+      },
+      "steam/datatable_droptable_itembox44363.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "1661403848c32b4d8aef099713375bb9d1e4547a49992e587e9c6cfd063197e2",
+        "rows": 4
+      },
+      "steam/datatable_droptable_itembox44725.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "0bfae94d14186ed7585d03536fe0bf356bc6cf013152a3bd4fbf9d171f83def9",
+        "rows": 5
+      },
+      "steam/datatable_droptable_itembox44746.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "452c182279f0d742447b57b80a007d95c159137bc6d24831665f99db84f23901",
+        "rows": 3
+      },
+      "steam/datatable_droptable_itembox44800.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "d86073d12a2e271a03f68790d63334c6350d6d343e12b656f86df8f5c249770a",
+        "rows": 18
+      },
+      "steam/datatable_droptable_itembox44801.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "555612bd737a4da4e4c89e166fb57584f1f522b1c8f5ae0eaa60f39b178ad0b6",
+        "rows": 13
+      },
+      "steam/datatable_droptable_itembox44829.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "f693812340bf636f13aed7d11377af2dd22436f138fe4011b7a1bc1baea2d8c4",
+        "rows": 33
+      },
+      "steam/datatable_droptable_itembox44830.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "10f1c868624ad019a39e46cdccf5082b660a481654f5e3045d81eef7c54585e8",
+        "rows": 33
+      },
+      "steam/datatable_droptable_itembox44894.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "2df7b239a4e1bd77f0311a5f91fb135f71e52eceac76825df334bf006385cb57",
+        "rows": 30
+      },
+      "steam/datatable_droptable_itembox44931.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "636a78cf1b9375fa99f1dee83c45029c8c362df926e77adec7eea87493da432a",
+        "rows": 3
+      },
+      "steam/datatable_droptable_itembox44934.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "95a0a887f9b042e73a04915afbaa554a5c35bd5d297307a38609410b82ef71f5",
+        "rows": 5
+      },
+      "steam/datatable_droptable_itembox80003.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "8c17cbd3ef6acf86ed37fc74270497029eef20aa2298ea0ef203ee5b38db80f3",
+        "rows": 3
+      },
+      "steam/datatable_droptable_itembox80024.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "aef7cdd09b54b88782cdc064a3ba835ed6d969c0e691ed2bd5d29fb2e4098de0",
+        "rows": 4
+      },
+      "steam/datatable_droptable_itembox80025.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "c35ca8ab2e0e920bcdacf7d44d30f782fe54222d12d824bd826c5e91abfe0e0b",
+        "rows": 4
+      },
+      "steam/datatable_droptable_itembox80035.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "40826f0cd9056380aa9bac3d34af2cb51558e278f5de9d11e5286678f487658e",
+        "rows": 3
+      },
+      "steam/datatable_droptable_itembox80047.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "89a8616d23f5f2a741296f339541b33e72b2b9087778aee3e3518bad42e779f5",
+        "rows": 3
+      },
+      "steam/datatable_droptable_itembox80055.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "a10a02075c29c3436fbf3deaad416b9a40c570d90f5b653e7533ca2bf486b640",
+        "rows": 3
+      },
+      "steam/datatable_droptable_itembox80069.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "31a593aad15efb25d8e9a1ee1857696d5dcd436181aa38d12ecedf453edfa0e8",
+        "rows": 3
+      },
+      "steam/datatable_droptable_itembox80082.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "e7e21021bf4e3bd8af1cf4fb0e6ba71b08955175148437a72adadca7a9fd7026",
+        "rows": 35
+      },
+      "steam/datatable_droptable_itembox80113.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "ccc5f3540cb056b042488387dadb705416040a3e33efdb5d87e4d313232d444d",
+        "rows": 3
+      },
+      "steam/datatable_droptable_itembox80124.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "d00fa3661a7166e6893a34ef7dc0312b030c32c4a0c3dbf5ad51d298681f950f",
+        "rows": 3
+      },
+      "steam/datatable_droptable_itembox80159.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "4651757b42de41ebbc985d2d80a8b51c106b127122d901d0be8a78a5fad0937f",
+        "rows": 12
+      },
+      "steam/datatable_droptable_itembox80169.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "25787d310b316dd196c3d0218676ea6d669aea65a014402d32ee9dc4cc6b98a4",
+        "rows": 33
+      },
+      "steam/datatable_droptable_itembox80170.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "10fd9915d2a0af9bd63de8b80f1052eb3dfe5f7919791e94f633ce6781222828",
+        "rows": 33
+      },
+      "steam/datatable_droptable_itembox80178.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "94f8626a165ec03d16a565bc36feb20b94258180b5ecddc3b3cb9e96f16fa52b",
+        "rows": 9
+      },
+      "steam/datatable_droptable_itembox80179.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "4f10b86f8e43fad682b1d4eb29619bccd068843c611a4b176f1f13512bc78333",
+        "rows": 4
+      },
+      "steam/datatable_droptable_itembox80180.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "f3519ee63fd90a0c734cab52ea23e1c89b2cc3d4d37c7b6c50bcb883e8bba6e8",
+        "rows": 19
+      },
+      "steam/datatable_droptable_itembox80181.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "ef33375ca0288cbd4dcce32e0048d39b0094161bc89c30ff3d00e0c249e11675",
+        "rows": 20
+      },
+      "steam/datatable_droptable_itembox80182.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "9b5561dce56590e9ca98f28e1d8869c15fb2e84edb66fe9df8754a413735f0b2",
+        "rows": 14
+      },
+      "steam/datatable_droptable_itembox80183.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "e2ce0d183140b472f823484d41383a97fbbcae79fe01a9ad8b698e553e1f80a2",
+        "rows": 10
+      },
+      "steam/datatable_droptable_itembox80196.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "a37f6284962bae223836cad93587c47b5c49e9b8b59d8e6f6ba99bb96f69db54",
+        "rows": 3
+      },
+      "steam/datatable_itemmake.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "9db7b3c55d323dea39f70d80828a68e2457008e9ebf200aa6bd01f8fff820b0e",
+        "rows": 0
+      },
+      "steam/datatable_shop.ies": {
+        "archive": "ies00004.ipf",
+        "sha256": "1ce07e38b04a8c0f0cea3c486820dde710e80055f734b406bcc30f95a4105632",
+        "rows": 34
+      },
+      "datatable_makeitem.ies": {
+        "archive": "ies00005.ipf",
+        "sha256": "ba864ee4b06d59505e79193edf2229b78932ff271aa3a2752e9d01731f677468",
+        "rows": 18
+      },
+      "steam/datatable_droptable_itembox44197.ies": {
+        "archive": "ies00005.ipf",
+        "sha256": "79165b899d5458221fb4324650971663b43e494be95aa5874f88fcecdafb066e",
+        "rows": 62
+      },
+      "steam/datatable_droptable_itembox44198.ies": {
+        "archive": "ies00005.ipf",
+        "sha256": "836204d64476c537e2020cc57d91fddb311b0aa1ba2bea146f8b07ec65f80f10",
+        "rows": 43
+      },
+      "steam/datatable_droptable_itembox80213.ies": {
+        "archive": "ies00005.ipf",
+        "sha256": "329b1f6c5c010f5fd892b75d096beb829cdaf4fc3872c871c5fd45e90454e1c5",
+        "rows": 15
+      },
+      "steam/datatable_droptable_itembox80214.ies": {
+        "archive": "ies00005.ipf",
+        "sha256": "11f18d60cfa4ea6b82c5d9aa77c8b095fbb161758409dac9460dcb123b5faec6",
+        "rows": 15
+      },
+      "steam/datatable_droptable_itembox80282.ies": {
+        "archive": "ies00005.ipf",
+        "sha256": "70b4d49ab13467ac2d82b84118717deab7b14e3e4c0bffc33ff645ded4acdf98",
+        "rows": 9
+      },
+      "steam/datatable_droptable_itembox80323.ies": {
+        "archive": "ies00005.ipf",
+        "sha256": "b1c83417c1eba2b2fd604f812f191fd5b40c00c93d810755200a213ec2932b42",
+        "rows": 3
+      },
+      "steam/datatable_droptable_itembox80324.ies": {
+        "archive": "ies00005.ipf",
+        "sha256": "145341c416a7710cb974eedb8a6a3744d6a7129608f8ecd539c7b2d54e14703e",
+        "rows": 3
+      },
+      "steam/datatable_droptable_itembox80329.ies": {
+        "archive": "ies00005.ipf",
+        "sha256": "79c491f16102744f6d3d314dc5d10ac48057b3b18e7d2d98d100636157cfc48a",
+        "rows": 15
+      },
+      "steam/datatable_droptable_itembox80330.ies": {
+        "archive": "ies00005.ipf",
+        "sha256": "0270ecc8d5692a140c6d3378663a33c9f1d5e50c4b0d1a4ee6a43cb7cca7b43e",
+        "rows": 15
+      }
+    },
+    "skipped_conflicting_references": [
+      {
+        "table": "datatable_shop.ies",
+        "row": 6,
+        "item_id": 89088,
+        "code": "allWarp_Ten_30days",
+        "current_code": "allWarp_Ten_30days_Bundle"
+      },
+      {
+        "table": "datatable_shop.ies",
+        "row": 7,
+        "item_id": 89089,
+        "code": "WareSlot_100_30day",
+        "current_code": "WareSlot_100_30day_Bundle"
+      },
+      {
+        "table": "datatable_shop.ies",
+        "row": 8,
+        "item_id": 89090,
+        "code": "WareSlot_200_30day",
+        "current_code": "WareSlot_200_30day_Bundle"
+      },
+      {
+        "table": "datatable_shop.ies",
+        "row": 58088,
+        "item_id": 23118,
+        "code": "Bul4Box_Element",
+        "current_code": "BulletBox_Element"
+      },
+      {
+        "table": "datatable_shop.ies",
+        "row": 68005,
+        "item_id": 27549,
+        "code": "Spinel_Jackolantern",
+        "current_code": "Spinel_Jackolantern_KOR"
+      },
+      {
+        "table": "datatable_shop.ies",
+        "row": 68010,
+        "item_id": 23479,
+        "code": "Spinel_Vampire Bat Lord Elite",
+        "current_code": "Spinel_VampireBatLord Elite"
+      },
+      {
+        "table": "datatable_shop.ies",
+        "row": 80038,
+        "item_id": 75346,
+        "code": "Coupon_Arsene_Blue",
+        "current_code": "Coupon_Arsene_Green"
+      },
+      {
+        "table": "datatable_shop.ies",
+        "row": 80039,
+        "item_id": 75345,
+        "code": "Coupon_Arsene_Green",
+        "current_code": "Coupon_Arsene_Blue"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13226,
+        "item_id": 21029,
+        "code": "WhiteCloth",
+        "current_code": "White_Cloth"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13243,
+        "item_id": 5002,
+        "code": "AncientSword_Impair",
+        "current_code": "AncientSword"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13244,
+        "item_id": 5012,
+        "code": "AncientRapier_Impair",
+        "current_code": "AncientRapier"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13245,
+        "item_id": 5022,
+        "code": "AncientSabre_Impair",
+        "current_code": "AncientSabre"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13246,
+        "item_id": 5032,
+        "code": "AncientTHSword_Impair",
+        "current_code": "AncientTHSword"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13247,
+        "item_id": 5042,
+        "code": "AncientPolearm_Impair",
+        "current_code": "AncientPolearm"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13248,
+        "item_id": 5052,
+        "code": "AncientDagger_Impair",
+        "current_code": "AncientDagger"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13249,
+        "item_id": 5062,
+        "code": "AncientPistol_Impair",
+        "current_code": "AncientPistol"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13250,
+        "item_id": 5072,
+        "code": "AncientRifle_Impair",
+        "current_code": "AncientRifle"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13251,
+        "item_id": 5082,
+        "code": "AncientShotgun_Impair",
+        "current_code": "AncientShotgun"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13252,
+        "item_id": 5092,
+        "code": "AncientCannon_Impair",
+        "current_code": "AncientCannon"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13253,
+        "item_id": 5102,
+        "code": "AncientShield_Impair",
+        "current_code": "AncientShield"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13254,
+        "item_id": 5112,
+        "code": "AncientKnuckle_Impair",
+        "current_code": "AncientKnuckle"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13255,
+        "item_id": 5122,
+        "code": "AncientLeguard_Impair",
+        "current_code": "AncientLeguard"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13256,
+        "item_id": 5132,
+        "code": "AncientLute_Impair",
+        "current_code": "AncientLute"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13257,
+        "item_id": 5142,
+        "code": "AncientCrossBow_Impair",
+        "current_code": "AncientCrossBow"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13258,
+        "item_id": 5152,
+        "code": "AncientRod_Impair",
+        "current_code": "AncientRod"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13259,
+        "item_id": 5162,
+        "code": "AncientStaff_Impair",
+        "current_code": "AncientStaff"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13260,
+        "item_id": 5172,
+        "code": "AncientFireBrc_Impair",
+        "current_code": "AncientFireBrc"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13261,
+        "item_id": 5182,
+        "code": "AncientIceBrc_Impair",
+        "current_code": "AncientIceBrc"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13262,
+        "item_id": 5193,
+        "code": "AncientLghtBrc_Impair",
+        "current_code": "AncientLghtBrc"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13263,
+        "item_id": 5194,
+        "code": "AncientRosario_Impair",
+        "current_code": "AncientRosario"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13390,
+        "item_id": 86533,
+        "code": "Recipe_JudgmentOfBynw",
+        "current_code": "Recipe_ControlofOphiuchus"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13535,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13536,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13537,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13538,
+        "item_id": 171258,
+        "code": "Bahamar_Ring",
+        "current_code": "Tyrant_Ring"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13538,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13587,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13588,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13589,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13590,
+        "item_id": 125105,
+        "code": "THSword_Mcfaul",
+        "current_code": "Elem_Raien"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13590,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13591,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13592,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13593,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13594,
+        "item_id": 125127,
+        "code": "Blunt_Razin",
+        "current_code": "Blunt_Magus"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13594,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13595,
+        "item_id": 125126,
+        "code": "Blunt_Magus",
+        "current_code": "Blunt_Razin"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13595,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13596,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13597,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13598,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13599,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13600,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13601,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13602,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13603,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13604,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13605,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13606,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13607,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13608,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13609,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13610,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13611,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13612,
+        "item_id": 189112,
+        "code": "Elementium",
+        "current_code": "kryptonite"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13748,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13749,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13750,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13751,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13752,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13753,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13754,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13755,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13756,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13757,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13758,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13759,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13760,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13761,
+        "item_id": 189140,
+        "code": "PioneersTear",
+        "current_code": "ForestSpirit"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 13848,
+        "item_id": 171878,
+        "code": "EliteLesionRing",
+        "current_code": "EliteLegionRing"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 60027,
+        "item_id": 86903,
+        "code": "Recipe_TStatusAmpul_Ev_100",
+        "current_code": "Recipe_TStatusAmpul_Ev)100"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 62134,
+        "item_id": 7505,
+        "code": "Elite_PurityOfAldebarn_E",
+        "current_code": "Elite_PurityOfAldebarn"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 62149,
+        "item_id": 89142,
+        "code": "ShinyTalos_piece2",
+        "current_code": "ShinyTalos_piece4"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 62150,
+        "item_id": 89142,
+        "code": "ShinyTalos_piece1",
+        "current_code": "ShinyTalos_piece4"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 62151,
+        "item_id": 89142,
+        "code": "ShinyTalos_piece2",
+        "current_code": "ShinyTalos_piece4"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 87338,
+        "item_id": 15366,
+        "code": "Ev_Makina_Neck",
+        "current_code": "EV_Makina_Neck"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90801,
+        "item_id": 9308,
+        "code": "EliteMuertuorsFireBrc",
+        "current_code": "Elite_MuertuorsFireBrc"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90802,
+        "item_id": 9315,
+        "code": "EliteMuertuorsJavelin",
+        "current_code": "Elite_MuertuorsJavelin"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90803,
+        "item_id": 9317,
+        "code": "EliteMuertuorsStaff",
+        "current_code": "Elite_MuertuorsStaff"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90804,
+        "item_id": 9322,
+        "code": "EliteMuertuorsShotgun",
+        "current_code": "Elite_MuertuorsShotgun"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90805,
+        "item_id": 9326,
+        "code": "EliteMuertuorsSabre",
+        "current_code": "Elite_MuertuorsSabre"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90806,
+        "item_id": 9329,
+        "code": "EliteMuertuorsPendant",
+        "current_code": "Elite_MuertuorsPendant"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90807,
+        "item_id": 9302,
+        "code": "EliteMuertuorsPistol",
+        "current_code": "Elite_MuertuorsPistol"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90808,
+        "item_id": 9313,
+        "code": "EliteMuertuorsLute",
+        "current_code": "Elite_MuertuorsLute"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90809,
+        "item_id": 9316,
+        "code": "EliteMuertuorsRod",
+        "current_code": "Elite_MuertuorsRod"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90810,
+        "item_id": 9310,
+        "code": "EliteMuertuorsIceBrc",
+        "current_code": "Elite_MuertuorsIceBrc"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90811,
+        "item_id": 9325,
+        "code": "EliteMuertuorsCube",
+        "current_code": "Elite_MuertuorsCube"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90812,
+        "item_id": 9324,
+        "code": "EliteMuertuorsBook",
+        "current_code": "Elite_MuertuorsBook"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90813,
+        "item_id": 9301,
+        "code": "EliteMuertuorsDagger",
+        "current_code": "Elite_MuertuorsDagger"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90814,
+        "item_id": 9307,
+        "code": "EliteMuertuorsTonfa",
+        "current_code": "Elite_MuertuorsTonfa"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90815,
+        "item_id": 9309,
+        "code": "EliteMuertuorsLghtBrc",
+        "current_code": "Elite_MuertuorsLghtBrc"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90816,
+        "item_id": 9320,
+        "code": "EliteMuertuorsRifle",
+        "current_code": "Elite_MuertuorsRifle"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90817,
+        "item_id": 9314,
+        "code": "EliteMuertuorsPolearm",
+        "current_code": "Elite_MuertuorsPolearm"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90818,
+        "item_id": 9318,
+        "code": "EliteMuertuorsCrossBow",
+        "current_code": "Elite_MuertuorsCrossBow"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90819,
+        "item_id": 9328,
+        "code": "EliteMuertuorsTool",
+        "current_code": "Elite_MuertuorsTool"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90820,
+        "item_id": 9303,
+        "code": "EliteMuertuorsTHSword",
+        "current_code": "Elite_MuertuorsTHSword"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90821,
+        "item_id": 9304,
+        "code": "EliteMuertuorsCrescent",
+        "current_code": "Elite_MuertuorsCrescent"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90822,
+        "item_id": 9306,
+        "code": "EliteMuertuorsKnuckle",
+        "current_code": "Elite_MuertuorsKnuckle"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90823,
+        "item_id": 9319,
+        "code": "EliteMuertuorsBlunt",
+        "current_code": "Elite_MuertuorsBlunt"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90824,
+        "item_id": 9327,
+        "code": "EliteMuertuorsShield",
+        "current_code": "Elite_MuertuorsShield"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90825,
+        "item_id": 9323,
+        "code": "EliteMuertuorsHeavyRifle",
+        "current_code": "Elite_MuertuorsHeavyRifle"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90826,
+        "item_id": 9305,
+        "code": "EliteMuertuorsRapier",
+        "current_code": "Elite_MuertuorsRapier"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90827,
+        "item_id": 9312,
+        "code": "EliteMuertuorsSword",
+        "current_code": "Elite_MuertuorsSword"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90828,
+        "item_id": 9311,
+        "code": "EliteMuertuorsElemBrc",
+        "current_code": "Elite_MuertuorsElemBrc"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90829,
+        "item_id": 9321,
+        "code": "EliteMuertuorsCannon",
+        "current_code": "Elite_MuertuorsCannon"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90830,
+        "item_id": 9330,
+        "code": "EliteMuertuorsRosario",
+        "current_code": "Elite_MuertuorsRosario"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90851,
+        "item_id": 9358,
+        "code": "EliteMuertuorsFireBrc_Ev",
+        "current_code": "Ev_Elite_MuertuorsFireBrc"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90852,
+        "item_id": 9365,
+        "code": "EliteMuertuorsJavelin_Ev",
+        "current_code": "Ev_Elite_MuertuorsJavelin"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90853,
+        "item_id": 9367,
+        "code": "EliteMuertuorsStaff_Ev",
+        "current_code": "Ev_Elite_MuertuorsStaff"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90854,
+        "item_id": 9372,
+        "code": "EliteMuertuorsShotgun_Ev",
+        "current_code": "Ev_Elite_MuertuorsShotgun"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90855,
+        "item_id": 9376,
+        "code": "EliteMuertuorsSabre_Ev",
+        "current_code": "Ev_Elite_MuertuorsSabre"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90856,
+        "item_id": 9379,
+        "code": "EliteMuertuorsPendant_Ev",
+        "current_code": "Ev_Elite_MuertuorsPendant"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90857,
+        "item_id": 9352,
+        "code": "EliteMuertuorsPistol_Ev",
+        "current_code": "Ev_Elite_MuertuorsPistol"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90858,
+        "item_id": 9363,
+        "code": "EliteMuertuorsLute_Ev",
+        "current_code": "Ev_Elite_MuertuorsLute"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90859,
+        "item_id": 9366,
+        "code": "EliteMuertuorsRod_Ev",
+        "current_code": "Ev_Elite_MuertuorsRod"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90860,
+        "item_id": 9360,
+        "code": "EliteMuertuorsIceBrc_Ev",
+        "current_code": "Ev_Elite_MuertuorsIceBrc"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90861,
+        "item_id": 9375,
+        "code": "EliteMuertuorsCube_Ev",
+        "current_code": "Ev_Elite_MuertuorsCube"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90862,
+        "item_id": 9374,
+        "code": "EliteMuertuorsBook_Ev",
+        "current_code": "Ev_Elite_MuertuorsBook"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90863,
+        "item_id": 9351,
+        "code": "EliteMuertuorsDagger_Ev",
+        "current_code": "Ev_Elite_MuertuorsDagger"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90864,
+        "item_id": 9357,
+        "code": "EliteMuertuorsTonfa_Ev",
+        "current_code": "Ev_Elite_MuertuorsTonfa"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90865,
+        "item_id": 9359,
+        "code": "EliteMuertuorsLghtBrc_Ev",
+        "current_code": "Ev_Elite_MuertuorsLghtBrc"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90866,
+        "item_id": 9370,
+        "code": "EliteMuertuorsRifle_Ev",
+        "current_code": "Ev_Elite_MuertuorsRifle"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90867,
+        "item_id": 9364,
+        "code": "EliteMuertuorsPolearm_Ev",
+        "current_code": "Ev_Elite_MuertuorsPolearm"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90868,
+        "item_id": 9368,
+        "code": "EliteMuertuorsCrossBow_Ev",
+        "current_code": "Ev_Elite_MuertuorsCrossBow"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90869,
+        "item_id": 9378,
+        "code": "EliteMuertuorsTool_Ev",
+        "current_code": "Ev_Elite_MuertuorsTool"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90870,
+        "item_id": 9353,
+        "code": "EliteMuertuorsTHSword_Ev",
+        "current_code": "Ev_Elite_MuertuorsTHSword"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90871,
+        "item_id": 9354,
+        "code": "EliteMuertuorsCrescent_Ev",
+        "current_code": "Ev_Elite_MuertuorsCrescent"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90872,
+        "item_id": 9356,
+        "code": "EliteMuertuorsKnuckle_Ev",
+        "current_code": "Ev_Elite_MuertuorsKnuckle"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90873,
+        "item_id": 9369,
+        "code": "EliteMuertuorsBlunt_Ev",
+        "current_code": "Ev_Elite_MuertuorsBlunt"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90874,
+        "item_id": 9377,
+        "code": "EliteMuertuorsShield_Ev",
+        "current_code": "Ev_Elite_MuertuorsShield"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90875,
+        "item_id": 9373,
+        "code": "EliteMuertuorsHeavyRifle_Ev",
+        "current_code": "Ev_Elite_MuertuorsHeavyRifle"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90876,
+        "item_id": 9355,
+        "code": "EliteMuertuorsRapier_Ev",
+        "current_code": "Ev_Elite_MuertuorsRapier"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90877,
+        "item_id": 9362,
+        "code": "EliteMuertuorsSword_Ev",
+        "current_code": "Ev_Elite_MuertuorsSword"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90878,
+        "item_id": 9361,
+        "code": "EliteMuertuorsElemBrc_Ev",
+        "current_code": "Ev_Elite_MuertuorsElemBrc"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90879,
+        "item_id": 9371,
+        "code": "EliteMuertuorsCannon_Ev",
+        "current_code": "Ev_Elite_MuertuorsCannon"
+      },
+      {
+        "table": "datatable_itemmake.ies",
+        "row": 90880,
+        "item_id": 9380,
+        "code": "EliteMuertuorsRosario_Ev",
+        "current_code": "Ev_Elite_MuertuorsRosario"
+      },
+      {
+        "table": "datatable_monster.ies",
+        "row": 13221,
+        "item_id": 21364,
+        "code": "MysticCrystal02",
+        "current_code": "MysticCrystal01"
+      },
+      {
+        "table": "datatable_monster.ies",
+        "row": 13222,
+        "item_id": 21364,
+        "code": "MysticCrystal02",
+        "current_code": "MysticCrystal01"
+      },
+      {
+        "table": "datatable_monster.ies",
+        "row": 13473,
+        "item_id": 86381,
+        "code": "Recipe_Marcia_Polearm",
+        "current_code": "Recipe_Testormento_Blunt"
+      },
+      {
+        "table": "datatable_monster.ies",
+        "row": 16108,
+        "item_id": 189203,
+        "code": "BalanceEssence",
+        "current_code": "PureEssence"
+      },
+      {
+        "table": "datatable_monster.ies",
+        "row": 16212,
+        "item_id": 89083,
+        "code": "Bristia_WeaponBox01",
+        "current_code": "Bristia_WeaponBox02"
+      },
+      {
+        "table": "datatable_monster.ies",
+        "row": 16213,
+        "item_id": 89083,
+        "code": "Bristia_WeaponBox01",
+        "current_code": "Bristia_WeaponBox02"
+      },
+      {
+        "table": "datatable_monster.ies",
+        "row": 16214,
+        "item_id": 89083,
+        "code": "Bristia_WeaponBox01",
+        "current_code": "Bristia_WeaponBox02"
+      },
+      {
+        "table": "datatable_monster.ies",
+        "row": 16215,
+        "item_id": 89083,
+        "code": "Bristia_WeaponBox01",
+        "current_code": "Bristia_WeaponBox02"
+      },
+      {
+        "table": "datatable_monster.ies",
+        "row": 16216,
+        "item_id": 89083,
+        "code": "Bristia_WeaponBox01",
+        "current_code": "Bristia_WeaponBox02"
+      },
+      {
+        "table": "datatable_monster.ies",
+        "row": 16217,
+        "item_id": 89083,
+        "code": "Bristia_WeaponBox01",
+        "current_code": "Bristia_WeaponBox02"
+      },
+      {
+        "table": "datatable_monster_1.ies",
+        "row": 21111,
+        "item_id": 60408,
+        "code": "DemonSlayer",
+        "current_code": "DemonSword"
+      },
+      {
+        "table": "datatable_monster_1.ies",
+        "row": 21113,
+        "item_id": 60408,
+        "code": "DemonSlayer",
+        "current_code": "DemonSword"
+      },
+      {
+        "table": "datatable_monster_1.ies",
+        "row": 21114,
+        "item_id": 60408,
+        "code": "DemonSlayer",
+        "current_code": "DemonSword"
+      },
+      {
+        "table": "datatable_monster_2.ies",
+        "row": 55913,
+        "item_id": 189203,
+        "code": "BalanceEssence",
+        "current_code": "PureEssence"
+      }
+    ],
+    "limitations": "仅客户端显式获取关系；未解析服务端转盘奖池、脚本兑换、所有主线任务奖励或实时掉率。",
+    "items_with_sources": 5782
+  }
 }

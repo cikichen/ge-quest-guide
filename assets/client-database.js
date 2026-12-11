@@ -37,9 +37,11 @@
     status.textContent = `找到 ${matched.length.toLocaleString('zh-CN')} 条记录${matched.length ? `，显示 ${start + 1} 至 ${Math.min(start + size, matched.length)} 条` : ''} · Steam 国际服`;
     results.innerHTML = matched.length ? matched.slice(start, start + size).map(row => {
       const term = words[0] || '';
-      const position = term ? row.s.toLowerCase().indexOf(term) : 0;
-      const snippet = row.s.slice(Math.max(0, position - 30), Math.max(0, position - 30) + 180);
-      return `<article class="quest-result"><div><h3><a href="${row.u}">${esc(row.h)}</a></h3><p>${esc(snippet)}${snippet.length < row.s.length ? '…' : ''}</p></div><div class="quest-result-meta"><span>${labels[row.c]}</span><span>${row.v ? '客户端资料' : '隐藏或基础定义'}</span></div></article>`;
+      const display = row.d || row.h;
+      const position = term ? display.toLowerCase().indexOf(term) : 0;
+      const snippet = display.slice(Math.max(0, position - 30), Math.max(0, position - 30) + 180);
+      const acquisition = row.c === 'item' ? `<p class="item-source-summary"><strong>获取途径：</strong>${esc(row.a)}</p>` : '';
+      return `<article class="quest-result"><div><h3><a href="${row.u}">${esc(row.h)}</a></h3>${acquisition}<p>${esc(snippet)}${snippet.length < display.length ? '…' : ''}</p></div><div class="quest-result-meta"><span>${labels[row.c]}</span><span>${row.v ? '客户端资料' : '隐藏或基础定义'}</span></div></article>`;
     }).join('') : '<div class="library-empty"><h2>没有找到相关记录</h2><p>可尝试英文名、数字 ID，或切换到“全部定义”检索隐藏内容。</p></div>';
     pagination.innerHTML = `<button type="button" data-page="${page - 1}" ${page === 1 ? 'disabled' : ''}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-page="${page + 1}" ${page === pages ? 'disabled' : ''}>下一页</button>`;
     if (saveURL) {

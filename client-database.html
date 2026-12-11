@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>客户端信息中心 | 卓越之剑攻略站</title><meta name="description" content="Steam 客户端信息中心资料，检索角色、物品、姿势、技能、副本、首领、炼金与地图。"><link rel="icon" href="data:,"><link rel="stylesheet" href="/assets/style.css?v=20261211"></head>
+<body class="library-page client-database-page"><div class="container"><main class="page full"><article class="content wide"><h1>客户端信息中心</h1>
+<p class="page-intro">搜索 Steam 客户端中的角色、物品、姿势、技能、副本、野外首领、炼金和地图资料。任务接入已有的两服任务资料库。</p>
+<nav class="quest-category-nav" aria-label="客户端资料"><a href="/client-database.html" aria-current="page">信息中心</a><a href="/client-quests.html">任务资料库</a><a href="/characters.html">角色攻略</a><a href="/dungeons.html">副本攻略</a><a href="#client-data-sources">来源与范围</a></nav>
+<form class="library-filters" id="client-data-filters" role="search" aria-label="检索客户端资料">
+<div class="library-search"><label for="data-query">名称、英文名、ID、代码或说明</label><input id="data-query" name="q" type="search" placeholder="例如：克洛伊、HealingAmpul、20000" autocomplete="off"></div>
+<div><label for="data-kind">资料类别</label><select id="data-kind" name="kind"><option value="">全部类别</option><option value="character">角色（411 条）</option><option value="item">物品（28,998 条）</option><option value="stance">姿势（588 条）</option><option value="skill">技能（5,384 条）</option><option value="mission">副本（325 条）</option><option value="raid">野外首领（143 条）</option><option value="alchemy">炼金（82 条）</option><option value="map">地图（2,717 条）</option><option value="tip">旧版操作提示（163 条）</option></select></div>
+<div><label for="data-scope">记录范围</label><select id="data-scope" name="scope"><option value="">默认展示</option><option value="all">全部定义（含隐藏与区域基础版本）</option></select></div><button type="reset">重置筛选</button></form>
+<p class="source-note">Steam 国际服 · 2026年12月11日客户端快照。中文来自当前安装的玩家汉化词典。本地定义可能包含历史或未开放内容；副本门槛、掉落和刷新以所在服务器为准。 默认按信息中心展示标记筛选物品，并优先显示 Steam 区域定义。技能说明中的变量来自客户端模板，未替换成角色实战数值。</p>
+<p id="client-data-status" role="status">正在加载客户端资料索引…</p>
+<div id="client-data-results"></div><nav id="client-data-pages" class="client-pagination" aria-label="搜索结果分页"></nav>
+<noscript><p>开启 JavaScript 可筛选资料；也可直接打开下方的静态分卷。</p></noscript>
+<details class="src"><summary>按类别浏览全部静态分卷</summary><ul><li><a href="?kind=character">角色：411 条</a> · <a href="/client-data/character-001.html">静态分卷</a></li><li><a href="?kind=item">物品：28,998 条</a> · <a href="/client-data/item-001.html">静态分卷</a></li><li><a href="?kind=stance">姿势：588 条</a> · <a href="/client-data/stance-001.html">静态分卷</a></li><li><a href="?kind=skill">技能：5,384 条</a> · <a href="/client-data/skill-001.html">静态分卷</a></li><li><a href="?kind=mission">副本：325 条</a> · <a href="/client-data/mission-001.html">静态分卷</a></li><li><a href="?kind=raid">野外首领：143 条</a> · <a href="/client-data/raid-001.html">静态分卷</a></li><li><a href="?kind=alchemy">炼金：82 条</a> · <a href="/client-data/alchemy-001.html">静态分卷</a></li><li><a href="?kind=map">地图：2,717 条</a> · <a href="/client-data/map-001.html">静态分卷</a></li><li><a href="?kind=tip">旧版操作提示：163 条</a> · <a href="/client-data/tip-001.html">静态分卷</a></li></ul></details>
+<section id="client-data-sources" class="library-sources"><h2>来源与范围</h2><p>客户端档案：steam-424422，产品版本 424422。本次包含 38,811 条定义；同一物品在基础表和区域表中可以分别有记录，不能当作独立物品数量。</p>
+<p>角色与编入来自 Job、NPCList；物品来自 Item 系列表；副本来自 MissionList；首领来自 Raid_RespawnTime；炼金材料来自 Alchemy。任务入口沿用站内已有资料。仅录入本次核验的 Steam 快照，创天资料没有混入。</p>
+<p>原信息中心的动态计算、服务器实际掉落概率、实时刷新、炼金产出转盘和隐藏内容是否开放，本地表不能完整还原。炼金页保留材料、数量和等级字段，未推算配方或概率。163 条旧版提示作为单独类别保留。</p>
+<p>基础表和 Steam 区域表分别保留。网页按区域条目优先展示，供查找时去重；未逐字段验证客户端加载顺序或服务器最终采用值。“全部定义”可查看原基础版本。</p>
+<p>词典有 14 个新文本 ID 采用同版本官方英文回退；未发现缺失的字典引用。<a href="/assets/client-database/manifest.json">查看来源哈希与覆盖清单</a></p></section></article></main></div>
+<script src="/assets/site.js?v=20261211"></script><script src="/assets/client-database.js?v=20261211"></script></body></html>

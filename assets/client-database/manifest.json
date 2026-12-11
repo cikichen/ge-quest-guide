@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "server": "steam",
+  "snapshot_date": "2026-12-11",
+  "profile_id": "steam-424422",
+  "product_version": 424422,
+  "dictionary_origin": "当前安装的玩家汉化覆盖词典；非官方中文翻译",
+  "archive_order": [
+    "ies00000.ipf",
+    "ies00001.ipf",
+    "ies00002.ipf",
+    "ies00003.ipf",
+    "ies00004.ipf",
+    "ies00005.ipf"
+  ],
+  "sources": [
+    {
+      "archive": "ies00000.ipf",
+      "sha256": "cd6a57f61e08e1f636e82943769f207e40aed2a2e2128f96541d74d5810bce8d"
+    },
+    {
+      "archive": "ies00001.ipf",
+      "sha256": "d698109853084e245ef41cd168fce2c61050a79eb07f8d895b911cc16f227578"
+    },
+    {
+      "archive": "ies00002.ipf",
+      "sha256": "3beedf3c5ee8b5303645e978f8b16f9f4980cf00d9407e07626a26d229ed9633"
+    },
+    {
+      "archive": "ies00003.ipf",
+      "sha256": "aaa1e353c076d5f97c4c7f89bf945656b1eff692984c556dcfa64ce86c4819b2"
+    },
+    {
+      "archive": "ies00004.ipf",
+      "sha256": "04b255b00dd04bfce419642238e896a020a58504db829561dc2e17ebb23bd1c9"
+    },
+    {
+      "archive": "ies00005.ipf",
+      "sha256": "c5ea941ff5b8c5db2132a761bc63215484e04b5c0b2f610df3184f4713dbe9a3"
+    },
+    {
+      "archive": "dictionary00000.ipf",
+      "sha256": "397f7b1889bda16611d76a8490d83a2a3936bbb8983e1f55065b8c3b19eb5cb6",
+      "member": "dictionary_local.xml",
+      "member_sha256": "c6e9ad6c06ca4834bc07e2cf4fd054abf502bd3f045c26581ad7e2fe17a56b7b",
+      "conflicting_ids": 0
+    },
+    {
+      "archive": "dictionary.ipf",
+      "sha256": "1bd12d2c84981970995e602dbec9b4e69579e96ba96be8c4d036d38f4fb3d6ec",
+      "member": "dictionary_local.xml",
+      "member_sha256": "e0ebfd8c70f69b0ba2f6e7e387c93dde809b8c4385b2cbf9b2056fa03001158f",
+      "conflicting_ids": 0
+    }
+  ],
+  "tables": [
+    {
+      "table": "datatable_alchemy.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "b0183b9247d12374aa1d86774f937b2b69886c89a07295aad7cba3a691f08c70",
+      "rows": 82
+    },
+    {
+      "table": "datatable_info.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "9586356b5e69f53c1543ece02d3e50c41f2fd7c59f709e5d048bd03b01f8d83c",
+      "rows": 163
+    },
+    {
+      "table": "datatable_item.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "daff67d64ca8cbcb5260c21fca4ad6a2a3514452c054303c0d51a22e60a18421",
+      "rows": 2
+    },
+    {
+      "table": "datatable_item_achieve.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "369cb110876e5c6e40e9c96ba942f397a20b0647873420ce8e4df1d3a23d0ada",
+      "rows": 653
+    },
+    {
+      "table": "datatable_item_armor.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "eb5d9485de7741493f6a861c73cdebcfb55bc17d884c5342b8f99d8b225ae1af",
+      "rows": 690
+    },
+    {
+      "table": "datatable_item_artifact.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "e62ab24a95ce5b0071134391522fc63b7d1b9b22c8770a7afa8fa2948ffc5978",
+      "rows": 488
+    },
+    {
+      "table": "datatable_item_assist.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "b25b2a41379ff75cfc0332a09b373b35a4b9370e3aee15e268d4aca859ebc49e",
+      "rows": 151
+    },
+    {
+      "table": "datatable_item_back.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "a3971f9eec72bf92f170005eb56e03d56f217298323210dfdf61a0864fad153c",
+      "rows": 833
+    },
+    {
+      "table": "datatable_item_belt.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "14ca287d9ced4a1e21e1fcfb5a3bdcd715bbcf3e7c0744595df5f1643170099b",
+      "rows": 111
+    },
+    {
+      "table": "datatable_item_book.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "ec6855ff4a0b872267b0b844ee8736d4a3ee5ac1fa4391778ddfbfa334954880",
+      "rows": 0
+    },
+    {
+      "table": "datatable_item_boots.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "fbeb29a777b3beaec151e45c6506d0b09854be92e317533c4511235b0a7dfd19",
+      "rows": 98
+    },
+    {
+      "table": "datatable_item_breast.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "b312f977f0818d0c39c32f9be10a4ae2b4611d5ca5f36172b2d8369c9ed0417b",
+      "rows": 2
+    },
+    {
+      "table": "datatable_item_consume.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "d2691182f49f77ebbe01e2b20c54bca0d45ca9fe196f6abb167fc0b5adc1dd66",
+      "rows": 4755
+    },
+    {
+      "table": "datatable_item_costume.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "cd23e01cf8217eeae0fca062166e42687f474b44d4b1cc3651beb4313bfdd9a7",
+      "rows": 2797
+    },
+    {
+      "table": "datatable_item_earring.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "dd8efaf99d49a5a843cb18c91c39942acea7b7478653410dfca735490790656c",
+      "rows": 123
+    },
+    {
+      "table": "datatable_item_etc.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "7afa055f74be33662e1357528df079d9098f9be556574069b9644adb790aa4ad",
+      "rows": 5648
+    },
+    {
+      "table": "datatable_item_face.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "f6f302a2bf308122931d70407742d7921396217086d980668969a50e5ba77059",
+      "rows": 191
+    },
+    {
+      "table": "datatable_item_glove.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "f6fb1fb06aacc59ac13b123fa4068c485d407e2a9116c82708aa064c74c00717",
+      "rows": 94
+    },
+    {
+      "table": "datatable_item_head.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "da25b2d565063ddbe09a15f010b680c4b592c6b84963b4ed914506988a8363ea",
+      "rows": 1135
+    },
+    {
+      "table": "datatable_item_instant.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "bd1816600255c78ca5a4940677a51e6a6d930f922679ca40d0d33c5f3f83db53",
+      "rows": 47
+    },
+    {
+      "table": "datatable_item_neck.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "d873da5259a7d4c5b59d2e365ff38ffbb8fd7b40ae8add3c124bd23c55b1d609",
+      "rows": 197
+    },
+    {
+      "table": "datatable_item_quest.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "b9893d5591871e64b7735eaeee35f74f8edf45fd47365fc521a3b982a6fd1ffd",
+      "rows": 1857
+    },
+    {
+      "table": "datatable_item_recipe.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "4db28c3d6be1f968966d6db80d85e54d8b75c9c7cbe0a6876aa6bdf896872c6e",
+      "rows": 1252
+    },
+    {
+      "table": "datatable_item_relic.ies",
+      "archive": "ies00005.ipf",
+      "sha256": "ec6855ff4a0b872267b0b844ee8736d4a3ee5ac1fa4391778ddfbfa334954880",
+      "rows": 0
+    },
+    {
+      "table": "datatable_item_relic_ain.ies",
+      "archive": "ies00005.ipf",
+      "sha256": "93e14c82e10fde1861a5c8d8b480a4e1f5203ec3081b5e7efed8ba746273d5dc",
+      "rows": 155
+    },
+    {
+      "table": "datatable_item_relic_aur.ies",
+      "archive": "ies00005.ipf",
+      "sha256": "965fe1e4cb77e52168f91fa80ceb3d4acc41dcc28bd503e1b144eb05efb2f36c",
+      "rows": 155
+    },
+    {
+      "table": "datatable_item_relic_soph.ies",
+      "archive": "ies00005.ipf",
+      "sha256": "856e1314541d0f2bed52b61b4d30c470a34a74f127a7fb43173869a683cd2489",
+      "rows": 155
+    },
+    {
+      "table": "datatable_item_ring.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "5fe318b164400d35dcad6e605bd7307b31e7313ab100946bce217d69f063e16c",
+      "rows": 2791
+    },
+    {
+      "table": "datatable_item_scroll.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "d68e9078cd93d6cdbfab4c99b07ca13d973043ee4257456613b92e5f92d72e30",
+      "rows": 285
+    },
+    {
+      "table": "datatable_item_shoulder.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "e9a5b61bf412b4b94e45f9b3eef3a5e2f3d530a8817a14e0e97b57f01dd3d0fb",
+      "rows": 2
+    },
+    {
+      "table": "datatable_item_transfer.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "c0332d0c203b02665c6ee21c0bec725a8fe628934cda876ac5215a857e4aa7cb",
+      "rows": 458
+    },
+    {
+      "table": "datatable_item_weapon.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "1b9f129ed9c9f6031199eef8c54109b3e6616ba70b646be99c10cf31a5f6b753",
+      "rows": 3718
+    },
+    {
+      "table": "datatable_job.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "c7988d53f674320697b80aa49fc616fdae574085badf56a955b314118babc045",
+      "rows": 411
+    },
+    {
+      "table": "datatable_map.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "f7ced453c29b868b9cf992fc47c8e006d488f138d5f9bbabea9e21ef7c4796ea",
+      "rows": 2717
+    },
+    {
+      "table": "datatable_missionlist.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "a2d2a7dfa57684c14f5d24c8aa271e7149f994736b45aa7e2edfb66ef69ff63e",
+      "rows": 325
+    },
+    {
+      "table": "datatable_raid_respawntime.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "28cd87f5d3b0c6777eeb82cdf9d41d59f6213ad5d615d2e94ae75d0e5eb66421",
+      "rows": 143
+    },
+    {
+      "table": "datatable_skill.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "10c59421a4ace77972b4da26592b876335de7732f2c2f73508345a5c443722f0",
+      "rows": 5384
+    },
+    {
+      "table": "datatable_stance.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "b24d1bf5e019a088b2a8c66e48d16e8c7af0edb85d9b482a20bd2a4b07c74e3b",
+      "rows": 588
+    },
+    {
+      "table": "steam/datatable_item_achieve.ies",
+      "archive": "ies00004.ipf",
+      "sha256": "6141793e51ded1024ba02e78a36c78ea02fe9dce99631c61de3b795a9116edcd",
+      "rows": 5
+    },
+    {
+      "table": "steam/datatable_item_consume.ies",
+      "archive": "ies00003.ipf",
+      "sha256": "63c97067b6d9892670b0717d21c8dc9275a97d37aeb3049c25e26d410eb95565",
+      "rows": 101
+    },
+    {
+      "table": "steam/datatable_item_costume.ies",
+      "archive": "ies00004.ipf",
+      "sha256": "16e13494eafe2db24840cf78e1c0687901468ec42e8d214b1a6a0e8fb3ec5e40",
+      "rows": 27
+    },
+    {
+      "table": "steam/datatable_item_etc.ies",
+      "archive": "ies00003.ipf",
+      "sha256": "bae88dc021929157491689de820925086a7710e1d2ea059a47ad7810e1e9b2f1",
+      "rows": 4
+    },
+    {
+      "table": "steam/datatable_item_head.ies",
+      "archive": "ies00004.ipf",
+      "sha256": "a8d8a57b027aa263ea2329f4faa753341b9f62f215cc446d704ce322b5d925a9",
+      "rows": 17
+    },
+    {
+      "table": "steam/datatable_item_quest.ies",
+      "archive": "ies00004.ipf",
+      "sha256": "d84c3f5174792c3636a965766b41fc600398ea1e494acd61bec90103be6114d0",
+      "rows": 1
+    },
+    {
+      "table": "datatable_npclist.ies",
+      "archive": "ies00000.ipf",
+      "sha256": "323b0ad2bf37b71ef5dc18cf8da99ab5e480003a6807bcb3a109c2ff62d62c29",
+      "rows": 292
+    }
+  ],
+  "information_center_ui_sources": [
+    {
+      "archive": "ui00040.ipf",
+      "name": "uixml/info_center.xml",
+      "sha256": "bedcb81fc609f31fd3351a0f6856fbd3e668c5140dadcf33d21730df7a458a5a"
+    },
+    {
+      "archive": "ui00040.ipf",
+      "name": "uixml/info_item.xml",
+      "sha256": "c92076723105cd66615e10fecc8f471c2a2b2742f01959472d32bbd8059962c6"
+    },
+    {
+      "archive": "ui00040.ipf",
+      "name": "uixml/info_item_details.xml",
+      "sha256": "9f3fb6f008dccda1bd87e39e6ba042e410a53db7e8e0343671f266f45810782a"
+    },
+    {
+      "archive": "ui00040.ipf",
+      "name": "uixml/info_raidboss.xml",
+      "sha256": "b5617b8688b893ffaa600709c5f03725139dc8f9d3c317a2c15dc4a752fc3751"
+    },
+    {
+      "archive": "ui00040.ipf",
+      "name": "uixml/missionlist.xml",
+      "sha256": "1ba73f2cdbd3d3eaa66828aea089e5ab98acac582a4601c932e19f4786651a9c"
+    },
+    {
+      "archive": "ui00040.ipf",
+      "name": "uixml/npclist.xml",
+      "sha256": "7ab67c1951d54f78205d5b35817d93885b87aa6a83d655e8e85263095aeadcf1"
+    },
+    {
+      "archive": "ui00042.ipf",
+      "name": "uixml/STEAM/info_center.xml",
+      "sha256": "9a3280fa52f7b2f3851cbe3b11492485914e5c6998d506d467f1dcfd70c90612"
+    },
+    {
+      "archive": "ui00042.ipf",
+      "name": "uixml/STEAM/info_item.xml",
+      "sha256": "d8e51c2d659ae59645cb957cd93ac8f8d588f3d5e671fad83aabf4771bf5ffb5"
+    },
+    {
+      "archive": "ui00045.ipf",
+      "name": "uixml_export/info_center.xml",
+      "sha256": "2d1d09e8bd4a416dd4abc03d0cada4e2e356b5ee013eec262fe5646c7e610de9"
+    },
+    {
+      "archive": "ui00045.ipf",
+      "name": "uixml_export/info_item.xml",
+      "sha256": "3e0f34e761c98e684894bd15cb9c859588f7ffa7677ba19d181236d76fe15e23"
+    },
+    {
+      "archive": "ui00045.ipf",
+      "name": "uixml_export/info_item_details.xml",
+      "sha256": "a1effd038d515a1aac594359bce62d8d6de0d95c9444ae71a421eda3e575afc4"
+    },
+    {
+      "archive": "ui00045.ipf",
+      "name": "uixml_export/info_raidboss.xml",
+      "sha256": "bb708cf51a2cd9650b9d3401774e7ca0074cdfbeaca06b785def363372f5fe6e"
+    },
+    {
+      "archive": "ui00045.ipf",
+      "name": "uixml_export/missionlist.xml",
+      "sha256": "04b2e17d1f7a5c76b0a605b6e4a1ee556f39d85e9481d81882d27da1cc38ad20"
+    },
+    {
+      "archive": "ui00045.ipf",
+      "name": "uixml_export/npclist.xml",
+      "sha256": "c56344c6aa402cf2c4d144a00f0b9ca320b3bf8b31b6fbc4dacfad10cf64b499"
+    },
+    {
+      "archive": "ui00069.ipf",
+      "name": "uixml/STEAM/info_item_details.xml",
+      "sha256": "d5ff3f901412ab111bbf74664fc1fdb40e8ce18241afdc9220585c05c2740471"
+    },
+    {
+      "archive": "ui00069.ipf",
+      "name": "uixml/STEAM/info_raidboss.xml",
+      "sha256": "f2d742d6831277cb07da676aba2a75cc59c16e0d53ba9efae0d6a1318bb8f137"
+    },
+    {
+      "archive": "ui00069.ipf",
+      "name": "uixml/STEAM/missionlist.xml",
+      "sha256": "831737654f982ff077a1bd35610df4e641aecd55f8f72b149add1f1f0cf5dc63"
+    },
+    {
+      "archive": "ui00069.ipf",
+      "name": "uixml/STEAM/npclist.xml",
+      "sha256": "c56349abf91ec77a4bb52132fc13d887f9e8e13ae519f82b17234935ed81d4d1"
+    },
+    {
+      "archive": "ui00076.ipf",
+      "name": "uixml/info_alchemy.xml",
+      "sha256": "498a4a60b8b9cbb6f955e09024962e834368acf841a19736675b36927c9e6465"
+    },
+    {
+      "archive": "ui00076.ipf",
+      "name": "uixml/STEAM/info_alchemy.xml",
+      "sha256": "8f692b680817f57b5e55462d7639c18d105c6ac9ef5a1f580c1f478268ba984e"
+    }
+  ],
+  "categories": {
+    "character": "角色",
+    "item": "物品",
+    "stance": "姿势",
+    "skill": "技能",
+    "mission": "副本",
+    "raid": "野外首领",
+    "alchemy": "炼金",
+    "map": "地图",
+    "tip": "旧版操作提示"
+  },
+  "counts": {
+    "alchemy": 82,
+    "tip": 163,
+    "item": 28998,
+    "character": 411,
+    "map": 2717,
+    "mission": 325,
+    "raid": 143,
+    "skill": 5384,
+    "stance": 588
+  },
+  "missing_dictionary_ids": [],
+  "english_fallback_ids": [
+    287838,
+    287839,
+    287840,
+    287841,
+    287842,
+    287843,
+    287844,
+    287845,
+    287846,
+    287847,
+    287848,
+    288332,
+    288333,
+    288334
+  ]
+}

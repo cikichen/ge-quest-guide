@@ -10,6 +10,7 @@
     { href: '/farm.html', text: '农场' },
     { href: '/economy.html', text: '搬砖经济' },
     { href: '/tools.html', text: '技巧工具' },
+    { href: '/client-database.html', text: '信息中心' },
     { href: '/downloads.html', text: '资料索引' }
   ];
 
@@ -39,7 +40,7 @@
     </div>`;
   const nav = header.querySelector('.main-nav');
   const taskPages = ['/quests.html', '/main-quest.html', '/side-quests.html', '/recruitment.html', '/repeatable.html', '/events.html', '/episodes.html', '/other-quests.html'];
-  nav.innerHTML = NAV.map(n => `<a href="${basePath}${n.href}" ${n.href === path || (n.href === '/quests.html' && (taskPages.includes(path) || path.startsWith('/client-quests/') || path.startsWith('/task-routes/') || ['/client-quests.html', '/client-systems.html'].includes(path))) ? 'aria-current="page"' : ''}>${n.text}</a>`).join('');
+  nav.innerHTML = NAV.map(n => `<a href="${basePath}${n.href}" ${n.href === path || (n.href === '/client-database.html' && path.startsWith('/client-data/')) || (n.href === '/quests.html' && (taskPages.includes(path) || path.startsWith('/client-quests/') || path.startsWith('/task-routes/') || ['/client-quests.html', '/client-systems.html'].includes(path))) ? 'aria-current="page"' : ''}>${n.text}</a>`).join('');
   document.body.prepend(header);
   const content = document.querySelector('.content');
   if (content) {
@@ -277,12 +278,18 @@
   const searchURL = new URL('search-index.json', scriptURL);
   searchURL.search = scriptURL.search;
   let index = null;
+  let loadingIndex = null;
   const load = () => {
     if (index) return Promise.resolve(index);
-    return fetch(searchURL).then(r => {
+    if (loadingIndex) return loadingIndex;
+    const clientURL = new URL('client-database/index.json', scriptURL);
+    clientURL.search = scriptURL.search;
+    loadingIndex = Promise.all([searchURL, clientURL].map(url => fetch(url).then(r => {
       if (!r.ok) throw new Error('搜索索引加载失败');
       return r.json();
-    }).then(d => (index = d));
+    }))).then(([guides, client]) => (index = [...guides, ...client.filter(row => row.v)]))
+      .catch(error => { loadingIndex = null; throw error; });
+    return loadingIndex;
   };
   const norm = s => s.toLowerCase().replace(/\s+/g, '');
   const run = () => {
@@ -300,7 +307,8 @@
         if (heading.includes(q) || body.includes(q)) {
           const m = rx.exec(item.s);
           const i = m ? m.index : 0;
-          const score = (heading === q ? 1200 : heading.startsWith(q) ? 900 : heading.includes(q) ? 650 : 100)
+          const exactClientKey = item.k === 'client-data' && (norm(item.s.split(' ID ')[0]) === q || item.u.endsWith(`-${q}`));
+          const score = (heading === q || norm(item.h.split(/[（(]/)[0]) === q || exactClientKey ? 1200 : heading.startsWith(q) ? 900 : heading.includes(q) ? 650 : 100)
             + (item.k === 'heading' ? 80 : 0) - Math.min(heading.length, 60);
           const hit = { ...item, score, snip: item.s.slice(Math.max(0, i - 30), i + 100) };
           if (!destinations.has(item.u) || destinations.get(item.u).score < score) destinations.set(item.u, hit);

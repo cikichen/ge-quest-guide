@@ -468,6 +468,14 @@ details.client-record[open] > summary h2::after { transform: rotate(45deg); }
 .client-raw { max-height: 24rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; border: 1px solid var(--site-border); border-radius: 6px; background: var(--site-bg); color: var(--site-muted); font: 14px/1.75 Consolas, monospace; }
 .client-stage + .client-stage { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--site-border); }
 .client-pagination button:disabled { opacity: 0.5; cursor: default; }
+.client-database-page .library-filters { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+.client-database-page .library-search { grid-column: auto; }
+.client-database-page .client-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-block: 24px; }
+.client-database-page .client-pagination button, #client-data-status button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--site-border); border-radius: 6px; background: var(--site-surface); color: var(--site-fg); font: inherit; cursor: pointer; }
+.client-database-page .quest-facts dd a { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .client-database-page .library-filters { grid-template-columns: minmax(0, 1fr); }
+}
 .client-volume-list li, .client-system-list li { margin-block: 8px; overflow-wrap: anywhere; }
 .client-detail-page .chapter-pager { margin-bottom: 24px; }
 .client-detail-page .content > .page-intro { max-width: 76ch; }

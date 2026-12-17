@@ -9,8 +9,7 @@ import math
 import struct
 from pathlib import Path
 
-# Read-only reader adapted from ge-ai-dev/current/shared-tools/read_ies.py.
-# IES format reference above; IPF name decoding follows prepare_ui_test.names.
+# Read-only IES table and IPF archive reader; see the format reference above.
 import zipfile
 
 PASSWORD = bytes.fromhex('256620256620257320257320ffffffff3f5b20ffffffff3f25662025662025732068202573202e3f2e20202058ff2424')

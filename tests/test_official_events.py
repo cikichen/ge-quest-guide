@@ -107,6 +107,25 @@ class OfficialEventsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_notice("chuangtian", CT_URL, '<h1>Maintenance</h1>')
 
+    def test_recent_announcements_include_all_active_and_undated_recent_events(self):
+        notices = []
+        for number in range(7):
+            html = STEAM_DETAIL.replace('December 02, 2026', 'December 30, 2026')
+            notices.append(parse_notice('steam', STEAM_URL.replace('867', str(900 + number)), html))
+        undated = parse_notice('steam', STEAM_URL.replace('867', '910'),
+                               STEAM_DETAIL.replace('December 02, 2026', 'until further notice'))
+        undated['published'] = '2026-12-01'
+        old = {**undated, 'id': 'official-steam-911', 'published': '2026-10-01'}
+        ended = {**notices[0], 'id': 'official-steam-912', 'end': '2026-12-02'}
+        html = render({'synced_at': '2026-12-17T09:20:00+08:00',
+                       'notices': notices + [undated, old, ended]})
+        recent, archive = html.split('<details class="official-archive">', 1)
+        for notice in notices + [undated]:
+            self.assertIn(f'id="{notice["id"]}"', recent)
+            self.assertNotIn(f'id="{notice["id"]}"', archive)
+        self.assertIn(f'id="{old["id"]}"', archive)
+        self.assertIn(f'id="{ended["id"]}"', archive)
+
     def test_successful_resync_preserves_revision_time_and_failure_keeps_input(self):
         sources = {url: CT_LIST if server == "chuangtian" else STEAM_LIST
                    for server, source in SOURCES.items() for url in source["lists"]}
@@ -200,6 +219,25 @@ class OfficialEventsTests(unittest.TestCase):
         self.assertIn('<tr><td>&lt;script&gt;第二份奖励&lt;/script&gt;</td><td>5</td></tr>', html)
         self.assertIn('<tr><td>20</td><td>角色卡</td><td>1</td></tr>', html)
         self.assertNotIn('<script>', html)
+
+    def test_shop_purchase_limits_stay_in_last_column(self):
+        html = render_notice_lines([
+            '道具 | 数量 | 所需票券 | 购买限额',
+            '服装箱 | 1 | 1,000 | 3', '莎拉之泪 | 1 | 200', '星之泪 | 1 | 300',
+            '武器 | 1 | 400 | 1',
+        ])
+        self.assertIn('<td>服装箱</td><td>1</td><td>1,000</td><td rowspan="3">3</td>', html)
+        self.assertIn('<tr><td>莎拉之泪</td><td>1</td><td>200</td></tr>', html)
+        self.assertIn('<tr><td>武器</td><td>1</td><td>400</td><td>1</td></tr>', html)
+
+    def test_costume_characters_stay_in_middle_column(self):
+        for headers in ('道具 | 适用角色 | 数量', 'Item | Equippable Character | Quantity'):
+            with self.subTest(headers=headers):
+                html = render_notice_lines([headers, '正装 | Delfina | 1', '经典装 | 1',
+                                            '冬装 | Nicole | 1'])
+                self.assertIn('<td>正装</td><td rowspan="2">Delfina</td><td>1</td>', html)
+                self.assertIn('<tr><td>经典装</td><td>1</td></tr>', html)
+                self.assertIn('<tr><td>冬装</td><td>Nicole</td><td>1</td></tr>', html)
 
     def test_multi_event_translation_keeps_rewards_before_participation(self):
         notice = parse_notice('steam', STEAM_URL, STEAM_DETAIL)

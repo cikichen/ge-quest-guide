@@ -456,6 +456,10 @@ def render_notice_lines(lines):
         "露西亚的神秘礼盒开启活动", "露西亚的冬季补给委托活动",
         "露西亚的神秘礼盒内容", "累计开箱奖励", "累计开箱奖励一览",
         "勋章", "抽奖奖励一览", "冬季代币商店兑换一览",
+        "希耶拉票券商店", "希耶拉服装箱内容", "圣诞祝福手册",
+        "宠物活动增益", "可掉落道具", "姿势书", "戒指箱", "经验卡与训练卡", "材料",
+        "任务所需样本", "每日任务完成奖励", "累计任务完成奖励", "好感度奖励",
+        "每周票券持有量排名奖励",
         "Event Period", "Who Can Participate", "How to Participate",
         "Stage Clear Rewards", "This Season's Hidden Reward",
         "Daily Event Quest Completion Rewards",
@@ -474,6 +478,11 @@ def render_notice_lines(lines):
             headers = line.split(" | ")
             rows = []
             ranked_rewards = headers[0] in {"Owned", "持有量排名"}
+            # 官网奖励表不只合并首列：商店合并限购列，服装表合并适用角色列。
+            group_column = (len(headers) - 1 if headers[-1] in {"Purchase Limit", "购买限额"}
+                            and len(headers) == 4 else
+                            1 if len(headers) == 3 and headers[1] in {"Equippable Character", "适用角色"}
+                            else 0)
             index += 1
             while index < len(lines):
                 if " | " in lines[index]:
@@ -483,10 +492,13 @@ def render_notice_lines(lines):
                     cells = [lines[index]]
                 else:
                     break
-                rows.append([""] * max(0, len(headers) - len(cells)) + cells)
+                missing = max(0, len(headers) - len(cells))
+                rows.append(cells[:group_column] + [""] * missing + cells[group_column:])
                 index += 1
             grouped = len(headers) > 2 or ranked_rewards
-            table_class = ' class="grouped-rewards"' if grouped else ''
+            item_first = group_column != 0 or headers[0] in {"Item", "道具", "任务道具"}
+            table_class = (' class="item-rewards"' if grouped and item_first else
+                           ' class="grouped-rewards"' if grouped else '')
             result.append(f'<div class="table-wrap"><table{table_class}><thead><tr>'
                           + ''.join(f'<th scope="col">{escape(cell)}</th>' for cell in headers)
                           + '</tr></thead><tbody>')
@@ -494,11 +506,11 @@ def render_notice_lines(lines):
                 rendered_cells = []
                 for column, cell in enumerate(cells):
                     rowspan = 1
-                    if grouped and column == 0:
+                    if grouped and column == group_column:
                         if not cell:
                             continue
                         for following in rows[row_index + 1:]:
-                            if following[0]:
+                            if following[group_column]:
                                 break
                             rowspan += 1
                     span = f' rowspan="{rowspan}"' if rowspan > 1 else ''
@@ -542,13 +554,16 @@ def render(data, *, home=False):
         notices = [n for n in data["notices"] if n["server"] == server]
         events = [n for n in notices if n["kind"] == "event" and n["end"] and n["end"] >= today]
         maintenance = [n for n in notices if n["kind"] == "maintenance"]
-        featured = events[:5] + maintenance[:2]
+        recent_cutoff = (synced.date() - timedelta(days=30)).isoformat()
+        recent_events = events + [n for n in notices if n["kind"] == "event"
+                                  and not n["end"] and (n["published"] or "") >= recent_cutoff]
+        featured = recent_events + maintenance[:2]
         archive = [n for n in notices if n not in featured]
         result.extend([f'<section id="official-{server}" class="official-server">',
                        f'<h3>{config["name"]}</h3>',
                        f'<p class="source-note"><a href="{escape(config["lists"][0])}" target="_blank" rel="noopener">官方公告列表</a> · '
                        f'本页收录 {len(notices)} 篇公告，含历史记录。</p>'])
-        for group, rows in (("近期活动公告", events[:5]), ("最新维护与调整", maintenance[:2]), ("历史及更多公告", archive)):
+        for group, rows in (("近期活动公告", recent_events), ("最新维护与调整", maintenance[:2]), ("历史及更多公告", archive)):
             if not rows:
                 continue
             if rows is archive:

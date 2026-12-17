@@ -65,6 +65,9 @@
 .official-notice-body th:last-child, .official-notice-body td:last-child { width: 4.5em; white-space: nowrap; }
 .official-notice-body th, .official-notice-body td { padding: 10px 12px; }
 .official-notice-body .grouped-rewards th:first-child { width: 6em; }
+.page.full .official-notice-body .item-rewards { min-width: 36rem; }
+.official-notice-body .item-rewards th:first-child { width: 50%; }
+.official-notice-body .item-rewards th { white-space: nowrap; }
 .official-notice-body td[rowspan] { background: #171b24; font-variant-numeric: tabular-nums; }
 .official-notice-body td:last-child { font-variant-numeric: tabular-nums; }
 .reward-original-name { display: block; margin-top: 3px; color: var(--site-muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }

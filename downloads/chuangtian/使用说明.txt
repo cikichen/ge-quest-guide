@@ -1,0 +1,29 @@
+创天中文校正文件 · 2026-12-17
+
+下载页面：https://ge.ithome.me/downloads.html#chuangtian-corrections
+
+适用范围
+本文件用于创天服，修订 1,648 个词条，包括任务提示、NPC 对白、部分物品名称与说明、农场提示和火鸡料理困难模式的 Q／W／E／R／T／Y 按键提示。按本服原文保留数量、条件及格式参数。
+
+本版绑定的官方原版 dictionary.ipf SHA-256：
+8765d13de87b8b1ca1a2117daa81646898a19404ea417aa47a703b65321e37f8
+这是适配依据的原版校验值；已装校正版的文件哈希会不同。后续官方更新后，先确认适配情况，再重新安装。
+
+安装
+1. 正常退出创天客户端及启动器。
+2. 将游戏安装目录内现有的 ge/dictionary.ipf 复制到游戏目录外备份。
+3. 将下载的 dictionary.ipf 放入 ge 文件夹，替换 ge/dictionary.ipf。
+4. 重新启动游戏。Steam 汉化包另有下载入口，请按服务器选择。
+
+还原
+正常退出游戏和启动器，将安装前保存的 dictionary.ipf 复制回 ge 文件夹，替换校正文件。
+
+文件校验
+文件名：dictionary.ipf
+大小：20,130,528 字节
+SHA-256：376047ea9093fd8bd19b83907dbee9faf18b9ac2e38d1f53cfbb1930b20af7c9
+在 PowerShell 中可运行：
+Get-FileHash -Algorithm SHA256 .\dictionary.ipf
+
+验证范围
+按已通过校验的成品原字节发布，文件与构建报告及已安装文件的 SHA-256 一致。归档读取和 CRC 检查通过，1,648 个校正词条已与修订清单逐项比对。构建报告记录仅修改 dictionary_local.xml，其余五个资源成员未改动。游戏内显示、任务交互和动态参数仍待实测。

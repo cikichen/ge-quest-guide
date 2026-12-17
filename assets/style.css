@@ -168,8 +168,10 @@ blockquote p:last-child { margin-bottom: 0; }
 .table-wrap { max-width: 100%; overflow-x: auto; margin: 16px 0 calc(24px * var(--site-space)); }
 .page.full .table-wrap table { min-width: 760px; }
 .page.full .table-wrap table.rank-table { min-width: 620px; }
-.rank-table th:first-child, .rank-table td:first-child { width: 58px; text-align: center; }
+.rank-table th:first-child { text-align: center; }
+.rank-table th[scope="rowgroup"] { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
 .rank-table td:nth-child(2) { white-space: nowrap; }
+.rank-table td:nth-child(3) { white-space: nowrap; }
 .rank-table td:last-child { min-width: 320px; }
 .table-hint { display: none; color: var(--site-muted); font-size: 14px; }
 table { width: 100%; border-collapse: collapse; font-size: 14.5px; }

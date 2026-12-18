@@ -1,0 +1,10 @@
+@media (max-width: 760px) {
+  .sample-map-table, .sample-map-table tbody, .sample-map-table tr,
+  .sample-map-table th, .sample-map-table td { display: block; width: auto; }
+  .sample-map-table thead { display: none; }
+  .sample-map-table tr { padding: 16px 0; border-bottom: 1px solid var(--site-border); }
+  .sample-map-table th, .sample-map-table td { border: 0; padding: 6px 12px; }
+  .sample-map-table td:nth-child(2)::before { content: "种族："; color: var(--site-muted); }
+  .sample-map-table td:nth-child(3)::before { content: "参考区域："; color: var(--site-muted); }
+  .sample-map-table td:nth-child(4)::before { content: "所需份数："; color: var(--site-muted); }
+}

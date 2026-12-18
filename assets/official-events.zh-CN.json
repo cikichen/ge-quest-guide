@@ -652,7 +652,11 @@
       "250 | 活动用五元素武器召唤石（Event 5 Elemental Weapon Summon Stone） | 1",
       "谢谢大家。",
       "imcGAMES"
-    ]
+    ],
+    "guide": {
+      "url": "/observation-log.html",
+      "title": "五种样本去哪里打：刷怪参考地图与完整步骤"
+    }
   },
   "official-steam-879": {
     "source_sha256": "065f37c5948687d78e8069bb4333a19a470ef4b5f0531e00138b1e67d834b777",

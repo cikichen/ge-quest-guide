@@ -163,12 +163,14 @@ class OfficialEventsTests(unittest.TestCase):
         data = collect({"notices": []}, NOW, get=sources.__getitem__)
         notice = next(n for n in data["notices"] if n["server"] == "steam")
         translations = {notice["id"]: {"source_sha256": notice["sha256"], "title": "突破极限",
-                        "summary": "挑战关卡领取奖励。", "lines": ["关卡通关奖励", "- 与 NPC 对话领取活动奖励。", "道具 | 数量", "活动卡 | 2", "<script>中文</script>"]}}
+                        "summary": "挑战关卡领取奖励。", "lines": ["关卡通关奖励", "- 与 NPC 对话领取活动奖励。", "道具 | 数量", "活动卡 | 2", "<script>中文</script>"],
+                        "guide": {"url": "/observation-log.html", "title": "五种样本地图与<任务步骤>"}}}
         localized = with_translations(data, translations)
         home = render(localized, home=True)
         detail = render(localized)
         self.assertIn('突破极限', home)
         self.assertIn('挑战关卡领取奖励。', detail)
+        self.assertIn('<a href="/observation-log.html">五种样本地图与&lt;任务步骤&gt;</a>', detail)
         self.assertIn('<summary lang="zh-CN">展开英文原文</summary>', detail)
         self.assertIn('Limit Break Event', detail)
         self.assertIn('<td>活动卡</td><td>2</td>', detail)
@@ -179,9 +181,11 @@ class OfficialEventsTests(unittest.TestCase):
         self.assertNotIn('translation', notice)
         again = collect(data, NOW, get=sources.__getitem__)
         self.assertIn('突破极限', render(with_translations(again, translations), home=True))
+        self.assertIn('/observation-log.html', render(with_translations(again, translations)))
         sources[STEAM_URL] = STEAM_DETAIL.replace('Event Card</td><td>2', 'Event Card</td><td>3')
         changed = with_translations(collect(data, NOW, get=sources.__getitem__), translations)
         self.assertNotIn('突破极限', render(changed))
+        self.assertNotIn('/observation-log.html', render(changed))
         self.assertIn('中文翻译待更新', render(changed))
         self.assertIn('Event Card | 3', render(changed))
 

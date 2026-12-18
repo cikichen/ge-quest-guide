@@ -1,0 +1,13 @@
+.official-guides-page .library-filters { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.official-guide-group h2 small { color: var(--site-muted); font: 400 14px var(--site-body-font); white-space: nowrap; }
+.official-guide { scroll-margin-top: 90px; }
+.official-guide .chapter-body { overflow-wrap: anywhere; }
+.official-guide .chapter-body > ol { padding-left: 1.5em; }
+.official-guide .chapter-body > ol > li { margin-bottom: 12px; }
+.official-guide-images { margin: 20px 0; padding: 16px; border: 1px solid var(--site-border); border-radius: var(--site-radius); }
+.official-guide-images > summary { cursor: pointer; min-height: 32px; color: var(--site-accent); }
+.official-guide-images[open] > summary { margin-bottom: 12px; }
+.official-guide-images li { padding: 4px 0; }
+@media (max-width: 760px) {
+  .official-guides-page .library-filters { grid-template-columns: minmax(0, 1fr); }
+}

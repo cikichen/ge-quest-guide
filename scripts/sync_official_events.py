@@ -584,6 +584,9 @@ def render(data, *, home=False):
                     result.append('<p class="source-note">本条未提取到完整活动日期，请以原文为准。</p>')
                 if translation:
                     result.append(f'<p class="notice-overview">{escape(translation["summary"])}</p>')
+                    if guide := translation.get("guide"):
+                        result.append(f'<p class="route-note"><a href="{escape(guide["url"], quote=True)}">'
+                                      f'{escape(guide["title"])}</a></p>')
                     lines = translation["lines"]
                     # 多活动公告的参与条件可能出现在第二节，不能据此裁掉前文。
                     start = 1 if lines and lines[0] == "各位开拓者，大家好。" else 0

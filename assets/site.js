@@ -3,14 +3,12 @@
   const NAV = [
     { href: '/', text: '首页' },
     { href: '/newbie.html', text: '新手入门' },
-    { href: '/current-events.html', text: '当前活动' },
     { href: '/quests.html', text: '任务资料库' },
     { href: '/characters.html', text: '角色与天赋' },
     { href: '/dungeons.html', text: '副本与日常' },
     { href: '/farm.html', text: '农场' },
     { href: '/economy.html', text: '搬砖经济' },
     { href: '/tools.html', text: '技巧工具' },
-    { href: '/client-database.html', text: '信息中心' },
     { href: '/downloads.html', text: '资料索引' }
   ];
 
@@ -40,7 +38,7 @@
     </div>`;
   const nav = header.querySelector('.main-nav');
   const taskPages = ['/quests.html', '/main-quest.html', '/side-quests.html', '/recruitment.html', '/repeatable.html', '/events.html', '/episodes.html', '/other-quests.html'];
-  nav.innerHTML = NAV.map(n => `<a href="${basePath}${n.href}" ${n.href === path || (n.href === '/client-database.html' && path.startsWith('/client-data/')) || (n.href === '/quests.html' && (taskPages.includes(path) || path.startsWith('/client-quests/') || path.startsWith('/task-routes/') || ['/client-quests.html', '/client-systems.html'].includes(path))) ? 'aria-current="page"' : ''}>${n.text}</a>`).join('');
+  nav.innerHTML = NAV.map(n => `<a href="${basePath}${n.href}" ${n.href === path || (n.href === '/quests.html' && (taskPages.includes(path) || path.startsWith('/client-quests/') || path.startsWith('/task-routes/') || ['/client-quests.html', '/client-systems.html'].includes(path))) ? 'aria-current="page"' : ''}>${n.text}</a>`).join('');
   document.body.prepend(header);
   const content = document.querySelector('.content');
   if (content) {
@@ -108,33 +106,9 @@
   footer.className = 'site-footer';
   footer.innerHTML = `<div class="inner">
     <div>卓越之剑（Granado Espada）玩家攻略。任务条件和奖励以游戏内显示为准。</div>
-    <div><a href="/contribute.html"${path === '/contribute.html' ? ' aria-current="page"' : ''}>攻略共建</a></div>
+    <div>交流群：161730210</div>
   </div>`;
   document.body.append(footer);
-
-  // Carry the exact quest anchor to the contribution form.
-  document.querySelectorAll('.task[id], .task-flow[id][data-task-key]').forEach(task => {
-    const heading = task.querySelector(':scope > .task-head > h4, :scope > summary > h3');
-    if (!heading || task.querySelector(':scope > [data-continued-in]')) return;
-    const title = heading.textContent.trim();
-    const params = new URLSearchParams({ source: `${path}#${task.id}`, title });
-    const server = task.dataset.taskKey?.split(':', 1)[0];
-    if (server) params.set('server', server);
-
-    const link = document.createElement('a');
-    link.href = `/contribute.html?${params}`;
-    link.textContent = '补充或纠错';
-    link.setAttribute('aria-label', `补充或纠错：${title}`);
-    const actions = task.querySelector(':scope > .chapter-body > .route-task-actions > nav');
-    if (actions) {
-      actions.prepend(link);
-    } else {
-      const note = document.createElement('div');
-      note.className = 'route-note';
-      note.append(link);
-      task.append(note);
-    }
-  });
 
   // active sidebar links
   document.querySelectorAll('.sidebar.side-nav a').forEach(a => {
@@ -274,29 +248,13 @@
   // search
   const input = header.querySelector('input');
   const panel = header.querySelector('.search-results');
-  const scriptURL = new URL(document.currentScript.src);
-  const searchURL = new URL('search-index.json', scriptURL);
-  searchURL.search = scriptURL.search;
-  const clientURL = new URL('client-database/index.json', scriptURL);
-  clientURL.search = scriptURL.search;
-  const fetchIndex = url => fetch(url).then(response => {
-    if (!response.ok) throw new Error('搜索索引加载失败');
-    return response.json();
-  });
-  let clientIndexLoad = null;
-  window.loadGEClientIndex = () => {
-    if (!clientIndexLoad) clientIndexLoad = fetchIndex(clientURL).catch(error => { clientIndexLoad = null; throw error; });
-    return clientIndexLoad;
-  };
   let index = null;
-  let loadingIndex = null;
   const load = () => {
     if (index) return Promise.resolve(index);
-    if (loadingIndex) return loadingIndex;
-    loadingIndex = Promise.all([fetchIndex(searchURL), window.loadGEClientIndex()])
-      .then(([guides, client]) => (index = [...guides, ...client.filter(row => row.v)]))
-      .catch(error => { loadingIndex = null; throw error; });
-    return loadingIndex;
+    return fetch(basePath + '/assets/search-index.json?v=20261129l').then(r => {
+      if (!r.ok) throw new Error('搜索索引加载失败');
+      return r.json();
+    }).then(d => (index = d));
   };
   const norm = s => s.toLowerCase().replace(/\s+/g, '');
   const run = () => {
@@ -312,19 +270,17 @@
         const heading = norm(item.h);
         const body = norm(item.s);
         if (heading.includes(q) || body.includes(q)) {
-          const display = item.k === 'client-data' ? (item.c === 'item' ? `获取途径：${item.a}。` : '') + (item.d || item.h) : item.s;
-          const m = item.k === 'client-data' ? null : rx.exec(display);
+          const m = rx.exec(item.s);
           const i = m ? m.index : 0;
-          const exactClientKey = item.k === 'client-data' && (norm(item.s.split(' ID ')[0]) === q || item.u.endsWith(`-${q}`));
-          const score = (heading === q || norm(item.h.split(/[（(]/)[0]) === q || exactClientKey ? 1200 : heading.startsWith(q) ? 900 : heading.includes(q) ? 650 : 100)
+          const score = (heading === q ? 1200 : heading.startsWith(q) ? 900 : heading.includes(q) ? 650 : 100)
             + (item.k === 'heading' ? 80 : 0) - Math.min(heading.length, 60);
-          const hit = { ...item, score, display, snip: display.slice(Math.max(0, i - 30), i + 100) };
+          const hit = { ...item, score, snip: item.s.slice(Math.max(0, i - 30), i + 100) };
           if (!destinations.has(item.u) || destinations.get(item.u).score < score) destinations.set(item.u, hit);
         }
       }
       const hits = [...destinations.values()].sort((a, b) => b.score - a.score).slice(0, 12);
       panel.innerHTML = hits.length
-        ? `<div class="search-count">找到 ${destinations.size} 处相关内容${destinations.size > 12 ? '，显示前 12 处' : ''}</div>` + hits.map(h => `<a href="${h.u}"><span class="t">${esc(h.t)}</span><span class="s">${esc(h.snip)}${h.snip.length < h.display.length ? '…' : ''}</span></a>`).join('')
+        ? `<div class="search-count">找到 ${destinations.size} 处相关内容${destinations.size > 12 ? '，显示前 12 处' : ''}</div>` + hits.map(h => `<a href="${h.u}"><span class="t">${esc(h.t)}</span><span class="s">${esc(h.snip)}${h.snip.length < h.s.length ? '…' : ''}</span></a>`).join('')
         : '<div class="empty">没有找到相关内容，请换用任务名、地图名或角色名搜索。</div>';
       panel.classList.add('open');
     }).catch(() => {
@@ -396,38 +352,6 @@
   const dateParts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Singapore', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
   const parts = Object.fromEntries(dateParts.map(p => [p.type, p.value]));
   const today = `${parts.year}-${parts.month}-${parts.day}`;
-  document.querySelectorAll('[data-official-activity]').forEach(row => {
-    const { start, end } = row.dataset;
-    row.hidden = today > end;
-    row.querySelector('.activity-state').textContent = today > end ? '已结束' : today < start ? '即将开始' : today === start || today === end ? '维护切换日' : '进行中';
-  });
-  document.querySelectorAll('.official-activity-group').forEach(group => {
-    const available = [...group.querySelectorAll('[data-official-activity]:not([hidden])')];
-    if (document.body.classList.contains('home-page')) available.slice(3).forEach(row => { row.hidden = true; });
-    group.querySelector('.activity-empty').hidden = available.length > 0;
-  });
-  // 活动入口直接打开对应公告，包括归档中的公告。
-  const revealNotice = () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (!target?.classList.contains('official-notice')) return;
-    target.open = true;
-    const archive = target.closest('.official-archive');
-    if (archive) archive.open = true;
-    requestAnimationFrame(() => target.scrollIntoView());
-  };
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#official-"]');
-    if (link) {
-      const target = document.getElementById(link.hash.slice(1));
-      if (target?.classList.contains('official-notice')) {
-        target.open = true;
-        const archive = target.closest('.official-archive');
-        if (archive) archive.open = true;
-      }
-    }
-  });
-  window.addEventListener('hashchange', revealNotice);
-  revealNotice();
   document.querySelectorAll('.event-status').forEach(status => {
     const { start, end } = status.dataset;
     status.textContent = today < start ? '按公告日期：尚未开始' : today > end ? '按公告日期：已结束' : today === start || today === end ? '今天为公告维护切换日，请核对服务器状态' : '按公告日期：时段内；实际开放以服务器为准';

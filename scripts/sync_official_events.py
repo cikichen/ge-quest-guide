@@ -196,7 +196,7 @@ def parse_notice(server, url, html):
         staff = root.first(element_id="staff")
         if staff:
             published = english_date(staff.text())
-    kind = "maintenance" if re.search(r"维护|maintenance|patch notes", title, re.I) else "event"
+    kind = "maintenance" if re.search(r"维护|maintenance|patch notes|^version update\b", title, re.I) else "event"
     if kind == "event" and not re.search(r"活动|奖励|礼包|林顿|event|Event Period", title + " " + text, re.I):
         return None
     start = end = None
@@ -535,6 +535,33 @@ def render_notice_lines(lines):
     return '\n'.join(result)
 
 
+def render_archived_notice(notice):
+    """原公告有跨行、跨列单元格，按导入时记录的表格范围还原。"""
+    lines = notice["lines"]
+    cursor = 0
+    for table in notice["tables"]:
+        start = table["start"]
+        for line in lines[cursor:start]:
+            yield f'<p>{escape(line)}</p>'
+        cursor = start + table["rows"]
+        yield '<div class="table-wrap"><table class="patch-table"><tbody>'
+        for row, line in enumerate(lines[start:cursor]):
+            tag = 'th' if row == 0 else 'td'
+            cells = []
+            for column, text in enumerate(line.split(' | ')):
+                height, width = table["spans"].get(f'{row},{column}', (1, 1))
+                attrs = f' rowspan="{height}"' if height > 1 else ''
+                if width > 1:
+                    attrs += f' colspan="{width}"'
+                cells.append(f'<{tag}{attrs}>{escape(text)}</{tag}>')
+            yield '<tr>' + ''.join(cells) + '</tr>'
+        yield '</tbody></table></div>'
+    for line in lines[cursor:]:
+        yield f'<p>{escape(line)}</p>'
+    for link in notice.get('related_links', []):
+        yield f'<p><a href="{escape(link["url"])}">{escape(link["title"])}</a></p>'
+
+
 def render(data, *, home=False):
     synced = datetime.fromisoformat(data["synced_at"]).astimezone(ZoneInfo("Asia/Singapore"))
     result = [START, render_activities(data, home=home),
@@ -605,7 +632,10 @@ def render(data, *, home=False):
                         result.append('<p class="source-note">官网已修改本公告，中文翻译待更新，以下显示最新英文原文。</p>')
                     elif server == "steam" and notice["kind"] == "event":
                         result.append('<p class="source-note">中文翻译待补充，以下为英文原文。</p>')
-                    result.extend(f'<p>{escape(line)}</p>' for line in notice["lines"])
+                    if "tables" in notice:
+                        result.extend(render_archived_notice(notice))
+                    else:
+                        result.extend(f'<p>{escape(line)}</p>' for line in notice["lines"])
                 if notice["images"]:
                     result.append('<p class="source-note">公告原图（含部分奖励与规则）：</p><ul>')
                     result.extend(f'<li><a href="{escape(url)}" target="_blank" rel="noopener">官方原图 {i}</a></li>'

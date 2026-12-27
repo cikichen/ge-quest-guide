@@ -1,0 +1,8 @@
+#winchm_template_content { max-width: 72rem; overflow-wrap: anywhere; overflow-x: auto; }
+#winchm_template_content img { max-width: 100%; height: auto !important; }
+#winchm_template_navigation a { display: inline-block; padding: 5px 2px; font-size: 14px; }
+#winchm_template_navigation { padding-right: 100px; }
+@media (max-width: 700px) {
+  #winchm_template_content { margin: 12px; }
+  #winchm_template_content p { margin-left: 0 !important; text-indent: 0 !important; }
+}

@@ -70,6 +70,8 @@
 .official-notice-body .item-rewards th { white-space: nowrap; }
 .official-notice-body td[rowspan] { background: #171b24; font-variant-numeric: tabular-nums; }
 .official-notice-body td:last-child { font-variant-numeric: tabular-nums; }
+.page.full .official-notice-body .patch-table { min-width: 32rem; }
+.official-notice-body .patch-table :is(td, th):last-child { width: auto; white-space: normal; }
 .reward-original-name { display: block; margin-top: 3px; color: var(--site-muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .official-original { margin-block: 12px 20px; padding-top: 4px; border-top: 1px solid var(--site-border); }
 .official-original > summary { min-height: 44px; padding-block: 12px; color: var(--site-accent); cursor: pointer; }

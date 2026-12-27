@@ -75,7 +75,7 @@ jobs:
         run: |
           mkdir _site
           cp .nojekyll CNAME ./*.html _site/
-          cp -R assets images client-quests client-data task-routes downloads legacy _site/
+          cp -R assets images client-quests client-data task-routes downloads _site/
           python3 - <<'PY'
           import hashlib
           import re

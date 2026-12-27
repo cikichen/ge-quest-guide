@@ -251,7 +251,7 @@
   let index = null;
   const load = () => {
     if (index) return Promise.resolve(index);
-    return fetch(basePath + '/assets/search-index.json?v=20261129l').then(r => {
+    return fetch(basePath + '/assets/search-index.json?v=20261227a').then(r => {
       if (!r.ok) throw new Error('搜索索引加载失败');
       return r.json();
     }).then(d => (index = d));
@@ -316,7 +316,7 @@
     const rows = [...document.querySelectorAll('.quest-result')];
     const count = document.getElementById('quest-result-count');
     const empty = document.getElementById('quest-empty');
-    const names = ['q', 'kind', 'server', 'coverage'];
+    const names = ['q', 'kind', 'coverage'];
     const fromURL = () => {
       const params = new URLSearchParams(location.search);
       names.forEach(name => {
@@ -331,7 +331,7 @@
       const q = norm(values.q);
       let visible = 0;
       rows.forEach(row => {
-        row.hidden = !!((q && !norm(row.dataset.search).includes(q)) || ['kind', 'server', 'coverage'].some(name => values[name] && row.dataset[name] !== values[name]));
+        row.hidden = !!((q && !norm(row.dataset.search).includes(q)) || ['kind', 'coverage'].some(name => values[name] && row.dataset[name] !== values[name]));
         if (!row.hidden) visible++;
       });
       names.forEach(name => { if (values[name]) params.set(name, values[name]); });

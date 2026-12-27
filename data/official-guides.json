@@ -210,7 +210,7 @@
       "section": "主线任务",
       "region": "奥修",
       "server": "chuangtian",
-      "server_scope": "创天；官网本篇未逐一注明服线",
+      "server_scope": "路线参考创天官网，目标数量按当前任务表核对",
       "published_at": "2026-02-04 15:59:57",
       "source_url": "https://ge.8yx.com/data/index/cid/1?amark=86",
       "content_api": "https://ge.8yx.com/data/content?mark=86",
@@ -218,8 +218,7 @@
       "summary": "在波尔德击杀任务要求的雷电剑魔。",
       "points": [
         "奥修开拓副官接取后，经图林根湖畔前往波尔德。",
-        "按游戏任务计数击杀雷电剑魔，再回报副官",
-        "官网文字没有给出具体数量。"
+        "击败雷电剑魔 10 只，再回奥修 C5 找开拓副官。"
       ],
       "images": [
         {
@@ -305,7 +304,7 @@
       "section": "主线任务",
       "region": "奥修",
       "server": "chuangtian",
-      "server_scope": "创天；官网本篇未逐一注明服线",
+      "server_scope": "路线参考创天官网，目标数量按当前任务表核对",
       "published_at": "2026-02-04 15:09:49",
       "source_url": "https://ge.8yx.com/data/index/cid/1?amark=83",
       "content_api": "https://ge.8yx.com/data/content?mark=83",
@@ -313,7 +312,7 @@
       "summary": "从奥修正门出发，在女神之湖完成盗贼讨伐。",
       "points": [
         "副官接取后走图林根湖畔 → 女神之湖。",
-        "炮弹长、大个长、巨锤长合计击杀 35 个，再回报奥修开拓副官。"
+        "打炮弹长、大个长或巨锤长，合计收集盗贼团的证票 × 35。回奥修找开拓副官交付。"
       ],
       "images": [
         {
@@ -444,7 +443,7 @@
       "section": "主线任务",
       "region": "科贝拉",
       "server": "chuangtian",
-      "server_scope": "创天；官网本篇未逐一注明服线",
+      "server_scope": "路线参考创天官网，目标数量按当前任务表核对",
       "published_at": "2026-02-03 16:14:04",
       "source_url": "https://ge.8yx.com/data/index/cid/1?amark=75",
       "content_api": "https://ge.8yx.com/data/content?mark=75",
@@ -452,7 +451,7 @@
       "summary": "在凯特拉遗迹大回廊击杀两类蜥蜴。",
       "points": [
         "科贝拉 H3 传送点前往凯特拉遗迹，从遗迹 H6 进入大回廊。",
-        "击杀飞翼魔蜥 5 个、火炎巨蜥 5 个，完成后回城交任务。"
+        "击败飞翼魔蜥和火焰巨蜥各 2 只，保存传送点后回城交任务。"
       ],
       "images": [
         {
@@ -470,7 +469,7 @@
       "section": "主线任务",
       "region": "科贝拉",
       "server": "chuangtian",
-      "server_scope": "创天；官网本篇未逐一注明服线",
+      "server_scope": "路线参考创天官网，目标数量按当前任务表核对",
       "published_at": "2026-02-03 15:31:35",
       "source_url": "https://ge.8yx.com/data/index/cid/1?amark=74",
       "content_api": "https://ge.8yx.com/data/content?mark=74",
@@ -478,7 +477,7 @@
       "summary": "在凯特拉山谷完成血妖讨伐。",
       "points": [
         "科贝拉 G7 找路尼兹接任务，H3 传送点前往凯特拉山谷。",
-        "击杀血妖 20 个，通过任务列表回城交付。"
+        "击败普通血妖 5 只，通过任务列表回城交付。"
       ],
       "images": [
         {
@@ -527,7 +526,7 @@
       "section": "主线任务",
       "region": "提斯丛林",
       "server": "chuangtian",
-      "server_scope": "创天；官网本篇未逐一注明服线",
+      "server_scope": "路线参考创天官网，目标数量按当前任务表核对",
       "published_at": "2026-02-04 18:05:02",
       "source_url": "https://ge.8yx.com/data/index/cid/1?amark=89",
       "content_api": "https://ge.8yx.com/data/content?mark=89",
@@ -535,7 +534,7 @@
       "summary": "提斯丛林边缘的迅猛龙讨伐及补给交付。",
       "points": [
         "先与粮食主管艾丝凡、开发主管马勒塞利诺对话。",
-        "在提斯丛林边缘猎杀丛林迅猛龙 30 只，回来依次向两名 NPC 交付。"
+        "在提斯丛林第 1 区域打丛林迅猛龙。「补给资材」收集恐龙之爪 30 个，交给马勒塞利诺。「补给食粮」收集恐龙里肌肉 30 个，交给艾丝凡。"
       ],
       "images": [
         {

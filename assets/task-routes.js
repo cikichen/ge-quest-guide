@@ -3,7 +3,6 @@
   const filter = directory?.querySelector('.route-directory-filters');
   if (filter) {
     const query = filter.elements.namedItem('q');
-    const server = filter.elements.namedItem('server');
     const normalize = text => text.toLocaleLowerCase().replace(/\s+/g, '');
     const regions = [...directory.querySelectorAll('details.route-region')];
     const resultType = directory.classList.contains('recruit-roster') ? '个编入路线入口' : '个章节／分组';
@@ -16,19 +15,19 @@
     const render = () => {
       const search = normalize(query.value.trim());
       const exactId = /^\d+$/.test(search) ? search.replace(/^0+(?=\d)/, '') : '';
-      const exactMap = maps.some(region => normalize(region.dataset.routeMap) === search && (!server.value || region.closest('.route-server-group').dataset.server === server.value));
+      const exactMap = maps.some(region => normalize(region.dataset.routeMap) === search);
       let visible = 0;
       groups.forEach(group => {
-        const serverMatches = !server.value || server.value === group.dataset.server;
         let groupCount = 0;
         group.querySelectorAll('.route-region').forEach(region => {
           let count = 0;
           region.querySelectorAll('[data-route-search]').forEach(row => {
             const matches = search ? taskTargets.get(row).filter(task => exactId ? task.questId === exactId : task.search.includes(search)) : [];
             const matchesQuery = exactMap ? normalize(region.dataset.routeMap) === search : exactId ? matches.length > 0 : row.dataset.routeSearch.includes(search);
-            row.hidden = !serverMatches || !matchesQuery;
+            row.hidden = !matchesQuery;
             const routeMatch = normalize(row.dataset.routeTitle) === search;
-            row.querySelector('a').href = row.dataset.routeUrl + (matches.length && !routeMatch && !exactMap ? '#' + matches[0].id : '');
+            row.querySelector('a').href = matches.length && !routeMatch && !exactMap
+              ? row.dataset.routeUrl.split('#')[0] + '#' + matches[0].id : row.dataset.routeUrl;
             if (!row.hidden) count++;
           });
           region.hidden = count === 0;
@@ -41,8 +40,7 @@
       directory.querySelector('.route-directory-count').textContent = `显示 ${visible} / ${rows.length} ${resultType}。`;
       let guideMatches = 0;
       guides.forEach(guide => {
-        const inServer = !server.value || guide.dataset.guideServer === server.value || guide.dataset.guideServer === 'unknown';
-        guide.hidden = !(inServer && (!search || normalize(guide.dataset.guideSearch).includes(search)));
+        guide.hidden = search && !normalize(guide.dataset.guideSearch).includes(search);
         if (!guide.hidden) guideMatches++;
       });
       if (guides.length) {
@@ -54,15 +52,13 @@
         directory.querySelector('.route-directory-count').textContent = `在下方「更多攻略」找到 ${guideMatches} 项。`;
       }
       const params = new URLSearchParams(location.search);
-      for (const [key, value] of [['server', server.value], ['q', query.value.trim()]]) {
-        if (value) params.set(key, value); else params.delete(key);
-      }
+      params.delete('server');
+      if (query.value.trim()) params.set('q', query.value.trim()); else params.delete('q');
       history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
     };
     const readURL = () => {
       const params = new URLSearchParams(location.search);
       query.value = params.get('q') || '';
-      server.value = [...server.options].some(option => option.value === params.get('server')) ? params.get('server') : '';
     };
     filter.addEventListener('submit', event => event.preventDefault());
     filter.addEventListener('input', render);
@@ -105,11 +101,14 @@
     storage = null;
     document.getElementById('route-save-note').textContent = '本机保存不可用，完成标记仅在本页有效。';
   }
+  // Keep old bookmarks and completion flags usable from either route.
+  const progressKeys = new Map(tasks.map(task => [task, task.hasAttribute('data-shared')
+    ? ['steam:' + task.id, 'chuangtian:' + task.id] : [task.dataset.taskKey]]));
   const renderProgress = () => {
     let count = 0;
     let firstIncomplete = null;
     tasks.forEach(task => {
-      const done = completed.has(task.dataset.taskKey);
+      const done = progressKeys.get(task).some(key => completed.has(key));
       task.querySelector('input[data-task-key]').checked = done;
       task.classList.toggle('is-complete', done);
       const tocLink = tocLinks.get(task.id);
@@ -130,7 +129,9 @@
       else tocLink.removeAttribute('aria-current');
     });
     task.querySelector('input[data-task-key]').addEventListener('change', event => {
-      if (event.target.checked) completed.add(task.dataset.taskKey); else completed.delete(task.dataset.taskKey);
+      for (const key of progressKeys.get(task)) {
+        if (event.target.checked) completed.add(key); else completed.delete(key);
+      }
       if (storage) {
         try { storage.setItem(storageKey, JSON.stringify([...completed])); }
         catch {

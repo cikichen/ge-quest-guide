@@ -97,7 +97,7 @@ def main():
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>创天官方攻略库 | 卓越之剑攻略站</title>
 <meta name="description" content="整理创天官网百科的主线步骤、角色定位、遗物与升星、掉落概率、副本版本和历届活动，附来源日期与官方原图。">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="/assets/style.css?v=20261129o">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/assets/style.css?v=20261227a">
 <link rel="stylesheet" href="/assets/official-guides.css?v=1"></head>
 <body class="official-guides-page"><div class="container"><main class="page">
 <aside class="sidebar toc"><div class="group"><h5>攻略主题</h5>{navigation}</div></aside>
@@ -113,7 +113,7 @@ def main():
 <noscript><p>你仍可按左侧主题或浏览器查找阅读全部攻略，并展开原生目录。</p></noscript>
 <p id="official-guide-empty" hidden>没有找到匹配内容。可缩短关键词，或选择全部主题。</p>
 {chr(10).join(sections)}
-</article></main></div><script src="/assets/site.js?v=20261129o"></script><script src="/assets/official-guides.js?v=1"></script></body></html>
+</article></main></div><script src="/assets/site.js?v=20261227a"></script><script src="/assets/official-guides.js?v=1"></script></body></html>
 '''
     index_path = ROOT / 'assets/search-index.json'
     current = json.loads(index_path.read_text(encoding='utf-8'))

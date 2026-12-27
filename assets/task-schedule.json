@@ -2,31 +2,37 @@
   {
     "id": "byron-dark-temptation",
     "title": "拜伦 · 黑暗诱惑周常",
-    "days": [0],
+    "days": [
+      0
+    ],
     "when": "仅周日交付",
     "detail": "带齐 50 个玲珑水晶，回拜伦找指挥官帕尔交任务。",
-    "basis": "周日交付来自玩家补充，适用区服待确认。两服客户端均有此任务。",
-    "links": {
-      "chuangtian": "/task-routes/chuangtian-unknown-list-65b4ea275315-1.html#quest-133007",
-      "steam": "/task-routes/steam-unknown-list-65b4ea275315-1.html#quest-133007"
-    }
+    "basis": "周日交付来自玩家补充，具体开放情况以任务栏为准。",
+    "href": "/task-routes/steam-unknown-list-65b4ea275315-1.html#quest-133007"
   },
   {
     "id": "nacria-sword-officer",
     "title": "纳克里亚城 · 利剑军官讨伐",
-    "days": [3],
+    "days": [
+      3
+    ],
     "when": "周三 21:00（服务器时间）",
     "detail": "利剑军官在纳克里亚城堡出现。先在艾利斯·帕尔雷莫找蕾欧娜接任务。",
-    "basis": "两服客户端任务说明。",
-    "links": {
-      "chuangtian": "/task-routes/chuangtian-unknown-list-6e9b9266bab2-1.html#quest-68220",
-      "steam": "/task-routes/steam-unknown-list-6e9b9266bab2-1.html#quest-68220"
-    }
+    "basis": "客户端任务说明。",
+    "href": "/task-routes/steam-unknown-list-6e9b9266bab2-1.html#quest-68220"
   },
   {
     "id": "ludin-hell-fragment",
     "title": "露汀编入 · 拜伦战场地狱碎片",
-    "days": [1, 2, 3, 4, 5, 6, 0],
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      0
+    ],
     "when": "按星期轮换",
     "detail": "「好奇心 2」要集齐七种。周一卑、周二桠、周三陌、周四麻、周五探、周六喜、周日露。",
     "dayDetails": {
@@ -38,16 +44,18 @@
       "6": "去拜伦战场收「地狱的碎片-喜」，用于露汀的「好奇心 2」。",
       "0": "去拜伦战场收「地狱的碎片-露」，用于露汀的「好奇心 2」。"
     },
-    "basis": "两服客户端任务说明。",
-    "links": {
-      "chuangtian": "/task-routes/chuangtian-recruit-history-viron_scout_ludin-1.html#quest-146006",
-      "steam": "/task-routes/steam-recruit-history-viron_scout_ludin-1.html#quest-146006"
-    }
+    "basis": "客户端任务说明。",
+    "href": "/task-routes/steam-recruit-history-viron_scout_ludin-1.html#quest-146006"
   },
   {
     "id": "behemoth-weekly-rank",
     "title": "巨兽剧集 · 燃烧的黑色火焰",
-    "days": [1, 3, 4, 5],
+    "days": [
+      1,
+      3,
+      4,
+      5
+    ],
     "when": "周一、周三至周五",
     "detail": "客户端列出 Rank 本的轮换。周一巨兽 8+。周三冰与火的恶魔 3+、卡斯托尔与弗洛克斯 5+。周四火焰拉巴雷克 2、夏克密斯 6。周五死灵法师 3。任务还列有其他掉落来源。",
     "dayDetails": {
@@ -56,16 +64,15 @@
       "4": "Rank 2 火焰拉巴雷克、Rank 6 夏克密斯（Steam：火门拉法瑞、熔岩战神）。",
       "5": "Rank 3 死灵法师（Steam：隐蔽要塞）。"
     },
-    "basis": "两服客户端任务说明。副本译名及其他掉落来源见对应流程。",
-    "links": {
-      "chuangtian": "/task-routes/chuangtian-episode-history-alt_episode_behemoth-1.html#quest-265",
-      "steam": "/task-routes/steam-episode-history-alt_episode_behemoth-1.html#quest-265"
-    }
+    "basis": "客户端任务说明。副本译名及其他掉落来源见对应流程。",
+    "href": "/task-routes/steam-episode-history-alt_episode_behemoth-1.html#quest-265"
   },
   {
     "id": "faction-war-claude",
     "title": "战场克劳德 · 阵营战",
-    "days": [0],
+    "days": [
+      0
+    ],
     "when": "周日（旧攻略）",
     "detail": "给克劳德穿上时装参战并存活至结束，流程记载需累计五次。开战时段请查所在服。",
     "basis": "玩家历史攻略。原有资料的开战时间有差异，具体区服和时段待确认。",
@@ -74,7 +81,9 @@
   {
     "id": "r-shop-monthly",
     "title": "R 币商店 · 月度更新",
-    "monthDays": [1],
+    "monthDays": [
+      1
+    ],
     "when": "每月 1 日（玩家资料）",
     "detail": "可以到雷波多的 R 币商店查看新一期的兑换库存和限额。",
     "basis": "站内搬砖攻略，适用区服与刷新时刻待确认。",
@@ -86,11 +95,8 @@
     "daily": true,
     "when": "服务器 00:00 前",
     "detail": "做完伊利西亚、阿尔莫尼亚、布里顿或贝斯法纽娜的日常后，当天找对应 NPC 领取额外奖励。",
-    "basis": "两服客户端任务 77031–77034 均注明服务器午夜后无法领取。",
-    "links": {
-      "chuangtian": "/task-routes/chuangtian-repeat-list-772840ce121f-1.html#quest-77031",
-      "steam": "/task-routes/steam-repeat-list-772840ce121f-1.html#quest-77031"
-    }
+    "basis": "客户端任务 77031–77034 均注明服务器午夜后无法领取。",
+    "href": "/task-routes/steam-repeat-list-772840ce121f-1.html#quest-77031"
   },
   {
     "id": "ailis-daily-reset",
@@ -147,21 +153,15 @@
     "title": "梦幻岛宠物 · 温室孵化",
     "when": "按放入温室后的天数",
     "detail": "客户端写明照顾蛋三天可孵化 Grabber。想要 Buppet 时，第二天需要喂营养。",
-    "basis": "两服客户端任务说明，天数按游戏进度。",
-    "links": {
-      "chuangtian": "/task-routes/chuangtian-unknown-history-etc_etc_pet-1.html#quest-95003",
-      "steam": "/task-routes/steam-unknown-history-etc_etc_pet-1.html#quest-95003"
-    }
+    "basis": "客户端任务说明，天数按游戏进度。",
+    "href": "/task-routes/steam-unknown-history-etc_etc_pet-1.html#quest-95003"
   },
   {
     "id": "sherryn-magic-book",
     "title": "雪琳的魔法书",
     "when": "分三天交材料",
     "detail": "按顺序准备魔法书页 20 张、天神水 1 个、33 级魔法武器结晶 1 个。队伍至少两人，并包含雪琳或冰雪雪琳。",
-    "basis": "两服客户端任务说明。",
-    "links": {
-      "chuangtian": "/task-routes/chuangtian-side-history-etc_sub_sherryn-1.html#quest-50202",
-      "steam": "/task-routes/steam-side-history-etc_sub_sherryn-1.html#quest-50202"
-    }
+    "basis": "客户端任务说明。",
+    "href": "/task-routes/steam-side-history-etc_sub_sherryn-1.html#quest-50202"
   }
 ]

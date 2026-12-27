@@ -498,7 +498,11 @@ details.client-record[open] > summary h2::after { transform: rotate(45deg); }
 .route-overview li { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid var(--site-border); }
 .route-overview a { display: inline-flex; align-items: center; min-height: 44px; }
 .route-overview span { color: var(--site-muted); font-size: 14px; }
-.route-directory-filters.library-filters { grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr); padding: 16px; }
+.route-directory-filters.library-filters { grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: 16px; }
+.route-directory-filters.library-filters > button { grid-column: auto; min-height: 44px; }
+@media (min-width: 901px) {
+  #client-quest-filters, #quest-filters { grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(120px, 1fr)); }
+}
 .route-directory-count, .route-directory-list p { font-size: 14px; color: var(--site-muted); }
 .route-server-group > h3 { margin: 32px 0 16px; font-size: 20px; }
 .route-region { margin-block: 12px; border: 1px solid var(--site-border); border-radius: 6px; background: var(--site-surface); }
